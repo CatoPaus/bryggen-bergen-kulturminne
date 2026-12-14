@@ -1,3 +1,3 @@
-# Regulatory Guide
+# Research Concept
 
-* [Bryggen i Bergen som fredet kulturminne og UNESCO verdensarv: Historie, rettslig vern, forvaltning og bevaring](bryggen-i-bergen-som-fredet-kulturminne.md) - Grunnlagsdokument om Bryggen i Bergens verdensarvstatus, rettslige vern etter kulturminneloven og plan- og bygningsloven, institusjonelle ansvarsdeling og fysiske bevarings- og klimatiltak.
+* [Bryggen i Bergen som kulturminne og verdensarvsted: vern, forvaltning, brannsikring og klimatilpasning](bryggen-i-bergen-som-kulturminne.md) - Kildebelagt kunnskapsgrunnlag om verdensarvstedet Bryggen i Bergen, inkludert kulturhistorisk og arkeologisk verdi, rettslig vern etter kulturminneloven, institusjonell forvaltning, brannsikring, grunnvannsbalanse, klimatilpasning og tradisjonshåndverk.

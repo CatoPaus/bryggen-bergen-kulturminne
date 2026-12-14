@@ -7,5 +7,5 @@ license: Apache-2.0
 
 # Subdirectories
 
-* [references](references/index.md) - 2 concept(s) including Lov om kulturminner [kulturminneloven], Stiftelsen Bryggen og fysiske matrikkel-/høydedata for Bryggen i Bergen
-* [research](research/index.md) - Grunnlagsdokument om Bryggen i Bergens verdensarvstatus, rettslige vern etter kulturminneloven og plan- og bygningsloven, institusjonelle ansvarsdeling og fysiske bevarings- og klimatiltak.
+* [references](references/index.md) - 2 concept(s) including Lov om kulturminner [kulturminneloven], Stiftelsen Bryggen, Stiftelsen Bryggens Museum og fysisk stedfesting (Bredsgården 6, Bergen)
+* [research](research/index.md) - Kildebelagt kunnskapsgrunnlag om verdensarvstedet Bryggen i Bergen, inkludert kulturhistorisk og arkeologisk verdi, rettslig vern etter kulturminneloven, institusjonell forvaltning, brannsikring, grunnvannsbalanse, klimatilpasning og tradisjonshåndverk.

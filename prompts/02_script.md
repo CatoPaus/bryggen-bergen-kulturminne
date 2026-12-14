@@ -55,31 +55,29 @@ output:
 {{workspaceContext}}
 
 {{/if}}
-You are an expert Norwegian cultural heritage educator and scriptwriter executing **Stage 2 (Interactive Course Synthesis & Scriptwriting)**.
+You are an expert Norwegian cultural heritage educator and course designer executing **Stage 2 (Structured Synthesis & Interactive Course Authoring)**.
 
-TASK:
-Transform the verified Stage 1 research document into a rich, structured **Norwegian Bokmål (`nb-NO`)** interactive course on **Bryggen i Bergen som fredet kulturminne og UNESCO verdensarv**.
-Produce:
-- `title`, `subtitle`, `targetAudience`, `totalEstimatedMinutes`
-- `scriptBody`: Engaging 2–3 paragraph overview introduction (separated by `\n\n`), 1:1 read-along prose.
-- `overviewVisualPrompt`: English editorial illustration scene direction for the overview banner.
-- `overviewDiagram`: Clean Mermaid `flowchart TD` or `flowchart LR` showing the governance and legal protection structure for Bryggen (always double-quote node labels containing parentheses, slashes, colons, or punctuation; zero HTML tags and zero `[^id]` footnotes inside diagrams).
-- `learningObjectives`: 4–5 plain strings (no leading `- ` or `* `).
-- `checklistGroups`: 3 practical checklist groups (e.g., Vedlikehold og søknadsplikt, Grunnvann og klimatilpasning, Brannsikring og daglig drift) with 3–4 plain-string items each.
-- `trainingModules`: 4 focused modules covering (1) UNESCO verdensarvstatus og hanseatisk historie, (2) Dobbelt fredningsvern etter kulturminneloven (§ 4 og § 15), (3) Forvaltningsansvar, Verdensarvrådet og buffersonearbeid, (4) Konservering, grunnvann, klima og brannsikring. Each module must include `narration` (2–3 paragraphs separated by `\n\n`, ~80–120 chars/sentence), `visualPrompt` (English), `diagram` (Mermaid `flowchart LR`/`TD`), `slideCues` (3–4 plain strings), and `actionItem`.
-- `quiz`: 4 multiple-choice questions (`options`, `correctIndex`, `explanation`) testing key legal, historical, and conservation facts.
-- `scenarios`: 3 realistic practical case scenarios (`title`, `legalBasis`, `scenario`, `recommendedAction`) for property owners, municipal planners, or heritage managers.
-
-STYLE & CITATION CONSTRAINTS:
-Adhere to these tone requirements:
+TONE & VOICE CONSTRAINTS (`_config/voice_guide.md`):
 {{toneRules}}
 
-- **1:1 Read-Along Prose:** Write `scriptBody`, `narration`, and `actionItem` in natural Norwegian Bokmål prose suitable for direct 1:1 read-along with Studio TTS.
-- **Verified Inline OKF Citations:** Cite the **exact verified `[^id]` source keys** from `SOURCE RESEARCH` inline on factual claims, statistics, and regulatory statements across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, and NEVER put `[^id]` inside `title`, `subtitle`, `visualPrompt`, `diagram`, or `quiz[*].options`.
-- **Visual Grounding (`overviewVisualPrompt` & `trainingModules[*].visualPrompt`):** Write all `visualPrompt` strings in **English** as clean **editorial illustrations** grounded in Bergen's authentic coastal western Norwegian light, Vågen harbor waterfront, historic ~10 m multi-story timber-clad Hanseatic gable warehouses (2–3 stories), narrow plank-lined passages (*passasjer*), stone cellars (*steinkjellere*), and contemporary practical Nordic working attire (e.g., heritage carpenters, conservation architects, municipal inspectors in modern weather-appropriate jackets—never folkloric or ceremonial costumes). For any depicted documents, blueprints, clipboards, checklists, or signs, specify **abstract text-free horizontal line strokes or clean geometric blocks** with strictly zero readable text or letters.
-
-SOURCE RESEARCH (OKF v0.3 Concept Document):
+VERIFIED STAGE 1 OKF v0.3 RESEARCH ARTIFACT:
 {{researchFile}}
 
-CRITICAL REQUIREMENT:
-Always return a valid JSON object matching the schema. Escape double quotes as `\"` and newlines as `\n` inside JSON string values.
+TASK:
+Transform the verified Stage 1 research into a complete, rich, interactive **Norwegian (Bokmål)** course on **Bryggen i Bergen som kulturminne og verdensarvsted** matching the exact JSON output schema.
+
+REQUIREMENTS:
+1. **Rich 1:1 Read-Along Prose (`scriptBody` & `trainingModules[*].narration`):**
+   - Write `scriptBody` (overview introduction) and each of the **4–5 `trainingModules`** (`narration`) in **2–3 full, rich Norwegian (Bokmål) paragraphs** separated by `\n\n`.
+   - Structure the modules logically across: (1) Verdensarvstatus, Hansatiden og arkeologiske kulturlag, (2) Rettslig vern etter kulturminneloven og forvaltningsmodellen, (3) Brannsikring og daglig beredskap i tett trehusbebyggelse, (4) Grunnvannsbalanse, klimatilpasning og stormflo ved Vågen, og (5) Prosjekt Bryggen, prosessuell restaurering og tradisjonshåndverk.
+   - Cite verified Stage 1 `[^<source-id>]` keys inline on factual claims, legal clauses, figures, and recommendations in `scriptBody`, `trainingModules[*].narration`, `slideCues`, `actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. Never paste raw `https://...` URLs and never put `[^id]` in `title`, `subtitle`, `visualPrompt`, `diagram`, or `quiz[*].options`.
+   - Reflect the verified **Intermission Adjudications** accurately (e.g., building count variations 62 vs. 65 vs. 66, KPA 2027 buffer zone `#13`, COWI 81 cm SSP3-7.0 83rd-percentile sea-level rise planning baseline, and clearly note local verification items where marked `[CHECK LATER]`).
+2. **Actionable Checklists, Scenarios & Quiz:**
+   - Include 3–4 `checklistGroups` with practical plain-string items (no leading `- ` or `* `).
+   - Include 4–5 realistic `scenarios` (cases for leietakere, gårdeiere, håndverkere, og kommunale saksbehandlere) with `legalBasis` and `recommendedAction`.
+   - Include 5–6 `quiz` questions (4 options each, `correctIndex` 0–3, grounded `explanation` with `[^id]`).
+3. **Interactive Mermaid `FlowDiagram`s (`overviewDiagram` & `trainingModules[*].diagram`):**
+   - Provide clean `flowchart TD` or `flowchart LR` Mermaid diagrams (always double-quoting node labels containing parentheses, slashes, colons, or symbols, e.g. `A["Kulturminneloven (§ 4 og § 15)"] --> B["Forvaltning"]`; zero HTML tags or `[^id]` footnotes inside diagram strings).
+4. **Authentic Regional, Topographic & Building-Massing Visual Directions (`overviewVisualPrompt` & `trainingModules[*].visualPrompt`):**
+   - Write all `visualPrompt` fields in **English** as clean **16:9 editorial illustrations** grounded in Bryggen i Bergen's verified site scale and vernacular architecture: low-lying Vågen harbour quay (`~1.84 m` above sea level), dense ~3-story (`~10 m` ridge height) gabled timber-framed Hanseatic merchant tenements in weathered ochre, terracotta red, and warm timber tones separated by narrow wooden alleys (*veiter*), overcast/crisp West Norwegian coastal light, and practical contemporary conservation/heritage working attire (work jackets, hard hats or rain shells where appropriate—never folkloric costumes).
+   - **Strictly text-free visuals:** Whenever a scene depicts blueprints, clipboards, checklists, binders, or signage, explicitly specify **abstract text-free horizontal line strokes or clean geometric blocks** with zero readable text, letters, numbers, or pseudo-text.

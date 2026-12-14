@@ -33,14 +33,13 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 You are an expert researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
 
 TASK:
-Conduct in-depth research in **Norwegian Bokmål (`nb-NO`)** on: {{topic}}. Outline the core historical, legal, institutional, and conservation findings as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Regulatory Guide`).
+Conduct in-depth, authoritative Norwegian (Bokmål) ground-truth research on: {{topic}}. Outline the historical, legal, institutional, and conservation-technical facts as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Regulatory Guide` or `Research Concept`).
 
-Focus strictly on primary authoritative ground-truth research:
-- **UNESCO verdensarvstatus og historisk betydning**: Innskrivingsår, kriterier, hanseatisk historie, bybranner (bl.a. 1702 og 1955) og dagens trehusbebyggelse.
-- **Rettslig vern etter kulturminneloven**: Automatisk fredning av kulturlag/middelaldergrunn (§ 4), vedtaksfredning av bygninger (§ 15), sikringssoner/buffersoner og dispensasjonskrav — med eksakt forankring i de hydrerte referansene i `workspace/bundle/references/lovdata-kulturminneloven.md`.
-- **Forvaltningsansvar og aktører**: Rollefordeling mellom Riksantikvaren, Vestland fylkeskommune, Bergen kommune, Stiftelsen Bryggen (hydrert i `workspace/bundle/references/stiftelsen-bryggen-og-stedsdata.md`) og private eiere.
-- **Konservering, klima og risikofaktorer**: Grunnvannsnivå og råteskader på kulturlag/fundamenter, brannsikring, havnivåstigning, turisme og vedlikeholdsprosjektet for Bryggen (Prosjekt Bryggen).
-- **Ikke** lag sjekklister (`- [ ]`), opplæringsmoduler, quiz eller muntlige manus i Stage 1 — disse produseres i Stage 2 etter kildekontroll.
+REQUIRED GROUND-TRUTH RESEARCH AXES (PURE FACTUAL RESEARCH ONLY — DEFER CHECKLISTS, QUIZZES, AND SCRIPTS TO STAGE 2):
+1. **Verdensarvstatus og kulturhistorisk grunnlag (UNESCO):** Innskrivningsår på UNESCOs verdensarvliste, fremragende universell verdi (OUV), bygningsstruktur (trebebyggelse etter bybrannen i 1702), arkeologiske kulturlag fra middelalderen, og Hansatiden i Bergen.
+2. **Juridisk vern og forvaltningsansvar:** Lov om kulturminner (kulturminneloven — bruk hydrerte utdrag i `workspace/bundle/references/kulturminneloven.md` som primærkilde for automatisk fredning, vedtaksfredning, kulturmiljø og dispensasjon), samt rollefordeling mellom Riksantikvaren, Vestland fylkeskommune, Byantikvaren i Bergen, Bergen kommune, Stiftelsen Bryggen og Bryggens Museum (bruk hydrerte data fra `workspace/bundle/references/stiftelsen-bryggen-enhet-og-sted.md`).
+3. **Konservering, trusler og tekniske sikringstiltak:** Brannsikring og brannhistorikk (bl.a. 1702 og 1955), grunnvannsbalanse og setningsskader i de arkeologiske kulturlagene, klimatilpasning og havnivåstigning (Bryggens lavtliggende terrenghøyde mot Vågen), samt antikvarisk vedlikehold og tradisjonshåndverk.
+4. **Kildekonflikter og åpne spørsmål:** Synliggjør eventuelle uoverensstemmelser mellom kilder (f.eks. antall bygninger, grenser for buffersonen, eller tidsplaner for sikringsprosjekter) eksplisitt med `[^a]` mot `[^b]` for Intermission-gjennomgang.
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:
