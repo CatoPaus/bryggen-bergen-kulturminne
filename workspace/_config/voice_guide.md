@@ -1,6 +1,7 @@
 # Layer 3: Brand Voice & Pacing Guide (`voice_guide.md`)
 
-- **Tone:** Keep the tone helpful, clear, authoritative, and direct.
-- **Clarity:** Avoid unnecessary jargon; when technical or domain terms are used, ground them in concrete examples from the Stage 1 research.
-- **Actionability:** Focus on actionable steps, strategic takeaways, and clear descriptions.
-- **Spoken Rhythm:** Prefer active voice, natural transitions between sections, and punchy openings that hook the listener immediately.
+- **Språk:** Skriv på naturlig, klart og idiomatisk norsk bokmål (`nb-NO`).
+- **Tone:** Faglig trygg, tilgjengelig, engasjerende og respektfull overfor kulturminneverdiene på Bryggen i Bergen.
+- **Klarhet:** Forklar juridiske begreper som automatisk fredning (§ 4), vedtaksfredning (§ 15) og dispensasjon (§ 8 og § 15a) med konkrete eksempler fra Stage 1-forskningen.
+- **Handlingsrettet:** Gi tydelige praktiske råd for gårdeiere, forvaltere, håndverkere og interesserte innbyggere.
+- **Muntlig rytme:** Bruk aktivt språk, korte lesbare setninger (ca. 80–120 tegn) og naturlige overganger slik at teksten fungerer 1:1 både til lesing og opplesing.

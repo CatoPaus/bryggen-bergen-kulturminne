@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 
-import { DEFAULT_ICM_LOCALE, DEFAULT_LOCKED_VOICE_VERBATIM_STYLE, type DecisionQuestionSpec, type FlashTtsDialogueTurn, GEMINI_FLASH_TTS_MODEL, GEMINI_NANO_BANANA_MODEL, INTERACTIONS_API_URL, type InteractionUsageTelemetry, type IcmLocalePack, VOICES_API_URL, buildExternalHttpTtsUrl, ensureWorkspaceLockedVoice, evaluateDecisions, executeWithRetryAndFallback, generateExternalHttpTtsAudio, generateFlashTtsAudioInteraction, generateNanoBananaImageInteraction, getApiKey, getPrebuiltStudioVoiceProfile, inferBcp47LanguageCode, isCustomVoiceId, isGeminiTtsNativelySupported, isPrebuiltStudioVoiceName, loadStagePromptContract, loadWorkspaceLocale, normalizeBcp47Tag, parseWavMetadata, renderPromptTemplate, resolveOksModelStack, sanitizeStyleForLockedVoice } from '../interactions/index.js';
+import { DEFAULT_ICM_LOCALE, type DecisionQuestionSpec, type FlashTtsAudioQaTelemetry, type FlashTtsDialogueTurn, GEMINI_FLASH_TTS_MODEL, GEMINI_NANO_BANANA_MODEL, INTERACTIONS_API_URL, type InteractionUsageTelemetry, type IcmLocalePack, VOICES_API_URL, buildExternalHttpTtsUrl, ensureWorkspaceLockedVoice, evaluateDecisions, executeWithRetryAndFallback, generateExternalHttpTtsAudio, generateFlashTtsAudioInteraction, generateNanoBananaImageInteraction, getApiKey, getPrebuiltStudioVoiceProfile, inferBcp47LanguageCode, isCustomVoiceId, isGeminiTtsNativelySupported, isPrebuiltStudioVoiceName, loadStagePromptContract, loadWorkspaceLocale, normalizeBcp47Tag, parseWavMetadata, renderPromptTemplate, resolveOksModelStack, sanitizeStyleForLockedVoice } from '../interactions/index.js';
 import { detectIcmDomainMode } from '../viz/index.js';
 import { type NormalizedA2uiDialogueTurn, generateA2uiSurface, normalizeStage2ForA2ui } from '../a2ui/index.js';
 import { loadWorkspaceLayers } from './layers.js';
@@ -1760,6 +1760,7 @@ export async function runStage4Flow(input: {
       : []),
     ...(audioMimeType ? [`audioMimeType: "${audioMimeType}"`] : []),
     ...(sampleRate ? [`sampleRate: ${sampleRate}`] : []),
+    ...(!isExternalHttpTts ? [`audioQa: ${contract.audioQa !== false}`] : []),
     `slotCount: ${slots.length}`,
     `assembledAt: ${new Date().toISOString()}`,
     '---',
@@ -1984,6 +1985,7 @@ export async function runStage4Flow(input: {
           `voice_reference_${primaryVoice.toLowerCase()}.wav`
         ),
         verifySampleLanguage: true,
+        verifySampleLexicalIntegrity: contract.audioQa !== false,
         workspaceRoot: workspacePath,
         stageDir: stage4Dir,
       });
@@ -2024,6 +2026,7 @@ export async function runStage4Flow(input: {
           `voice_reference_${secondaryVoice.toLowerCase()}.wav`
         ),
         verifySampleLanguage: true,
+        verifySampleLexicalIntegrity: contract.audioQa !== false,
         workspaceRoot: workspacePath,
         stageDir: stage4Dir,
       });
@@ -2055,21 +2058,27 @@ export async function runStage4Flow(input: {
     if (isMultiSpeaker && v === secondaryVoice) return synthesisSecondaryVoice;
     return v;
   };
-  const isNonEnglishSynthesis = !/^en(?:-|$)/i.test(languageCode.trim());
   const resolveTurnStyleForSynthesis = (
     rawStyle: string | undefined,
     mappedVoice: string
   ): string | undefined => {
-    if (!isExternalHttpTts && isNonEnglishSynthesis && isCustomVoiceId(mappedVoice)) {
-      return sanitizeStyleForLockedVoice(rawStyle) || DEFAULT_LOCKED_VOICE_VERBATIM_STYLE;
+    if (!isExternalHttpTts && isCustomVoiceId(mappedVoice)) {
+      return sanitizeStyleForLockedVoice(rawStyle) || undefined;
     }
     return rawStyle || undefined;
   };
+  const stage4DecisionStack = resolveOksModelStack({ workspaceRoot: workspacePath });
+  const wantsAudioQa =
+    !isExternalHttpTts &&
+    contract.audioQa !== false &&
+    (stage4DecisionStack.decisionProvider === 'google' ||
+      stage4DecisionStack.decisionProvider === 'openai');
 
   const resultsByIdx: Array<{
     item: Stage4AudioManifestItem;
     thoughts: string[];
     usage: InteractionUsageTelemetry;
+    qaTelemetry?: FlashTtsAudioQaTelemetry;
   }> = new Array(slots.length);
 
   let nextIdx = 0;
@@ -2132,6 +2141,17 @@ export async function runStage4Flow(input: {
             languageCode,
             audioMimeType,
             sampleRate,
+            ...(wantsAudioQa
+              ? {
+                  audioQa: {
+                    enabled: true,
+                    workspaceRoot: workspacePath,
+                    stageDir: stage4Dir,
+                    slotId: slot.slotId,
+                    maxQaRetries: 2,
+                  },
+                }
+              : {}),
           });
 
       for (const oldExt of ['.wav', '.mp3', '.ogg', '.pcm']) {
@@ -2174,6 +2194,7 @@ export async function runStage4Flow(input: {
         },
         thoughts: ttsRes.thoughts.map((t) => `[${slot.slotId}] ${t}`),
         usage: ttsRes.usage,
+        ...(ttsRes.qaTelemetry ? { qaTelemetry: ttsRes.qaTelemetry } : {}),
       };
     }
   };
@@ -2218,6 +2239,35 @@ export async function runStage4Flow(input: {
     ...(directorUsage.totalTokens > 0 ? [`director=${directorUsage.totalTokens}`] : []),
     ...(voiceLockOnlyUsage.totalTokens > 0 ? [`voiceLock=${voiceLockOnlyUsage.totalTokens}`] : []),
   ];
+  const audioQaDecisionTokens = resultsByIdx.reduce(
+    (sum, r) => sum + (r.qaTelemetry?.decisionTokens || 0),
+    0
+  );
+  const audioQaEvaluatedSegments = resultsByIdx.reduce(
+    (sum, r) => sum + (r.qaTelemetry?.evaluatedSegments || 0),
+    0
+  );
+  const audioQaRetriedSegments = resultsByIdx.reduce(
+    (sum, r) => sum + (r.qaTelemetry?.retriedSegments || 0),
+    0
+  );
+  const audioQaTotalRetries = resultsByIdx.reduce(
+    (sum, r) => sum + (r.qaTelemetry?.totalRetries || 0),
+    0
+  );
+  const audioQaRetriedSlots = resultsByIdx
+    .filter((r) => (r.qaTelemetry?.retriedSegments || 0) > 0)
+    .map((r) => r.item.slotId);
+  const audioQaSummary =
+    audioQaDecisionTokens > 0 || audioQaRetriedSegments > 0
+      ? {
+          decisionTokens: audioQaDecisionTokens,
+          evaluatedSegments: audioQaEvaluatedSegments,
+          retriedSegments: audioQaRetriedSegments,
+          totalRetries: audioQaTotalRetries,
+          retriedSlots: audioQaRetriedSlots,
+        }
+      : undefined;
   const durationMs = Date.now() - startTimeMs;
 
   const manifestPath = path.join(stage4OutDir, 'audio_manifest.json');
@@ -2243,6 +2293,7 @@ export async function runStage4Flow(input: {
         ...(voiceLockOnlyUsage.totalTokens > 0
           ? { voiceLockTokens: voiceLockOnlyUsage.totalTokens }
           : {}),
+        ...(audioQaSummary ? { audioQa: audioQaSummary } : {}),
         totalTokens: aggUsage.totalTokens,
         generatedAt: new Date().toISOString(),
         items,
@@ -2276,6 +2327,11 @@ export async function runStage4Flow(input: {
     `- **Thinking Tokens:** ${aggUsage.thoughtsTokens}`,
     `- **Output Tokens:** ${aggUsage.outputTokens}`,
     `- **Total Tokens:** ${aggUsage.totalTokens}${hasAuxStage4Tokens ? ` (${tokenBreakdownParts.join(', ')})` : ''}`,
+    ...(audioQaSummary
+      ? [
+          `- **Multimodal Audio QA (\`${stage4DecisionStack.decisionModel}\`):** ${audioQaSummary.evaluatedSegments} segment(s) checked (${audioQaSummary.decisionTokens} decision tokens, ${audioQaSummary.retriedSegments} retried segment(s)${audioQaSummary.retriedSlots.length > 0 ? `: ${audioQaSummary.retriedSlots.map((s) => `\`${s}\``).join(', ')}` : ''})`,
+        ]
+      : []),
     ...(directorTraceLines.length > 0
       ? [
           '',
@@ -2315,6 +2371,7 @@ export async function runStage4Flow(input: {
       ...(voiceLockOnlyUsage.totalTokens > 0
         ? { voiceLockTokens: voiceLockOnlyUsage.totalTokens }
         : {}),
+      ...(audioQaSummary ? { audioQa: audioQaSummary } : {}),
       inputTokens: aggUsage.inputTokens,
       thoughtsTokens: aggUsage.thoughtsTokens,
       outputTokens: aggUsage.outputTokens,

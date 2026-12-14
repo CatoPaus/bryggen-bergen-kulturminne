@@ -33,7 +33,14 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 You are an expert researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
 
 TASK:
-Conduct in-depth research on: {{topic}}. Outline the core arguments, evidence, and data as an **Open Knowledge Format (`OKF v0.3`)** concept document.
+Conduct in-depth research in **Norwegian Bokmål (`nb-NO`)** on: {{topic}}. Outline the core historical, legal, institutional, and conservation findings as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Regulatory Guide`).
+
+Focus strictly on primary authoritative ground-truth research:
+- **UNESCO verdensarvstatus og historisk betydning**: Innskrivingsår, kriterier, hanseatisk historie, bybranner (bl.a. 1702 og 1955) og dagens trehusbebyggelse.
+- **Rettslig vern etter kulturminneloven**: Automatisk fredning av kulturlag/middelaldergrunn (§ 4), vedtaksfredning av bygninger (§ 15), sikringssoner/buffersoner og dispensasjonskrav — med eksakt forankring i de hydrerte referansene i `workspace/bundle/references/lovdata-kulturminneloven.md`.
+- **Forvaltningsansvar og aktører**: Rollefordeling mellom Riksantikvaren, Vestland fylkeskommune, Bergen kommune, Stiftelsen Bryggen (hydrert i `workspace/bundle/references/stiftelsen-bryggen-og-stedsdata.md`) og private eiere.
+- **Konservering, klima og risikofaktorer**: Grunnvannsnivå og råteskader på kulturlag/fundamenter, brannsikring, havnivåstigning, turisme og vedlikeholdsprosjektet for Bryggen (Prosjekt Bryggen).
+- **Ikke** lag sjekklister (`- [ ]`), opplæringsmoduler, quiz eller muntlige manus i Stage 1 — disse produseres i Stage 2 etter kildekontroll.
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:

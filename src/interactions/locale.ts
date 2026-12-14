@@ -172,6 +172,16 @@ export interface IcmUiLocale {
   themeDarkLabel?: string;
   themeToggleTitle?: string;
   inspectorButtonLabel?: string;
+  verifyPdfBtn?: string;
+  pdfReaderTitle?: string;
+  pdfSearchPlaceholder?: string;
+  pdfMatchesCount?: string;
+  pdfNextMatchBtn?: string;
+  pdfCitedClaimsHeading?: string;
+  pdfSandboxNotice?: string;
+  pdfScannedNotice?: string;
+  pdfUnavailableNotice?: string;
+  openExternalPdfBtn?: string;
 }
 
 export type OkfLocaleUiStrings = IcmUiLocale;
@@ -229,11 +239,13 @@ export interface IcmProsodyLocale {
   dollarSingular: string;
   dollarPlural: string;
   per: string;
+  numberSign?: string;
   atSign?: string;
   dot?: string;
   divisions?: string[];
   cardinals?: Record<string, string>;
   cardinalTensJoiner?: string;
+  cardinalHundredJoiner?: string;
   cardinalUnitBeforeTen?: boolean;
   cardinalsInflect?: boolean;
   cardinalOneInvariant?: boolean;
@@ -431,6 +443,19 @@ export const DEFAULT_ICM_UI_LOCALE: IcmUiLocale = {
   themeDarkLabel: '🌙 Dark',
   themeToggleTitle: 'Switch between Light and Dark theme',
   inspectorButtonLabel: '🔍 A2UI Surface & Data Model Inspector',
+  verifyPdfBtn: '📄 Verify PDF Text',
+  pdfReaderTitle: '📄 PDF Source Verification Reader',
+  pdfSearchPlaceholder: '🔎 Filter / highlight in extracted PDF text...',
+  pdfMatchesCount: '{count} matches',
+  pdfNextMatchBtn: 'Next ↓',
+  pdfCitedClaimsHeading: 'Cited Claims in Concept ({count})',
+  pdfSandboxNotice:
+    'Embedded IDE previews sandbox Chrome’s native PDF plugin (ERR_BLOCKED_BY_CLIENT). Verify the extracted PDF text and cryptographic SHA-256 digest below, or copy the URL to view original page layout in an external browser tab.',
+  pdfScannedNotice:
+    'This PDF contains scanned or vector graphics without an embedded selectable text layer. Copy the URL above to view the pages in an external browser tab.',
+  pdfUnavailableNotice:
+    'Extracted PDF text is not cached for this source yet. Copy the URL above to open the PDF in an external browser tab.',
+  openExternalPdfBtn: '↗ Open PDF',
 };
 
 export const DEFAULT_EN_UI_LOCALE: IcmUiLocale = DEFAULT_ICM_UI_LOCALE;
@@ -481,6 +506,7 @@ export const DEFAULT_ICM_PROSODY_LOCALE: IcmProsodyLocale = {
   dollarSingular: 'dollar',
   dollarPlural: 'dollars',
   per: 'per',
+  numberSign: 'number',
   atSign: 'at',
   dot: 'dot',
   cardinals: {},
@@ -731,6 +757,9 @@ export function mergeIcmLocalePack(
     ...(typeof rawProsody.cardinalTensJoiner === 'string'
       ? { cardinalTensJoiner: rawProsody.cardinalTensJoiner }
       : {}),
+    ...(typeof rawProsody.cardinalHundredJoiner === 'string'
+      ? { cardinalHundredJoiner: rawProsody.cardinalHundredJoiner }
+      : {}),
     ...(typeof rawProsody.cardinalUnitBeforeTen === 'boolean'
       ? { cardinalUnitBeforeTen: rawProsody.cardinalUnitBeforeTen }
       : {}),
@@ -774,6 +803,7 @@ export function mergeIcmLocalePack(
     if (
       k === 'cardinals' ||
       k === 'cardinalTensJoiner' ||
+      k === 'cardinalHundredJoiner' ||
       k === 'cardinalUnitBeforeTen' ||
       k === 'cardinalsInflect' ||
       k === 'cardinalOneInvariant' ||
@@ -792,6 +822,16 @@ export function mergeIcmLocalePack(
   }
 
   if (isNonEnglishPack) {
+    if (
+      !(
+        typeof rawProsody.numberSign === 'string' &&
+        rawProsody.numberSign.trim() &&
+        rawProsody.numberSign.trim().toLowerCase() !==
+          String(DEFAULT_ICM_PROSODY_LOCALE.numberSign || 'number').toLowerCase()
+      )
+    ) {
+      delete cleanProsody.numberSign;
+    }
     if (!(typeof rawProsody.atSign === 'string' && rawProsody.atSign.trim())) {
       delete cleanProsody.atSign;
     }

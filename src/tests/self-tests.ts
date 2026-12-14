@@ -4,7 +4,7 @@ import * as os from 'os';
 import { execFileSync, spawnSync } from 'child_process';
 import { fileURLToPath } from 'url';
 
-import { DECISIONS_API_URL, DEFAULT_EN_UI_LOCALE, DEFAULT_ICM_LOCALE, DEFAULT_LOCKED_VOICE_VERBATIM_STYLE, FLASH_TTS_TERMINAL_PAUSE_TAG, GEMINI_4_CARBON_MODEL, GEMINI_4_HYDROGEN_MODEL, GEMINI_4_NEON_MODEL, GEMINI_DECISION_MODEL, GEMINI_FLASH_TTS_MODEL, GEMINI_NANO_BANANA_MODEL, INTERACTIONS_API_URL, type IcmLocalePack, MAX_TTS_CHARS_PER_CALL, VOICES_API_URL, buildGoogleDecisionsRequestBody, buildInteractionInputSteps, buildJevDecisionsRequestBody, buildOpenAiDecisionsRequestBody, buildVoiceLockQaSpec, clampThinkingLevelForModel, computeVoiceLockFingerprint, condenseVoiceDesignPromptForRetry, createPromptedVoice, deleteStoredVoice, detectMediaMimeAndExtension, ensureFlashTtsTerminalPauseTag, ensureWorkspaceLockedVoice, evaluateDecisions, evaluateVoiceLockQaAnswers, generateFlashTtsAudioInteraction, getPrebuiltStudioVoiceProfile, inferBcp47LanguageCode, isCustomVoiceId, isPrebuiltStudioVoiceName, loadDotEnvIfExists, loadStagePromptContract, loadWorkspaceLocale, mergeIcmLocalePack, normalizeDecisionAnswers, normalizeGemini4ModelId, parseWavMetadata, renderPromptTemplate, resampleWav16BitMono, resolveOksModelStack, resolveWorkspaceLocalePath, routeStageComputeWithDecision, saveWorkspaceLocale, selectGemini4TierModel, splitTtsTranscriptIntoSafeChunks, streamGemini4Interaction, supportsMidConversationSystemInput, sanitizeStyleForLockedVoice, unwrapUtteranceFinalParenthetical, wrapPcm16InWavHeader } from '../interactions/index.js';
+import { DECISIONS_API_URL, DEFAULT_EN_UI_LOCALE, DEFAULT_ICM_LOCALE, DEFAULT_LOCKED_VOICE_VERBATIM_STYLE, DEFAULT_WAV_TRAILING_SILENCE_MS, FLASH_TTS_TERMINAL_PAUSE_TAG, GEMINI_4_CARBON_MODEL, GEMINI_4_HYDROGEN_MODEL, GEMINI_4_NEON_MODEL, GEMINI_DECISION_MODEL, GEMINI_FLASH_TTS_MODEL, GEMINI_NANO_BANANA_MODEL, INTERACTIONS_API_URL, type IcmLocalePack, MAX_TTS_CHARS_PER_CALL, VOICES_API_URL, buildGoogleDecisionsRequestBody, buildInteractionInputSteps, buildJevDecisionsRequestBody, buildOpenAiDecisionsRequestBody, buildTtsSegmentAudioQaSpec, buildVoiceLockQaSpec, clampThinkingLevelForModel, computeVoiceLockFingerprint, condenseVoiceDesignPromptForRetry, createPromptedVoice, deleteStoredVoice, detectAbruptWavSpeechCutoff, detectMediaMimeAndExtension, ensureFlashTtsTerminalPauseTag, ensureWavTrailingSilence, ensureWorkspaceLockedVoice, evaluateDecisions, evaluateTtsSegmentAudioQaAnswers, evaluateVoiceLockQaAnswers, generateFlashTtsAudioInteraction, getPrebuiltStudioVoiceProfile, inferBcp47LanguageCode, isCustomVoiceId, isPrebuiltStudioVoiceName, loadDotEnvIfExists, loadStagePromptContract, loadWorkspaceLocale, mergeIcmLocalePack, normalizeDecisionAnswers, normalizeGemini4ModelId, parseWavMetadata, prepareFlashTtsLeafTranscript, renderPromptTemplate, resampleWav16BitMono, resolveOksModelStack, resolveWorkspaceLocalePath, routeStageComputeWithDecision, saveWorkspaceLocale, selectGemini4TierModel, splitTtsTranscriptIntoSafeChunks, streamGemini4Interaction, supportsMidConversationSystemInput, sanitizeStyleForLockedVoice, unwrapUtteranceFinalParenthetical, verifyVoiceLockSampleLexicalIntegrity, wrapPcm16InWavHeader } from '../interactions/index.js';
 import { type OkfAdjudicationItem, appendBundleLog, applyIntermissionAdjudications, cleanGroundingLinks, curateOkfSources, decodeHtmlEntities, enrichBareDomainSourceTitle, extractHtmlModifiedFromSnippet, extractHtmlTitleFromSnippet, extractIntermissionAdjudications, extractPdfModifiedFromLatin1, findTrailingRelatedConceptsHeadingIndex, formatSourceUrlMiddleEllipsis, generateSourceSlugId, getCanonicalSourceDedupeKeys, getOkfTrustTier, healOrphanOkfFootnotes, inferSourceMimeTypeFromUrl, injectBidirectionalBundleLinks, inspectReferenceExtractionIntegrity, inspectSourceDomainProvenance, isDynamicClockEchoLastModified, isInternalConceptLinkBullet, isLowSignalGroundingUrl, isMultiRecordArchiveUrl, isOkfBlank, isOkfStale, isOkfStatusCurrent, isPdfBlockedByBrowserCsp, mergeConceptDocuments, mergeStage1PublicGapAddendum, normalizeCanonicalSourceUrl, normalizeHttpMimeType, normalizeOkfActor, normalizeOkfSources, normalizeOkfTags, parseOkfDocument, parseOkfTimestampMs, parsePdfDateToIso, regenerateBundleIndexes, resolveRedirect, sanitizeDominantScriptBpeOutliers, serializeOkfDocument, shouldUpgradeSourceTitle, stripTrailingEmptyCitationSection, stripTrailingPortalViewChrome, syncRunToBundle, transliterateNordicAscii, truncateSlugAtWordBoundary, validateOkfBundle } from '../okf/index.js';
 import { OKF_VIZ_CSS, OKF_VIZ_JS, detectIcmDomainMode, detectIcmLanguage, generateBundleVisualization, walkBundleConcepts } from '../viz/index.js';
 import { A2UI_BASIC_CATALOG_ID, A2UI_ICM_CATALOG_ID, A2UI_PING_PONG_MAX_HEADER_SIZE, A2UI_STUDIO_CSS, A2UI_STUDIO_JS, type A2uiEnvelopeMessage, type A2uiUpdateComponentsMessage, type A2uiUpdateDataModelMessage, DEFAULT_MAX_ARTIFACT_AUDIO_BYTES, DEFAULT_TARGET_ARTIFACT_HTML_BYTES, cleanChecklistLabel, closeActiveA2uiPingPongListener, extractChecklistGroupsFromMarkdown, extractDiagramsFromMarkdown, generateA2uiSurface, hasAntigravityBrowserCapability, isAllowedA2uiMediaUrl, normalizeStage2ForA2ui, setJsonPointer, startA2uiPingPongListener, syncA2uiToArtifactDir, validateA2uiSurfaceMessages } from '../a2ui/index.js';
@@ -14276,7 +14276,7 @@ export async function runIcmSelfTests(): Promise<{ passed: number }> {
         sanitizeStyleForLockedVoice(DEFAULT_LOCKED_VOICE_VERBATIM_STYLE) ===
           DEFAULT_LOCKED_VOICE_VERBATIM_STYLE &&
           capturedStage4Styles.length === 3 &&
-          capturedStage4Styles.every((st) => st === DEFAULT_LOCKED_VOICE_VERBATIM_STYLE) &&
+          capturedStage4Styles.every((st) => st === null) &&
           p9uCandidates0.length === 4 &&
           p9uCandidates0[0]?.kind === 'select-value' &&
           p9uCandidates0[1]?.kind === 'select-value' &&
@@ -14295,7 +14295,7 @@ export async function runIcmSelfTests(): Promise<{ passed: number }> {
           pass2Merged.markdown.includes('[^dsb-norms]: National Safety Directorate') &&
           pass2Merged.markdown.includes('[^national-dir]: National Kindergarten Directory') &&
           !pass2Merged.markdown.includes('[SELECT:'),
-        `P9.u attaches DEFAULT_LOCKED_VOICE_VERBATIM_STYLE to non-English locked-voice Stage 4 turns, includes select-value conflicts in gap candidates, matches [SELECT:...] option values with note preservation, and preserves prior gap-addendum bullets across incremental --resolve-gaps runs (styles=${JSON.stringify(capturedStage4Styles)}, adjs2=${JSON.stringify(p9uAdjs2)})`
+        `P9.u omits synthetic English style meta-instructions on custom locked-voice Stage 4 turns per Voice Design docs, includes select-value conflicts in gap candidates, matches [SELECT:...] option values with note preservation, and preserves prior gap-addendum bullets across incremental --resolve-gaps runs (styles=${JSON.stringify(capturedStage4Styles)}, adjs2=${JSON.stringify(p9uAdjs2)})`
       );
     }
 
@@ -14942,15 +14942,19 @@ export async function runIcmSelfTests(): Promise<{ passed: number }> {
         `P9.aa unwraps paragraph/utterance-final standalone parenthetical quantities to prevent TTS EOS clipping while preserving mid-sentence parentheticals and defining initialisms (nb=${JSON.stringify(srvTailParenNb)}, cliNb=${JSON.stringify(cliTailParenNb)}, de=${JSON.stringify(srvTailParenDe)}, en=${JSON.stringify(srvTailParenEn)}, cliEn=${JSON.stringify(cliTailParenEn)})`
       );
 
-      // Phase P9.ab: Gemini 3.8 Flash TTS terminal `<short pause>` EOS syllable-release guard
+      // Phase P9.ab + P9.ad: Gemini 3.8 Flash TTS clean verbatim leaf transport (no post-period `<short pause>` hallucination trigger)
+      // paired with deterministic `180 ms` digital zero-PCM trailing room-tone silence (`ensureWavTrailingSilence`)
       assert(
         ensureFlashTtsTerminalPauseTag('') === '' &&
           ensureFlashTtsTerminalPauseTag('   ') === '' &&
+          FLASH_TTS_TERMINAL_PAUSE_TAG === '<short pause>' &&
           ensureFlashTtsTerminalPauseTag('Samarbeidsutvalget fastsetter barnehagens årsplan.') ===
-            `Samarbeidsutvalget fastsetter barnehagens årsplan. ${FLASH_TTS_TERMINAL_PAUSE_TAG}` &&
-          ensureFlashTtsTerminalPauseTag('Hold on. <short pause>') === 'Hold on. <short pause>' &&
-          ensureFlashTtsTerminalPauseTag('Wait here. <long pause>  ') === 'Wait here. <long pause>',
-        'P9.ab ensureFlashTtsTerminalPauseTag appends <short pause> idempotently without duplicating existing terminal pause tags'
+            'Samarbeidsutvalget fastsetter barnehagens årsplan.' &&
+          ensureFlashTtsTerminalPauseTag('Hold on. <short pause>') === 'Hold on.' &&
+          ensureFlashTtsTerminalPauseTag('Hold on... <short pause> Alright.') ===
+            'Hold on... <short pause> Alright.' &&
+          ensureFlashTtsTerminalPauseTag('Wait here. <long pause>  ') === 'Wait here.',
+        'P9.ab/P9.ad prepareFlashTtsLeafTranscript strips dangling post-period pause tags while preserving mid-utterance inline pause tags'
       );
 
       {
@@ -14958,7 +14962,12 @@ export async function runIcmSelfTests(): Promise<{ passed: number }> {
         const origKey = process.env.GEMINI_API_KEY;
         process.env.GEMINI_API_KEY = 'test-p9ab-tts-key';
         const capturedContentArrays: Array<Array<{ text: string }>> = [];
-        const stubWav = wrapPcm16InWavHeader(Buffer.alloc(2400, 0), 24000, 1);
+        // Non-silent 50 ms tone WAV (1200 frames @ 24 kHz = 50 ms) to verify idempotent +180 ms digital trailing silence
+        const tonePcm = Buffer.alloc(2400, 0);
+        for (let f = 0; f < 1200; f++) {
+          tonePcm.writeInt16LE(1200, f * 2);
+        }
+        const stubWav = wrapPcm16InWavHeader(tonePcm, 24000, 1);
         globalThis.fetch = (async (_url: any, init?: any) => {
           const body = JSON.parse(String(init?.body || '{}'));
           const parts = Array.isArray(body?.input?.[0]?.content) ? body.input[0].content : [];
@@ -14986,21 +14995,17 @@ export async function runIcmSelfTests(): Promise<{ passed: number }> {
         }) as typeof fetch;
 
         try {
-          // 942-char two-sentence boundary turn (> 936 effective max without pause tag, <= 950 raw cap):
-          // must split cleanly into two chunks so every transmitted leaf stays <= MAX_TTS_CHARS_PER_CALL (950)
-          // and ends with ` <short pause>`.
-          const sentA = `${'A'.repeat(470)}.`;
-          const sentB = `${'B'.repeat(469)}.`;
-          const boundary942 = `${sentA} ${sentB}`;
-          await generateFlashTtsAudioInteraction({
-            transcriptText: boundary942,
+          const sentA = `${'A'.repeat(425)}.`;
+          const sentB = `${'B'.repeat(425)}.`;
+          const boundary853 = `${sentA} ${sentB}`;
+          const splitRes = await generateFlashTtsAudioInteraction({
+            transcriptText: boundary853,
             voice: 'voice_locked_sulafat',
             languageCode: 'nb-NO',
             sampleRate: 24000,
           });
 
-          // Prebuilt 2-speaker single-call dialogue: only final turn gets terminal `<short pause>` before EOS
-          await generateFlashTtsAudioInteraction({
+          const multiRes = await generateFlashTtsAudioInteraction({
             turns: [
               { speaker: 'Guide', voice: 'Sulafat', text: 'Opening context sentence.' },
               { speaker: 'Specialist', voice: 'Charon', text: 'Closing statutory duty.' },
@@ -15013,20 +15018,30 @@ export async function runIcmSelfTests(): Promise<{ passed: number }> {
             sampleRate: 24000,
           });
 
+          const expectedSilenceFrames = Math.round(
+            (24000 * DEFAULT_WAV_TRAILING_SILENCE_MS) / 1000
+          );
+          const multiMeta = parseWavMetadata(multiRes.audioBuffer);
+          const splitMeta = parseWavMetadata(splitRes.audioBuffer);
+          const repaddedMulti = ensureWavTrailingSilence(multiRes.audioBuffer);
+
           assert(
-            boundary942.length === 942 &&
+            MAX_TTS_CHARS_PER_CALL === 820 &&
+              boundary853.length === 853 &&
               capturedContentArrays.length === 3 &&
               capturedContentArrays[0].length === 1 &&
               capturedContentArrays[1].length === 1 &&
-              capturedContentArrays[0][0].text.endsWith(` ${FLASH_TTS_TERMINAL_PAUSE_TAG}`) &&
-              capturedContentArrays[1][0].text.endsWith(` ${FLASH_TTS_TERMINAL_PAUSE_TAG}`) &&
+              !capturedContentArrays[0][0].text.includes('<short pause>') &&
+              !capturedContentArrays[1][0].text.includes('<short pause>') &&
               capturedContentArrays[0][0].text.length <= MAX_TTS_CHARS_PER_CALL &&
               capturedContentArrays[1][0].text.length <= MAX_TTS_CHARS_PER_CALL &&
               capturedContentArrays[2].length === 2 &&
               capturedContentArrays[2][0].text === 'Opening context sentence.' &&
-              capturedContentArrays[2][1].text ===
-                `Closing statutory duty. ${FLASH_TTS_TERMINAL_PAUSE_TAG}`,
-            `P9.ab generateFlashTtsAudioInteraction appends terminal <short pause> EOS cushion across single-speaker leaf chunks and multi-speaker final turns while enforcing <= ${MAX_TTS_CHARS_PER_CALL} chars on 937..950-char boundary inputs`
+              capturedContentArrays[2][1].text === 'Closing statutory duty.' &&
+              multiMeta.dataBytes === (1200 + expectedSilenceFrames) * 2 &&
+              repaddedMulti.length === multiRes.audioBuffer.length &&
+              splitMeta.dataBytes === (1200 + expectedSilenceFrames) * 2 * 2,
+            `P9.ab/P9.ad generateFlashTtsAudioInteraction enforces <= ${MAX_TTS_CHARS_PER_CALL} chars without post-period pause tags and appends idempotent ${DEFAULT_WAV_TRAILING_SILENCE_MS}ms digital zero-PCM trailing room-tone silence`
           );
         } finally {
           globalThis.fetch = origFetch;
@@ -15097,13 +15112,1025 @@ export async function runIcmSelfTests(): Promise<{ passed: number }> {
           cliP9acEn === 'Alarm inspection under fire code, NFPA 72.' &&
           srvP9acFr === 'Obligation conforme au code, article 4.2.' &&
           unwrapUtteranceFinalParenthetical('Samarbeidsutvalget (S-U).') === 'Samarbeidsutvalget (S-U).' &&
-          ensureFlashTtsTerminalPauseTag('Barns rett til medvirkning (paragraf tre).') ===
-            `Barns rett til medvirkning, paragraf tre. ${FLASH_TTS_TERMINAL_PAUSE_TAG}` &&
+          prepareFlashTtsLeafTranscript('Barns rett til medvirkning (paragraf tre).') ===
+            'Barns rett til medvirkning, paragraf tre.' &&
           ensureFlashTtsTerminalPauseTag(
             `Barns rett til medvirkning (paragraf tre). ${FLASH_TTS_TERMINAL_PAUSE_TAG}`
-          ) === `Barns rett til medvirkning, paragraf tre. ${FLASH_TTS_TERMINAL_PAUSE_TAG}`,
-        `P9.ac unwraps word-only and mixed utterance-final parenthetical citations/qualifiers across prepareTextForStudioTts, normalizeTextForTts, and ensureFlashTtsTerminalPauseTag while preserving defining initialisms, word-attached morphology, and standalone parenthetical sentences (nb=${JSON.stringify(srvP9acSpelledNb)}, sym=${JSON.stringify(srvP9acSymbolNb)}, en=${JSON.stringify(srvP9acEn)}, fr=${JSON.stringify(srvP9acFr)})`
+          ) === 'Barns rett til medvirkning, paragraf tre.',
+        `P9.ac unwraps word-only and mixed utterance-final parenthetical citations/qualifiers across prepareTextForStudioTts, normalizeTextForTts, and prepareFlashTtsLeafTranscript while preserving defining initialisms, word-attached morphology, and standalone parenthetical sentences (nb=${JSON.stringify(srvP9acSpelledNb)}, sym=${JSON.stringify(srvP9acSymbolNb)}, en=${JSON.stringify(srvP9acEn)}, fr=${JSON.stringify(srvP9acFr)})`
       );
+
+      // Phase P9.ad: Per-turn Stage 4 Multimodal Audio QA + targeted auto-retry (`04_audio_qa_<slot>_seg<N>`),
+      // 3-check Voice Lock QA (`hasCleanLexicalAndVocalFidelity`), and 6 language-neutral Layer 3 prosody normalizers
+      // (`2026/2027` & `2021–2025` year spans, `1a–1b`, `(59-001)` serial IDs, `(#13)` hash numbers, `SSP3-7.0` code decimals, `cardinalHundredJoiner`, and Titlecase `Prop. 1 S` extraction)
+      {
+        const p9adNbLocale = mergeIcmLocalePack({
+          ...p9xNbLocale,
+          prosody: {
+            ...p9xNbLocale.prosody!,
+            to: 'til',
+            section: 'paragraf',
+            sections: 'paragrafene',
+            cardinalHundredJoiner: ' og ',
+            cardinals: {
+              '0': 'null',
+              '1': 'en',
+              '2': 'to',
+              '3': 'tre',
+              '4': 'fire',
+              '5': 'fem',
+              '6': 'seks',
+              '7': 'sju',
+              '8': 'åtte',
+              '9': 'ni',
+              '13': 'tretten',
+              '15': 'femten',
+              '100': 'hundre',
+            },
+            abbreviations: {
+              ...(p9xNbLocale.prosody?.abbreviations || {}),
+              'nr.': 'nummer',
+              'Prop.': 'proposisjon',
+            },
+          },
+        });
+
+        const rawP9adNb =
+          'Planåret 2026/2027 og Forvaltningsplan 2021–2025 dekker hovedområdet (59-001), Finnegården 1a–1b (59-002) og buffersone (#13) etter § 104, §§ 15 og 15 a, Prop. 1 S (2026–2027) og klimascenario SSP3-7.0.';
+        const srvP9adNb = prepareTextForStudioTts(rawP9adNb, p9adNbLocale);
+        const cliP9adNb = String(p9xHooks.normalizeTextForTts(rawP9adNb, p9adNbLocale));
+
+        const rawP9adEn =
+          'Fiscal year 2026/27 and plan (2021-2025) cover zone (59-001), blocks 1a–1b, area (#13), and scenario SSP3-7.0.';
+        const srvP9adEn = prepareTextForStudioTts(rawP9adEn, 'en-US');
+        const cliP9adEn = String(p9xHooks.normalizeTextForTts(rawP9adEn, 'en-US'));
+
+        const p9adAbbrevs = extractAttestedDottedAbbreviations(
+          'I Prop. 1 S (2026–2027) og Art. 5 jf. kap. 14 er beløpet fastsatt. Neste setning starter normalt. Slutt 2026.'
+        );
+
+        const vlSpec = buildVoiceLockQaSpec({
+          languageCode: 'nb-NO',
+          voiceDesignPrompt: 'En rolig studioformidler som snakker standard bokmål.',
+        });
+        const vlRejectPseudo = evaluateVoiceLockQaAnswers({
+          matchesTargetLanguage: { noul: 0.94 },
+          matchesRequestedDialectAndStandard: { noul: 0.91 },
+          hasCleanLexicalAndVocalFidelity: { noul: 0.22 },
+        });
+        const segQaSpec = buildTtsSegmentAudioQaSpec({
+          expectedTranscript: 'Effektiv sikring krever daglig disiplin.',
+          languageCode: 'nb-NO',
+        });
+        const segQaFail = evaluateTtsSegmentAudioQaAnswers({
+          has_unscripted_or_hallucinated_speech: { noul: 0.91 },
+          has_clipped_or_truncated_speech: { noul: 0.04 },
+          has_severe_vocal_glitch_or_mispronunciation: { noul: 0.08 },
+        });
+        const segQaPass = evaluateTtsSegmentAudioQaAnswers({
+          has_unscripted_or_hallucinated_speech: { noul: 0.05 },
+          has_clipped_or_truncated_speech: { noul: 0.03 },
+          has_severe_vocal_glitch_or_mispronunciation: { noul: 0.06 },
+        });
+
+        // End-to-end `runStage4Flow` targeted per-turn Audio QA retry test:
+        // Turn 1 passes on attempt 1; Turn 2 fails `has_unscripted_or_hallucinated_speech` (0.88) on attempt 1
+        // and passes (0.04) on retry 1 -> total TTS calls = 3 (only Turn 2 retried!)
+        const tmpP9adDir = fs.mkdtempSync(path.join(os.tmpdir(), 'icm-p9ad-'));
+        const origFetchP9ad = globalThis.fetch;
+        const origKeyP9ad = process.env.GEMINI_API_KEY;
+        process.env.GEMINI_API_KEY = 'test-p9ad-key';
+        let ttsCallsP9ad = 0;
+        const qaCheckpointsP9ad: string[] = [];
+        let postMetaP9ad: Record<string, any> = {};
+        let audioQaOffContractVal: boolean | undefined;
+        try {
+          const wsDir = path.join(tmpP9adDir, 'workspace');
+          const promptsDir = path.join(tmpP9adDir, 'prompts');
+          const runId = 'p9ad-run-1797200000000';
+          const s2Out = path.join(wsDir, 'runs', runId, 'stages', '02_script', 'output');
+          fs.mkdirSync(s2Out, { recursive: true });
+          fs.mkdirSync(promptsDir, { recursive: true });
+          fs.writeFileSync(
+            path.join(promptsDir, '04_audio_off.md'),
+            ['---', 'model: gemini-3.8-flash-tts', 'audioQa: false', 'output:', '  format: audio', '---', ''].join('\n'),
+            'utf-8'
+          );
+          audioQaOffContractVal = loadStagePromptContract('04_audio_off', promptsDir).audioQa;
+
+          fs.writeFileSync(
+            path.join(promptsDir, '04_audio.md'),
+            [
+              '---',
+              'model: gemini-3.8-flash-tts',
+              'languageCode: "en-US"',
+              'voiceLock: false',
+              'dialogueMode: "alternating"',
+              'primarySpeaker: "Guide"',
+              'primaryVoice: "voice_custom_guide"',
+              'secondarySpeaker: "Specialist"',
+              'secondaryVoice: "voice_custom_spec"',
+              'sampleRate: 24000',
+              'output:',
+              '  format: audio',
+              '---',
+              '',
+            ].join('\n'),
+            'utf-8'
+          );
+          fs.writeFileSync(
+            path.join(s2Out, 'script_draft.json'),
+            JSON.stringify({
+              title: 'Audio QA Retry Test',
+              scriptBody: 'First turn stays completely clean.\n\nSecond turn initially hallucinates a sign-off.',
+              trainingModules: [],
+            }),
+            'utf-8'
+          );
+
+          const cleanToneWav = wrapPcm16InWavHeader(Buffer.alloc(1600, 0), 24000, 1);
+          globalThis.fetch = (async (reqUrl: RequestInfo | URL, reqInit?: RequestInit) => {
+            const u = String(reqUrl);
+            if (u === INTERACTIONS_API_URL) {
+              ttsCallsP9ad++;
+              return new Response(
+                JSON.stringify({
+                  id: `int_p9ad_${ttsCallsP9ad}`,
+                  status: 'completed',
+                  steps: [
+                    {
+                      type: 'model_output',
+                      content: [
+                        {
+                          type: 'audio',
+                          mime_type: 'audio/wav',
+                          data: cleanToneWav.toString('base64'),
+                        },
+                      ],
+                    },
+                  ],
+                  usage: { total_input_tokens: 30, total_output_tokens: 70, total_tokens: 100 },
+                }),
+                { status: 200, headers: { 'content-type': 'application/json' } }
+              );
+            }
+            if (u === DECISIONS_API_URL) {
+              const decBody = JSON.parse(String(reqInit?.body || '{}'));
+              const qKeys = Object.keys(decBody?.questions || {});
+              const txtInput = JSON.stringify(decBody?.input || '');
+              const isSeg2FirstTry =
+                txtInput.includes('Second turn initially hallucinates') &&
+                qaCheckpointsP9ad.filter((x) => x === 'seg2').length === 0;
+              qaCheckpointsP9ad.push(
+                txtInput.includes('Second turn initially hallucinates') ? 'seg2' : 'seg1'
+              );
+              const answers: Record<string, any> = {};
+              for (const qk of qKeys) {
+                answers[qk] = {
+                  noul:
+                    isSeg2FirstTry && qk === 'has_unscripted_or_hallucinated_speech' ? 0.88 : 0.04,
+                };
+              }
+              return new Response(
+                JSON.stringify({
+                  model: GEMINI_DECISION_MODEL,
+                  answers,
+                  usage: { total_input_tokens: 40, total_output_tokens: 0, total_tokens: 40 },
+                }),
+                { status: 200, headers: { 'content-type': 'application/json' } }
+              );
+            }
+            throw new Error(`Unexpected fetch in P9.ad: ${u}`);
+          }) as typeof fetch;
+
+          await runStage4Flow({
+            workspaceRoot: wsDir,
+            runId,
+            promptDir: promptsDir,
+            concurrency: 1,
+          });
+          postMetaP9ad = JSON.parse(
+            fs.readFileSync(path.join(wsDir, 'runs', runId, 'meta.json'), 'utf-8')
+          );
+        } finally {
+          globalThis.fetch = origFetchP9ad;
+          if (origKeyP9ad === undefined) delete process.env.GEMINI_API_KEY;
+          else process.env.GEMINI_API_KEY = origKeyP9ad;
+          fs.rmSync(tmpP9adDir, { recursive: true, force: true });
+        }
+
+        assert(
+          srvP9adNb.includes('2026 til 2027') &&
+            srvP9adNb.includes('2021 til 2025') &&
+            srvP9adNb.includes('(59, null null en)') &&
+            srvP9adNb.includes('1a til 1b (59, null null to)') &&
+            srvP9adNb.includes('(nummer tretten)') &&
+            srvP9adNb.includes('paragraf hundre og fire') &&
+            srvP9adNb.includes('paragrafene femten og femten a') &&
+            srvP9adNb.includes('proposisjon 1 S (2026 til 2027)') &&
+            srvP9adNb.includes('SSP3 7,0') &&
+            cliP9adNb.includes('2026 til 2027') &&
+            cliP9adNb.includes('2021 til 2025') &&
+            cliP9adNb.includes('(59, null null en)') &&
+            cliP9adNb.includes('(nummer 13)') &&
+            cliP9adNb.includes('SSP3 7,0') &&
+            srvP9adEn.includes('2026 to 2027') &&
+            srvP9adEn.includes('(2021 to 2025)') &&
+            srvP9adEn.includes('(59, 0 0 1)') &&
+            srvP9adEn.includes('1a to 1b') &&
+            srvP9adEn.includes('(number 13)') &&
+            srvP9adEn.includes('SSP3 7.0') &&
+            cliP9adEn.includes('2026 to 2027') &&
+            cliP9adEn.includes('(59, 0 0 1)') &&
+            cliP9adEn.includes('(number 13)') &&
+            cliP9adEn.includes('SSP3 7.0') &&
+            p9adAbbrevs.includes('Prop.') &&
+            p9adAbbrevs.includes('Art.') &&
+            p9adAbbrevs.includes('jf.') &&
+            !p9adAbbrevs.includes('Slutt.') &&
+            Boolean(vlSpec.questions.hasCleanLexicalAndVocalFidelity) &&
+            vlRejectPseudo.accepted === false &&
+            vlRejectPseudo.reason === 'lexical_or_vocal_artifact' &&
+            Boolean(segQaSpec.questions.has_unscripted_or_hallucinated_speech) &&
+            segQaFail.passed === false &&
+            segQaPass.passed === true &&
+            audioQaOffContractVal === false &&
+            ttsCallsP9ad === 3 &&
+            qaCheckpointsP9ad.length === 3 &&
+            postMetaP9ad.stage4Telemetry?.ttsTokens === 300 &&
+            postMetaP9ad.stage4Telemetry?.audioQa?.evaluatedSegments === 2 &&
+            postMetaP9ad.stage4Telemetry?.audioQa?.retriedSegments === 1 &&
+            postMetaP9ad.stage4Telemetry?.audioQa?.totalRetries === 1 &&
+            postMetaP9ad.stage4Telemetry?.audioQa?.decisionTokens === 120 &&
+            postMetaP9ad.stage4Telemetry?.audioQa?.retriedSlots?.includes('overview'),
+          `P9.ad enforces per-turn Stage 4 Audio QA auto-retry, 3-check Voice Lock QA, and 6 language-neutral Layer 3 prosody rules across server & client (srvNb=${JSON.stringify(srvP9adNb)}, cliNb=${JSON.stringify(cliP9adNb)}, srvEn=${JSON.stringify(srvP9adEn)}, abbrevs=${JSON.stringify(p9adAbbrevs)}, meta=${JSON.stringify(postMetaP9ad.stage4Telemetry)})`
+        );
+
+        // Phase P9.ae: Deterministic PCM Mid-Speech Cutoff Gate (`detectAbruptWavSpeechCutoff`),
+        // raised-cosine boundary taper in `ensureWavTrailingSilence`, raw pre-pad `04_audio_qa`
+        // evaluation order, and 3-stage Voice-Lock Conditioning Gate (`v4-pcm-lexical-qa`)
+        {
+          // 1. Construct a 100 ms (2400 frames @ 24 kHz) waveform abruptly cut off mid-phonation (amp ~3200)
+          const cutFrames = 2400;
+          const cutPcm = Buffer.alloc(cutFrames * 2);
+          for (let i = 0; i < cutFrames; i++) {
+            cutPcm.writeInt16LE(Math.round(3200 * Math.sin((2 * Math.PI * 220 * i) / 24000)), i * 2);
+          }
+          const abruptWav = wrapPcm16InWavHeader(cutPcm, 24000, 1);
+          const abruptStats = detectAbruptWavSpeechCutoff(abruptWav);
+
+          // 2. Construct a naturally decaying speech tail (50 ms syllable release decaying to <= 120 in final 20 ms)
+          const cleanPcm = Buffer.alloc(cutFrames * 2);
+          for (let i = 0; i < cutFrames; i++) {
+            const env = i < 1200 ? 1 : Math.max(0.02, 1 - (i - 1200) / 1000);
+            cleanPcm.writeInt16LE(
+              Math.round(2800 * env * Math.sin((2 * Math.PI * 220 * i) / 24000)),
+              i * 2
+            );
+          }
+          const decayedWav = wrapPcm16InWavHeader(cleanPcm, 24000, 1);
+          const decayedStats = detectAbruptWavSpeechCutoff(decayedWav);
+
+          // 3. Verify raised-cosine boundary taper & strict byte idempotence in `ensureWavTrailingSilence`
+          const nonQuietEndPcm = Buffer.alloc(1000 * 2);
+          for (let i = 0; i < 1000; i++) nonQuietEndPcm.writeInt16LE(420, i * 2);
+          const nonQuietEndWav = wrapPcm16InWavHeader(nonQuietEndPcm, 24000, 1);
+          const taperedOnce = ensureWavTrailingSilence(nonQuietEndWav, 180);
+          const taperedTwice = ensureWavTrailingSilence(taperedOnce, 180);
+          const taperedMeta = parseWavMetadata(taperedOnce);
+          const lastPrePadSample = taperedOnce.readInt16LE(taperedMeta.dataOffset + 999 * 2);
+          const midTaperSample = taperedOnce.readInt16LE(taperedMeta.dataOffset + 900 * 2);
+
+          // 4. Verify `buildTtsSegmentAudioQaSpec` explicitly highlights expected closing phrase & final word
+          const p9aeQaSpec = buildTtsSegmentAudioQaSpec({
+            expectedTranscript:
+              'Sett opp en enkel rutine for ukentlig foreldreinformasjon i neste foreldreundersøkelse.',
+            languageCode: 'nb-NO',
+          });
+
+          // 5. Verify 3-stage `ensureWorkspaceLockedVoice`:
+          //    Attempt 1 -> abruptly PCM-truncated `sample_audio` (rejected at 0 decision/LLM tokens & deleted)
+          //    Attempt 2 -> passes PCM + Decision QA, fails lexical QA (`hasInventedOrGarbledWords: true` -> deleted)
+          //    Attempt 3 -> passes all 3 gates -> locked!
+          const tmpP9aeDir = fs.mkdtempSync(path.join(os.tmpdir(), 'icm-p9ae-'));
+          const origFetchP9ae = globalThis.fetch;
+          const origKeyP9ae = process.env.GEMINI_API_KEY;
+          process.env.GEMINI_API_KEY = 'test-p9ae-key';
+          let createCallsP9ae = 0;
+          let decisionCallsP9ae = 0;
+          let lexicalCallsP9ae = 0;
+          const deletedVoicesP9ae: string[] = [];
+          let lockedResP9ae: Awaited<ReturnType<typeof ensureWorkspaceLockedVoice>> | undefined;
+          let pcmRetryTtsCalls = 0;
+          let pcmRetryDecisionCalls = 0;
+          let pcmRetryRes: Awaited<ReturnType<typeof generateFlashTtsAudioInteraction>> | undefined;
+
+          try {
+            globalThis.fetch = (async (reqUrl: RequestInfo | URL, reqInit?: RequestInit) => {
+              const u = String(reqUrl);
+              const m = (reqInit?.method || 'GET').toUpperCase();
+              if (u === VOICES_API_URL && m === 'POST') {
+                createCallsP9ae++;
+                const vid = `voice_p9ae_try${createCallsP9ae}`;
+                const sampleBuf = createCallsP9ae === 1 ? abruptWav : decayedWav;
+                return new Response(
+                  JSON.stringify({
+                    id: vid,
+                    display_name: 'Charon (nb-NO Studio Lock)',
+                    language_code: 'nb-NO',
+                    sample_audio: { mime_type: 'audio/wav', data: sampleBuf.toString('base64') },
+                    usage: { total_input_tokens: 80, total_output_tokens: 60, total_tokens: 140 },
+                  }),
+                  { status: 200, headers: { 'content-type': 'application/json' } }
+                );
+              }
+              if (u.startsWith(`${VOICES_API_URL}/voice_p9ae_`) && m === 'DELETE') {
+                deletedVoicesP9ae.push(u.slice(VOICES_API_URL.length + 1));
+                return new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } });
+              }
+              if (u === DECISIONS_API_URL && m === 'POST') {
+                decisionCallsP9ae++;
+                return new Response(
+                  JSON.stringify({
+                    model: GEMINI_DECISION_MODEL,
+                    answers: {
+                      matchesTargetLanguage: { noul: 0.96 },
+                      matchesRequestedDialectAndStandard: { noul: 0.92 },
+                      hasCleanLexicalAndVocalFidelity: { noul: 0.91 },
+                    },
+                    usage: { total_input_tokens: 90, total_output_tokens: 0, total_tokens: 90 },
+                  }),
+                  { status: 200, headers: { 'content-type': 'application/json' } }
+                );
+              }
+              if (u === INTERACTIONS_API_URL && m === 'POST') {
+                lexicalCallsP9ae++;
+                const isGibberishTry = lexicalCallsP9ae === 1;
+                const jsonPayload = JSON.stringify({
+                  transcript: isGibberishTry
+                    ? 'Det er intepunktene og konelurner som styrer.'
+                    : 'Det er en rolig og tydelig gjennomgang av alle punktene.',
+                  matchesTargetLanguage: true,
+                  hasInventedOrGarbledWords: isGibberishTry,
+                  isCutOffMidWordAtEnd: false,
+                });
+                const sseBody = [
+                  `data: ${JSON.stringify({
+                    event_type: 'interaction.complete',
+                    interaction: {
+                      id: `lex_p9ae_${lexicalCallsP9ae}`,
+                      status: 'completed',
+                      steps: [{ type: 'model_output', content: [{ type: 'text', text: jsonPayload }] }],
+                      usage: { total_input_tokens: 120, total_output_tokens: 30, total_tokens: 150 },
+                    },
+                  })}`,
+                  '',
+                ].join('\n\n');
+                return new Response(sseBody, {
+                  status: 200,
+                  headers: { 'content-type': 'text/event-stream' },
+                });
+              }
+              throw new Error(`Unexpected fetch in P9.ae VoiceLock: ${m} ${u}`);
+            }) as typeof fetch;
+
+            lockedResP9ae = await ensureWorkspaceLockedVoice({
+              locksFilePath: path.join(tmpP9aeDir, 'voice_locks.json'),
+              baseVoice: 'Charon',
+              languageCode: 'nb-NO',
+              voiceDesignPrompt: 'En rolig mannlig fagspesialist som snakker standard bokmål.',
+              verifySampleLanguage: true,
+              verifySampleLexicalIntegrity: true,
+              workspaceRoot: tmpP9aeDir,
+            });
+
+            // 6. Verify `generateFlashTtsAudioInteraction` evaluates raw pre-pad WAVs:
+            //    Attempt 1 returns `abruptWav` -> caught by 0-token PCM cutoff gate BEFORE Decision call -> retries!
+            //    Attempt 2 returns `decayedWav` -> passes PCM + Decision QA -> returned WITH 180 ms trailing silence!
+            globalThis.fetch = (async (reqUrl: RequestInfo | URL) => {
+              const u = String(reqUrl);
+              if (u === INTERACTIONS_API_URL) {
+                pcmRetryTtsCalls++;
+                const wavOut = pcmRetryTtsCalls === 1 ? abruptWav : decayedWav;
+                return new Response(
+                  JSON.stringify({
+                    id: `tts_p9ae_${pcmRetryTtsCalls}`,
+                    status: 'completed',
+                    steps: [
+                      {
+                        type: 'model_output',
+                        content: [{ type: 'audio', mime_type: 'audio/wav', data: wavOut.toString('base64') }],
+                      },
+                    ],
+                    usage: { total_input_tokens: 25, total_output_tokens: 55, total_tokens: 80 },
+                  }),
+                  { status: 200, headers: { 'content-type': 'application/json' } }
+                );
+              }
+              if (u === DECISIONS_API_URL) {
+                pcmRetryDecisionCalls++;
+                return new Response(
+                  JSON.stringify({
+                    model: GEMINI_DECISION_MODEL,
+                    answers: {
+                      has_unscripted_or_hallucinated_speech: { noul: 0.04 },
+                      has_clipped_or_truncated_speech: { noul: 0.02 },
+                      has_severe_vocal_glitch_or_mispronunciation: { noul: 0.03 },
+                    },
+                    usage: { total_input_tokens: 60, total_output_tokens: 0, total_tokens: 60 },
+                  }),
+                  { status: 200, headers: { 'content-type': 'application/json' } }
+                );
+              }
+              throw new Error(`Unexpected fetch in P9.ae TTS: ${u}`);
+            }) as typeof fetch;
+
+            pcmRetryRes = await generateFlashTtsAudioInteraction({
+              transcriptText: 'Kontroller oppdatert planperiode for gjeldende forvaltningsplan.',
+              voice: 'voice_p9ae_try3',
+              languageCode: 'nb-NO',
+              sampleRate: 24000,
+              audioQa: {
+                enabled: true,
+                slotId: 'module_04',
+                segmentIndex: 4,
+                maxQaRetries: 2,
+              },
+            });
+          } finally {
+            globalThis.fetch = origFetchP9ae;
+            if (origKeyP9ae === undefined) delete process.env.GEMINI_API_KEY;
+            else process.env.GEMINI_API_KEY = origKeyP9ae;
+            fs.rmSync(tmpP9aeDir, { recursive: true, force: true });
+          }
+
+          assert(
+            typeof verifyVoiceLockSampleLexicalIntegrity === 'function' &&
+              abruptStats.abruptCutoff === true &&
+              abruptStats.last20MsRms >= 2000 &&
+              decayedStats.abruptCutoff === false &&
+              Buffer.compare(taperedOnce, taperedTwice) === 0 &&
+              Math.abs(lastPrePadSample) < 10 &&
+              midTaperSample > 100 &&
+              midTaperSample < 420 &&
+              p9aeQaSpec.contextText.includes('final word: "foreldreundersøkelse"') &&
+              String(p9aeQaSpec.questions.has_clipped_or_truncated_speech?.instructions || '').includes(
+                '"foreldreundersøkelse"'
+              ) &&
+              createCallsP9ae === 3 &&
+              decisionCallsP9ae === 2 &&
+              lexicalCallsP9ae === 2 &&
+              deletedVoicesP9ae.join(',') === 'voice_p9ae_try1,voice_p9ae_try2' &&
+              lockedResP9ae?.voiceId === 'voice_p9ae_try3' &&
+              pcmRetryTtsCalls === 2 &&
+              pcmRetryDecisionCalls === 1 &&
+              pcmRetryRes?.qaTelemetry?.retriedSegments === 1 &&
+              pcmRetryRes?.qaTelemetry?.decisionTokens === 60 &&
+              Buffer.compare(
+                pcmRetryRes!.audioBuffer,
+                ensureWavTrailingSilence(pcmRetryRes!.audioBuffer, 180)
+              ) === 0,
+            `P9.ae enforces 0-token PCM mid-speech cutoff detection, raised-cosine boundary tapering, raw pre-pad 04_audio_qa order, and 3-stage Voice-Lock lexical/PCM gating (abrupt=${JSON.stringify(abruptStats)}, decayed=${JSON.stringify(decayedStats)}, deleted=${deletedVoicesP9ae.join(',')}, locked=${lockedResP9ae?.voiceId}, pcmRetryQa=${JSON.stringify(pcmRetryRes?.qaTelemetry)})`
+          );
+        }
+
+        // Phase P9.af — Statutory Sub-Clause & Jurisdiction-Act Prosody + Per-Host Drift Concurrency & RFC 9111 Date-Age Cache Clock Filtering
+        {
+          const statutoryEn = prepareTextForStudioTts(
+            'Under Regulation (EU) 2024/1689 Article 53(2), Decision (CFSP) 2024/28, and Directive 2019/790, providers file the Article 53(1)(d) summary, track Article 51(1)(b), Article 53(1)(c)–(d), Article 50(3)–(5), Article 5(1)(ba) and (bb), Annex III(4), 36 CFR § 2.10(b)(9), and CELEX:02024R1689-20260727 during fiscal year 2026/27 while keeping f(x), 70 dB(A), and a 401(k) plan intact.',
+            'en-US'
+          );
+
+          const tmpP9afDir = fs.mkdtempSync(path.join(os.tmpdir(), 'oks-p9af-drift-'));
+          let maxConcurrentSameHost = 0;
+          let activeSameHost = 0;
+          let retried429Count = 0;
+          let driftReportP9af: Awaited<ReturnType<typeof checkOkfBundleDrift>> | undefined;
+          try {
+            const refsDir = path.join(tmpP9afDir, 'references');
+            fs.mkdirSync(refsDir, { recursive: true });
+            const sourcesYaml = Array.from({ length: 6 }, (_v, idx) =>
+              [
+                `  - id: eu-doc-${idx + 1}`,
+                `    title: "EU Digital Strategy Guidance ${idx + 1}"`,
+                `    resource: "https://digital-strategy.ec.europa.eu/en/library/guidance-${idx + 1}"`,
+                `    retrieved_at: "2026-12-13T11:05:00Z"`,
+                `    last_modified: "2026-12-13T11:00:11Z"`,
+              ].join('\n')
+            ).join('\n');
+            fs.writeFileSync(
+              path.join(refsDir, 'eu-guidance.md'),
+              [
+                '---',
+                'okf_version: "0.3"',
+                'type: Reference',
+                'title: "EU Guidance Bundle"',
+                'status: stable',
+                'generated:',
+                '  by: "test-sync/1.0"',
+                '  at: "2026-12-13T11:05:00Z"',
+                'sources:',
+                sourcesYaml,
+                '---',
+                '# EU Guidance',
+                'Test body[^eu-doc-1].',
+                '',
+                '[^eu-doc-1]: EU Digital Strategy Guidance 1',
+                '',
+              ].join('\n'),
+              'utf-8'
+            );
+
+            const attemptsByUrl = new Map<string, number>();
+            driftReportP9af = await checkOkfBundleDrift(tmpP9afDir, {
+              concurrency: 6,
+              fetchImpl: (async (reqUrl: RequestInfo | URL) => {
+                const u = String(reqUrl);
+                activeSameHost++;
+                if (activeSameHost > maxConcurrentSameHost) {
+                  maxConcurrentSameHost = activeSameHost;
+                }
+                try {
+                  await new Promise((r) => setTimeout(r, 8));
+                  const prev = attemptsByUrl.get(u) ?? 0;
+                  attemptsByUrl.set(u, prev + 1);
+                  if (u.endsWith('/guidance-3') && prev === 0) {
+                    retried429Count++;
+                    return new Response('', {
+                      status: 429,
+                      headers: { 'retry-after': '1' },
+                    });
+                  }
+                  // Simulate CloudFront/Varnish cached Drupal page generated at 13:00:11Z (`etag: "1797166811"`)
+                  // served 18m35s later (`x-age: 1115`, `date: 13:18:46 GMT`)
+                  return new Response('<html><body>Guidance</body></html>', {
+                    status: 200,
+                    headers: {
+                      'content-type': 'text/html; charset=UTF-8',
+                      date: 'Sun, 13 Dec 2026 13:18:46 GMT',
+                      'last-modified': 'Sun, 13 Dec 2026 13:00:11 GMT',
+                      'x-age': '1115',
+                      etag: '"1797166811"',
+                    },
+                  });
+                } finally {
+                  activeSameHost--;
+                }
+              }) as typeof fetch,
+            });
+          } finally {
+            fs.rmSync(tmpP9afDir, { recursive: true, force: true });
+          }
+
+          assert(
+            statutoryEn.includes('Regulation EU 2024, 1689 Article 53 2,') &&
+              statutoryEn.includes('Decision CFSP 2024, 28,') &&
+              statutoryEn.includes('Directive 2019, 790,') &&
+              statutoryEn.includes('Article 53 1 D summary') &&
+              statutoryEn.includes('Article 51 1 B,') &&
+              statutoryEn.includes('Article 53 1 C to D,') &&
+              statutoryEn.includes('Article 50, 3 to 5,') &&
+              statutoryEn.includes('Article 5 1 B A and B B,') &&
+              statutoryEn.includes('Annex III 4,') &&
+              statutoryEn.includes('section 2.10 B 9,') &&
+              statutoryEn.includes('CELEX 02024R1689, 2026-07-27') &&
+              statutoryEn.includes('2026 to 2027') &&
+              statutoryEn.includes('f(x)') &&
+              statutoryEn.includes('70 decibels') &&
+              statutoryEn.includes('a 401(k) plan') &&
+              maxConcurrentSameHost <= 2 &&
+              retried429Count === 1 &&
+              driftReportP9af?.unchanged === 6 &&
+              driftReportP9af?.modified === 0 &&
+              driftReportP9af?.restricted === 0 &&
+              driftReportP9af?.items.every((it) => it.dynamicLastModified === true),
+            `P9.af normalizes statutory sub-clauses & act serials without corrupting f(x)/dB(A)/401(k) and enforces per-host drift concurrency + RFC 9111 Date-Age cache clock filtering (prosody=${JSON.stringify(statutoryEn)}, maxHost=${maxConcurrentSameHost}, retried429=${retried429Count}, drift=${JSON.stringify({ unchanged: driftReportP9af?.unchanged, modified: driftReportP9af?.modified, restricted: driftReportP9af?.restricted })})`
+          );
+
+          // Phase P9.ag: institutional act codes (C(2025) 5045 final, E-002819/26), space-separated Article N M,
+          // dotted ordinal day ranges (19.–30. juli -> 19. til 30. juli), sliceWavTailSeconds, and per-host drift spacing + AIA TLS classification
+          const { sliceWavTailSeconds } = await import('../interactions/media.js');
+          const full3sPcm = Buffer.alloc(24000 * 3 * 2, 0);
+          // Stamp recognizable last-1s sample marker (12345) while first 2s remain 0
+          for (let i = 24000 * 2; i < 24000 * 3; i++) {
+            full3sPcm.writeInt16LE(12345, i * 2);
+          }
+          const full3sWav = wrapPcm16InWavHeader(full3sPcm, 24000, 1);
+          const tail1sWav = sliceWavTailSeconds(full3sWav, 1.0);
+          const tail1sMeta = parseWavMetadata(tail1sWav);
+          const untouchedLongTail = sliceWavTailSeconds(full3sWav, 5.0);
+
+          const p9agEn = prepareTextForStudioTts(
+            'Under C(2025) 5045 final, COM(2025) 123, SWD(2024) 45, PQ E-002819/26, report A9-0188/2024, and Article 6(5) with Article 101(1), functions like f(x) stay intact.',
+            DEFAULT_ICM_LOCALE,
+            'en-US'
+          );
+          const p9agNo = prepareTextForStudioTts(
+            'Barnehagen holder feriestengt 19.–30. juli 2027 og 1.–5. mai.',
+            {
+              prosody: {
+                ...DEFAULT_ICM_LOCALE.prosody,
+                to: 'til',
+              },
+            },
+            'nb-NO'
+          );
+
+          const tmpP9agDir = fs.mkdtempSync(path.join(os.tmpdir(), 'oks-p9ag-drift-'));
+          let p9agDriftReport;
+          let p9agMaxSameHost = 0;
+          let p9agActiveSameHost = 0;
+          const p9agHostTimestamps: number[] = [];
+          try {
+            const refsDir = path.join(tmpP9agDir, 'references');
+            fs.mkdirSync(refsDir, { recursive: true });
+            fs.writeFileSync(
+              path.join(refsDir, 'mixed-drift.md'),
+              [
+                '---',
+                'type: Reference',
+                'title: "Mixed Drift & TLS AIA Test"',
+                'status: stable',
+                'generated:',
+                '  by: "test-sync/1.0"',
+                '  at: "2026-12-13T12:00:00Z"',
+                'sources:',
+                '  - id: ec-1',
+                '    title: "EC Doc 1"',
+                '    resource: "https://digital-strategy.ec.europa.eu/en/doc-1"',
+                '  - id: ec-2',
+                '    title: "EC Doc 2"',
+                '    resource: "https://digital-strategy.ec.europa.eu/en/doc-2"',
+                '  - id: cdph-aia',
+                '    title: "CDPH Hantavirus Report"',
+                '    resource: "https://www.cdph.ca.gov/Programs/HantaRept.pdf"',
+                '  - id: expired-tls',
+                '    title: "Expired Cert Host"',
+                '    resource: "https://expired.invalid.example/doc.pdf"',
+                '---',
+                '# Mixed Drift',
+                'Body[^ec-1].',
+                '',
+                '[^ec-1]: EC Doc 1',
+                '',
+              ].join('\n'),
+              'utf-8'
+            );
+
+            p9agDriftReport = await checkOkfBundleDrift(tmpP9agDir, {
+              concurrency: 6,
+              minPerHostIntervalMs: 25,
+              fetchImpl: (async (reqUrl: RequestInfo | URL) => {
+                const u = String(reqUrl);
+                if (u.includes('cdph.ca.gov')) {
+                  const tlsErr: any = new TypeError('fetch failed');
+                  tlsErr.cause = Object.assign(
+                    new Error('unable to verify the first certificate'),
+                    { code: 'UNABLE_TO_VERIFY_LEAF_SIGNATURE' }
+                  );
+                  throw tlsErr;
+                }
+                if (u.includes('expired.invalid.example')) {
+                  const expErr: any = new TypeError('fetch failed');
+                  expErr.cause = Object.assign(new Error('certificate has expired'), {
+                    code: 'CERT_HAS_EXPIRED',
+                  });
+                  throw expErr;
+                }
+                p9agHostTimestamps.push(Date.now());
+                p9agActiveSameHost++;
+                if (p9agActiveSameHost > p9agMaxSameHost) {
+                  p9agMaxSameHost = p9agActiveSameHost;
+                }
+                try {
+                  return new Response('ok', { status: 200 });
+                } finally {
+                  p9agActiveSameHost--;
+                }
+              }) as typeof fetch,
+            });
+          } finally {
+            fs.rmSync(tmpP9agDir, { recursive: true, force: true });
+          }
+
+          const cdphItem = p9agDriftReport?.items.find((i) => i.probeUrl.includes('cdph.ca.gov'));
+          const expiredItem = p9agDriftReport?.items.find((i) =>
+            i.probeUrl.includes('expired.invalid.example')
+          );
+          const hostGapMs =
+            p9agHostTimestamps.length >= 2
+              ? p9agHostTimestamps[1] - p9agHostTimestamps[0]
+              : 0;
+
+          assert(
+            tail1sMeta.isWav &&
+              Math.abs(tail1sMeta.durationSeconds - 1.0) < 0.01 &&
+              tail1sWav.readInt16LE(tail1sMeta.dataOffset) === 12345 &&
+              untouchedLongTail === full3sWav &&
+              p9agEn.includes('C 2025, 5045 final') &&
+              p9agEn.includes('COM 2025, 123') &&
+              p9agEn.includes('SWD 2024, 45') &&
+              p9agEn.includes('E 002819, 26') &&
+              p9agEn.includes('A9 0188, 2024') &&
+              p9agEn.includes('Article 6 5') &&
+              p9agEn.includes('Article 101 1') &&
+              !p9agEn.includes('Article 6, 5') &&
+              p9agEn.includes('f(x)') &&
+              p9agNo.includes('19. til 30. juli 2027') &&
+              p9agNo.includes('1. til 5. mai') &&
+              p9agMaxSameHost === 1 &&
+              hostGapMs >= 18 &&
+              cdphItem?.verdict === 'restricted' &&
+              expiredItem?.verdict === 'unreachable',
+            `P9.ag slices WAV tails cleanly, unwraps C(2025)/E-002819/26 & dotted ordinal ranges without comma-subclauses, paces 1/host drift checks, and classifies incomplete server AIA TLS chains as restricted without masking expired certs (en=${JSON.stringify(p9agEn)}, no=${JSON.stringify(p9agNo)}, maxHost=${p9agMaxSameHost}, gapMs=${hostGapMs}, cdph=${cdphItem?.verdict}, exp=${expiredItem?.verdict})`
+          );
+
+          // Phase P9.ah: zero-dependency ISO 32000-1 PDF verification extractor + Studio PDF Reader modal
+          // and prosody micro-polishes (29–29 -> 29, (da) -> D A, Article 25(2) and (4) -> 25 2 and 4, Article 50(2) -> 50, 2, non-GPAI -> non GPAI)
+          const zlibMod = await import('node:zlib');
+          const { extractPdfVerificationPreview, hydratePdfPreviewsCacheForSources } = await import(
+            '../okf/provenance.js'
+          );
+
+          const cmapStreamBody = [
+            '/CIDInit /ProcSet findresource begin',
+            '12 dict begin',
+            'begincmap',
+            '1 begincodespacerange',
+            '<0000> <FFFF>',
+            'endcodespacerange',
+            '2 beginbfchar',
+            '<0081> <00C5>',
+            '<00BF> <00F8>',
+            'endbfchar',
+            'endcmap',
+          ].join('\n');
+          const contentStreamRaw = [
+            '/F1 12 Tf',
+            'BT',
+            '/Span <</Lang (nb-NO) /MCID 0 >>BDC',
+            '[(Prosjekt)-250(Bryggen: )10(\x81rsplan Ask\xbfy)] TJ',
+            '0 -14 Td',
+            '(Tilstandsgrad 3 (TG3) i 1999.) Tj',
+            'EMC',
+            'ET',
+          ].join('\n');
+          const compressedContent = zlibMod.deflateSync(Buffer.from(contentStreamRaw, 'latin1'));
+          const pdfHeader = Buffer.from(
+            [
+              '%PDF-1.5',
+              '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
+              '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj',
+              '3 0 obj << /Type /Page /Parent 2 0 R /Resources << /Font << /F1 4 0 R >> >> /Contents 6 0 R >> endobj',
+              '4 0 obj << /Type /Font /Subtype /TrueType /ToUnicode 5 0 R >> endobj',
+              `5 0 obj << /Length ${cmapStreamBody.length} >>\nstream\n${cmapStreamBody}\nendstream\nendobj`,
+              `6 0 obj << /Filter /FlateDecode /Length ${compressedContent.length} >>\nstream\n`,
+            ].join('\n'),
+            'latin1'
+          );
+          const pdfFooter = Buffer.from('\nendstream\nendobj\n%%EOF\n', 'latin1');
+          const syntheticPdfBuf = Buffer.concat([pdfHeader, compressedContent, pdfFooter]);
+
+          const pdfPrev = extractPdfVerificationPreview(syntheticPdfBuf);
+
+          const tmpP9ahWs = fs.mkdtempSync(path.join(os.tmpdir(), 'oks-p9ah-pdf-'));
+          let p9ahHtml = '';
+          try {
+            const runOut1 = path.join(
+              tmpP9ahWs,
+              'runs',
+              'bryggen-test-1797200000999',
+              'stages',
+              '01_research',
+              'output'
+            );
+            fs.mkdirSync(runOut1, { recursive: true });
+            const testPdfUrl = 'https://www.kyrkja.no/globalassets/stiftelsen-bryggen.pdf';
+            fs.writeFileSync(
+              path.join(runOut1, 'research_summary.md'),
+              [
+                '---',
+                'type: Concept',
+                'title: "Bryggen PDF Reader Test"',
+                'status: draft',
+                'generated:',
+                '  by: "icm-stage1/gemini-4-neon"',
+                '  at: "2026-12-13T15:00:00Z"',
+                'sources:',
+                '  - id: stiftelsen-bryggen-presentasjon',
+                `    resource: "${testPdfUrl}"`,
+                '    title: "Stiftelsen Bryggen Presentation"',
+                '    mime_type: "application/pdf"',
+                '---',
+                '# Bryggen',
+                'Two thirds of buildings were in TG3 in 1999[^stiftelsen-bryggen-presentasjon].',
+                '',
+                '[^stiftelsen-bryggen-presentasjon]: Stiftelsen Bryggen Presentation',
+                '',
+              ].join('\n'),
+              'utf-8'
+            );
+            await hydratePdfPreviewsCacheForSources({
+              sources: [
+                {
+                  id: 'stiftelsen-bryggen-presentasjon',
+                  resource: testPdfUrl,
+                  mime_type: 'application/pdf',
+                },
+              ],
+              cacheFilePath: path.join(runOut1, 'pdf_previews.json'),
+              fetchImpl: (async () =>
+                new Response(new Uint8Array(syntheticPdfBuf), {
+                  status: 200,
+                  headers: { 'content-type': 'application/pdf' },
+                })) as typeof fetch,
+            });
+            const p9ahSurf = generateA2uiSurface('bryggen-test-1797200000999', {
+              workspaceRoot: tmpP9ahWs,
+            });
+            p9ahHtml = fs.readFileSync(p9ahSurf.htmlOutputPath, 'utf-8');
+          } finally {
+            fs.rmSync(tmpP9ahWs, { recursive: true, force: true });
+          }
+
+          // Execute the generated inline A2UI payload + studio.js inside a sandboxed Node VM DOM harness
+          // to guarantee zero runtime ReferenceError/TypeError during initial mount and PDF modal clicks
+          const vmMod = await import('node:vm');
+          const inlineScripts = Array.from(
+            p9ahHtml.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi),
+            (m) => m[1]
+          );
+          let mountedRootChildren = 0;
+          let pdfModalTextAfterClick = '';
+          let verifyPdfButtonsRendered = 0;
+          let execCopiedCount = 0;
+          {
+            const createdVerifyBtns: Array<{ click: () => void }> = [];
+            const makeMockEl = (tag: string): any => {
+              const listeners: Record<string, Array<(ev: any) => void>> = {};
+              const el: any = {
+                tagName: String(tag || 'DIV').toUpperCase(),
+                className: '',
+                id: '',
+                style: {},
+                dataset: {},
+                children: [] as any[],
+                textContent: '',
+                innerHTML: '',
+                value: '',
+                hidden: false,
+                classList: {
+                  add() {},
+                  remove() {},
+                  toggle() {},
+                  contains() {
+                    return false;
+                  },
+                },
+                setAttribute(k: string, v: string) {
+                  this[k] = v;
+                },
+                getAttribute(k: string) {
+                  return this[k] ?? null;
+                },
+                appendChild(c: any) {
+                  this.children.push(c);
+                  if (c && typeof c.className === 'string' && c.className.includes('okf-verify-pdf-btn')) {
+                    createdVerifyBtns.push(c);
+                  }
+                  return c;
+                },
+                removeChild() {},
+                replaceChildren(...cs: any[]) {
+                  this.children = cs;
+                },
+                addEventListener(type: string, fn: (ev: any) => void) {
+                  listeners[type] = listeners[type] || [];
+                  listeners[type].push(fn);
+                },
+                click() {
+                  for (const fn of listeners.click || []) {
+                    fn({ preventDefault() {}, stopPropagation() {}, target: el });
+                  }
+                },
+                focus() {},
+                select() {},
+                querySelectorAll() {
+                  return [];
+                },
+                querySelector() {
+                  return null;
+                },
+              };
+              return el;
+            };
+            const mockElsById: Record<string, any> = {
+              'a2ui-surface-root': makeMockEl('main'),
+              'a2ui-inspector-modal': makeMockEl('div'),
+              'a2ui-open-inspector': makeMockEl('button'),
+              'a2ui-close-inspector': makeMockEl('button'),
+              'a2ui-export-json': makeMockEl('button'),
+              'a2ui-theme-toggle': makeMockEl('button'),
+              'a2ui-pdf-reader-modal': makeMockEl('div'),
+              'a2ui-pdf-reader-title': makeMockEl('strong'),
+              'a2ui-pdf-reader-url': makeMockEl('div'),
+              'a2ui-pdf-sandbox-banner': makeMockEl('div'),
+              'a2ui-pdf-meta-bar': makeMockEl('div'),
+              'a2ui-pdf-claims-box': makeMockEl('div'),
+              'a2ui-pdf-search-bar': makeMockEl('div'),
+              'a2ui-close-pdf-reader': makeMockEl('button'),
+              'a2ui-pdf-copy-url': makeMockEl('button'),
+              'a2ui-pdf-open-native': makeMockEl('a'),
+              'a2ui-pdf-search-input': makeMockEl('input'),
+              'a2ui-pdf-match-count': makeMockEl('span'),
+              'a2ui-pdf-next-match': makeMockEl('button'),
+              'a2ui-pdf-text-pane': makeMockEl('div'),
+            };
+            mockElsById['a2ui-pdf-reader-modal'].hidden = true;
+            const mockWin: any = {
+              self: {},
+              top: {}, // simulate Antigravity sandboxed iframe (`self !== top`)
+              navigator: { language: 'nb-NO', pdfViewerEnabled: false },
+              localStorage: { getItem: () => null, setItem: () => {} },
+              matchMedia: () => ({ matches: false, addEventListener() {} }),
+              scrollTo() {},
+              setTimeout: () => 0,
+              clearTimeout: () => {},
+              console,
+            };
+            mockWin.document = {
+              documentElement: makeMockEl('html'),
+              body: makeMockEl('body'),
+              createElement: makeMockEl,
+              createElementNS: (_ns: string, t: string) => makeMockEl(t),
+              createTextNode: (t: string) => ({ nodeType: 3, textContent: t }),
+              getElementById: (id: string) => mockElsById[id] || null,
+              querySelectorAll: () => [],
+              querySelector: () => null,
+              addEventListener() {},
+              execCommand: (cmd: string) => {
+                if (cmd === 'copy') execCopiedCount++;
+                return true;
+              },
+            };
+            mockWin.window = mockWin;
+            mockWin.globalThis = mockWin;
+            const vmCtx = vmMod.createContext(mockWin);
+            for (const sc of inlineScripts) {
+              vmMod.runInContext(sc, vmCtx);
+            }
+            mountedRootChildren = mockElsById['a2ui-surface-root'].children.length;
+            verifyPdfButtonsRendered = createdVerifyBtns.length;
+            if (createdVerifyBtns.length > 0) {
+              createdVerifyBtns[0].click();
+              pdfModalTextAfterClick = String(mockElsById['a2ui-pdf-text-pane'].textContent || '');
+              mockElsById['a2ui-pdf-copy-url'].click();
+            }
+          }
+
+          const p9ahEn = prepareTextForStudioTts(
+            'Under Article 99(4)(da), Article 25(2) and (4), Article 50(2), Article 6(5), and non-GPAI systems.',
+            DEFAULT_ICM_LOCALE,
+            'en-US'
+          );
+          const p9ahNo = prepareTextForStudioTts(
+            'Barnehagen har 29–29 ansatte og stenger 19.–30. juli.',
+            {
+              prosody: {
+                ...DEFAULT_ICM_LOCALE.prosody,
+                to: 'til',
+              },
+            },
+            'nb-NO'
+          );
+
+          assert(
+            pdfPrev.pageCount === 1 &&
+              pdfPrev.sha256.length === 64 &&
+              !pdfPrev.isScannedImageOnly &&
+              pdfPrev.text.includes('Prosjekt Bryggen: Årsplan Askøy') &&
+              pdfPrev.text.includes('Tilstandsgrad 3 (TG3) i 1999.') &&
+              !pdfPrev.text.includes('nb-NO') &&
+              p9ahHtml.includes('id="a2ui-pdf-reader-modal"') &&
+              p9ahHtml.includes('pdfPreviewsByUrl') &&
+              p9ahHtml.includes('Prosjekt Bryggen: Årsplan Askøy') &&
+              mountedRootChildren > 0 &&
+              verifyPdfButtonsRendered >= 1 &&
+              pdfModalTextAfterClick.includes('Prosjekt Bryggen: Årsplan Askøy') &&
+              execCopiedCount === 1 &&
+              p9ahEn.includes('Article 99 4 D A') &&
+              !p9ahEn.includes('D-A') &&
+              p9ahEn.includes('Article 25 2 and 4') &&
+              p9ahEn.includes('Article 50, 2') &&
+              p9ahEn.includes('Article 6 5') &&
+              p9ahEn.includes('non GPAI') &&
+              p9ahNo.includes('29 ansatte') &&
+              !p9ahNo.includes('29 til 29') &&
+              p9ahNo.includes('19. til 30. juli'),
+            `P9.ah/ai extracts zero-dep PDF text without BDC/Type0 corruption, boots Studio DOM surface in VM cleanly, opens PDF Reader modal & copies URL via fallback, and polishes prosody (mounted=${mountedRootChildren}, verifyBtns=${verifyPdfButtonsRendered}, copied=${execCopiedCount}, modalText=${JSON.stringify(pdfModalTextAfterClick.slice(0, 80))})`
+          );
+        }
+      }
     }
   }
 

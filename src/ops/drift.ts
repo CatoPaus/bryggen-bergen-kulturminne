@@ -36,6 +36,8 @@ export interface OkfSourceDriftItem {
 
 export interface OkfBundleDriftOptions {
   concurrency?: number;
+  maxPerHostConcurrency?: number;
+  minPerHostIntervalMs?: number;
   timeoutMs?: number;
   strict?: boolean;
   failOnRestricted?: boolean;
@@ -171,9 +173,18 @@ export async function checkOkfBundleDrift(
   }
 
   const concurrency = Math.max(1, Math.min(24, options?.concurrency ?? 6));
+  const maxPerHostConcurrency = Math.max(
+    1,
+    Math.min(concurrency, options?.maxPerHostConcurrency ?? 1)
+  );
   const timeoutMs = Math.max(500, options?.timeoutMs ?? 6000);
   const maxBytes = Math.max(1024, options?.maxBytes ?? DEFAULT_DRIFT_MAX_BYTES);
   const fetchFn = options?.fetchImpl ?? globalThis.fetch;
+  const hasCustomFetch = Boolean(options?.fetchImpl);
+  const minPerHostIntervalMs = Math.max(
+    0,
+    Math.min(2000, options?.minPerHostIntervalMs ?? (hasCustomFetch ? 0 : 150))
+  );
   const checkedAt = new Date().toISOString();
 
   const mdFiles: string[] = [];
@@ -321,26 +332,56 @@ export async function checkOkfBundleDrift(
     try {
       let res: Response;
       let usedGet = false;
-      if (bucket.needsBodyHash) {
-        res = await runFetch('GET');
-        usedGet = true;
-      } else {
-        try {
-          res = await runFetch('HEAD');
-          if (
-            res.status === 405 ||
-            res.status === 501 ||
-            res.status === 403 ||
-            res.status === 404
-          ) {
-            res = await runFetch('GET');
-            usedGet = true;
+      const executeMethodWith429Retry = async (
+        initialMethod: 'HEAD' | 'GET'
+      ): Promise<{ response: Response; didGet: boolean }> => {
+        let methodUsed = initialMethod;
+        let currentRes: Response;
+        if (methodUsed === 'GET') {
+          currentRes = await runFetch('GET');
+        } else {
+          try {
+            currentRes = await runFetch('HEAD');
+            if (
+              currentRes.status === 405 ||
+              currentRes.status === 501 ||
+              currentRes.status === 403 ||
+              currentRes.status === 404
+            ) {
+              methodUsed = 'GET';
+              currentRes = await runFetch('GET');
+            }
+          } catch {
+            methodUsed = 'GET';
+            currentRes = await runFetch('GET');
           }
-        } catch {
-          res = await runFetch('GET');
-          usedGet = true;
         }
-      }
+        for (let retry429 = 0; retry429 < 2 && currentRes.status === 429; retry429++) {
+          if (methodUsed === 'GET' && currentRes.body) {
+            try {
+              await currentRes.body.cancel();
+            } catch {
+              // Ignore body cancel before 429 retry
+            }
+          }
+          const retryAfterRaw = currentRes.headers.get('retry-after');
+          const retryAfterSec =
+            retryAfterRaw && /^\s*\d+(?:\.\d+)?\s*$/.test(retryAfterRaw)
+              ? Number(retryAfterRaw.trim())
+              : Number.NaN;
+          const rawBackoffMs = Number.isFinite(retryAfterSec)
+            ? Math.max(300, Math.min(3000, Math.round(retryAfterSec * 1000)))
+            : 750 * (retry429 + 1);
+          const backoffMs = hasCustomFetch ? Math.min(rawBackoffMs, 30) : rawBackoffMs;
+          await new Promise((r) => setTimeout(r, backoffMs));
+          currentRes = await runFetch(methodUsed);
+        }
+        return { response: currentRes, didGet: methodUsed === 'GET' };
+      };
+
+      const fetched = await executeMethodWith429Retry(bucket.needsBodyHash ? 'GET' : 'HEAD');
+      res = fetched.response;
+      usedGet = fetched.didGet;
 
       const httpStatus = res.status;
       if (httpStatus >= 400) {
@@ -387,15 +428,32 @@ export async function checkOkfBundleDrift(
       const liveLastModMs = rawLiveLastMod ? Date.parse(rawLiveLastMod) : Number.NaN;
       const rawDateHeader = res.headers.get('date');
       const dateHeaderMs = rawDateHeader ? Date.parse(rawDateHeader) : Number.NaN;
+      const rawAgeHeader = res.headers.get('age') ?? res.headers.get('x-age');
+      const parsedAgeSec =
+        rawAgeHeader !== null && /^\s*\d+(?:\.\d+)?\s*$/.test(rawAgeHeader)
+          ? Number(rawAgeHeader.trim())
+          : Number.NaN;
+      const originRenderDateMs =
+        !Number.isNaN(dateHeaderMs) && Number.isFinite(parsedAgeSec) && parsedAgeSec >= 0
+          ? dateHeaderMs - parsedAgeSec * 1000
+          : dateHeaderMs;
+      const liveEtagRaw = normalizeEtagValue(res.headers.get('etag'));
+      const numericEpochEtagMatch = liveEtagRaw?.match(/^(\d{9,11})(?:-(?:gzip|br|deflate))?$/i);
+      const isEpochTimestampEtag =
+        Boolean(numericEpochEtagMatch) &&
+        !Number.isNaN(liveLastModMs) &&
+        Math.abs(Number(numericEpochEtagMatch![1]) * 1000 - liveLastModMs) <= 5_000;
       const isDynamicLastModEcho =
         !Number.isNaN(liveLastModMs) &&
-        (!Number.isNaN(dateHeaderMs)
-          ? Math.abs(liveLastModMs - dateHeaderMs) <= 10_000
-          : Math.abs(liveLastModMs - Date.now()) <= 5_000);
+        ((!Number.isNaN(originRenderDateMs) && Math.abs(liveLastModMs - originRenderDateMs) <= 15_000) ||
+          (!Number.isNaN(dateHeaderMs)
+            ? Math.abs(liveLastModMs - dateHeaderMs) <= 10_000
+            : Math.abs(liveLastModMs - Date.now()) <= 5_000) ||
+          (isEpochTimestampEtag && Number.isFinite(parsedAgeSec)));
       const liveLastModified = !Number.isNaN(liveLastModMs)
         ? new Date(liveLastModMs).toISOString()
         : undefined;
-      const liveEtag = normalizeEtagValue(res.headers.get('etag'));
+      const liveEtag = isDynamicLastModEcho && isEpochTimestampEtag ? undefined : liveEtagRaw;
       const liveMime = res.headers.get('content-type') || bucket.recordedMimeType;
 
       let liveSha256: string | undefined;
@@ -470,6 +528,28 @@ export async function checkOkfBundleDrift(
         referencedBy: bucket.refs,
       };
     } catch (err: any) {
+      const causeCode = String(err?.cause?.code || err?.code || '').trim();
+      const causeMsg = String(err?.cause?.message || err?.message || err || '');
+      const isMissingIntermediateTlsChain =
+        causeCode === 'UNABLE_TO_VERIFY_LEAF_SIGNATURE' ||
+        causeCode === 'UNABLE_TO_GET_ISSUER_CERT_LOCALLY' ||
+        causeCode === 'UNABLE_TO_GET_ISSUER_CERT' ||
+        /unable to verify the first certificate|unable to get local issuer certificate/i.test(
+          causeMsg
+        );
+      if (isMissingIntermediateTlsChain) {
+        return {
+          resource: bucket.representativeResource,
+          probeUrl: bucket.probeUrl,
+          verdict: 'restricted',
+          reason:
+            'TLS intermediate certificate omitted by origin server (browser AIA required; verify manually)',
+          ...(bucket.recordedLastModified ? { recordedLastModified: bucket.recordedLastModified } : {}),
+          ...(bucket.recordedEtag ? { recordedEtag: bucket.recordedEtag } : {}),
+          ...(bucket.recordedSha256 ? { recordedSha256: bucket.recordedSha256 } : {}),
+          referencedBy: bucket.refs,
+        };
+      }
       const errMsg =
         err?.name === 'AbortError'
           ? `timeout after ${timeoutMs}ms`
@@ -487,11 +567,65 @@ export async function checkOkfBundleDrift(
     }
   };
 
+  const inFlightByHost = new Map<string, number>();
+  const lastCompletedByHost = new Map<string, number>();
+  const hostWaitQueues = new Map<string, Array<() => void>>();
+  const getHostKey = (urlStr: string): string => {
+    try {
+      return new URL(urlStr).hostname.toLowerCase() || '_';
+    } catch {
+      return '_';
+    }
+  };
+  const acquireHostSlot = async (hostKey: string): Promise<void> => {
+    const active = inFlightByHost.get(hostKey) ?? 0;
+    if (active >= maxPerHostConcurrency) {
+      await new Promise<void>((resolve) => {
+        const q = hostWaitQueues.get(hostKey) ?? [];
+        q.push(resolve);
+        hostWaitQueues.set(hostKey, q);
+      });
+    } else {
+      inFlightByHost.set(hostKey, active + 1);
+    }
+    if (minPerHostIntervalMs > 0) {
+      const lastDone = lastCompletedByHost.get(hostKey);
+      if (lastDone !== undefined) {
+        const elapsed = Date.now() - lastDone;
+        if (elapsed < minPerHostIntervalMs) {
+          await new Promise((r) => setTimeout(r, minPerHostIntervalMs - elapsed));
+        }
+      }
+    }
+  };
+  const releaseHostSlot = (hostKey: string): void => {
+    if (minPerHostIntervalMs > 0) {
+      lastCompletedByHost.set(hostKey, Date.now());
+    }
+    const q = hostWaitQueues.get(hostKey);
+    if (q && q.length > 0) {
+      const next = q.shift()!;
+      if (q.length === 0) hostWaitQueues.delete(hostKey);
+      next();
+      return;
+    }
+    const active = (inFlightByHost.get(hostKey) ?? 1) - 1;
+    if (active <= 0) inFlightByHost.delete(hostKey);
+    else inFlightByHost.set(hostKey, active);
+  };
+
   const workers = Array.from({ length: Math.min(concurrency, Math.max(1, buckets.length)) }, async () => {
     while (true) {
       const idx = cursor++;
       if (idx >= buckets.length) break;
-      probedItems[idx] = await probeSingle(buckets[idx]);
+      const bucket = buckets[idx];
+      const hostKey = getHostKey(bucket.probeUrl);
+      await acquireHostSlot(hostKey);
+      try {
+        probedItems[idx] = await probeSingle(bucket);
+      } finally {
+        releaseHostSlot(hostKey);
+      }
     }
   });
   if (buckets.length > 0) {
