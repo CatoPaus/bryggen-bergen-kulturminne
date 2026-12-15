@@ -1,8 +1,8 @@
 {
   "name": "bryggen-open-data-mcp",
-  "displayName": "Bryggen Open Data MCP",
-  "description": "Zero-dependency Open Data MCP plugin hydrating Lovdata Kulturminneloven, Brønnøysundregistrene (Stiftelsen Bryggen & Bryggens Museum), and Kartverket Adresser + Høydedata (DTM/DOM) into OKF v0.3 Reference documents.",
+  "displayName": "Bryggen Open-Data MCP (Lovdata · Brreg · Kartverket)",
+  "description": "Zero-dependency workspace MCP plugin syncing Norwegian Cultural Heritage Act (kulturminneloven) from Lovdata Open Data and Bryggen entity, cadastral building, and LiDAR DTM/DOM elevation data from Brønnøysundregistrene and Kartverket into OKF v0.3 references.",
   "author": "ICM Co-Architect",
-  "homepage": "https://api.lovdata.no/publicData",
+  "homepage": "https://api.lovdata.no/v1/publicData/list",
   "repository": "https://github.com/CatoPaus/open-knowledge-studio"
 }

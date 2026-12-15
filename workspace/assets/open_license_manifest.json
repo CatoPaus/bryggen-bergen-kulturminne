@@ -1,29 +1,12 @@
 {
   "assets": [
     {
-      "file": "open_commons_overview_bryggen_bergen_april_2011_01_e6ce80f1.jpg",
-      "slots": [
-        "module_02",
-        "module_04",
-        "module_05"
-      ],
-      "license": "CC-BY-4.0",
-      "title": "Bryggen-Bergen-April-2011 01",
-      "author": "Acediscovery",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bryggen-Bergen-April-2011_01.jpg",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "provider": "commons",
-      "mimeType": "image/jpeg",
-      "bytes": 288701,
-      "sha256": "e6ce80f1e887a88d8e74b7c97ba606958e28634b4f2806f95224172a6fbedce3",
-      "retrievedAt": "2026-12-15T13:23:14.087Z"
-    },
-    {
       "file": "open_commons_overview_2007_06_14_bryggen_bergen_cf569ec1.jpg",
       "slots": [
         "overview",
-        "module_01",
-        "module_03"
+        "module_02",
+        "module_03",
+        "module_05"
       ],
       "license": "CC-BY-2.0",
       "title": "2007-06-14 Bryggen Bergen",
@@ -34,7 +17,54 @@
       "mimeType": "image/jpeg",
       "bytes": 262898,
       "sha256": "cf569ec152ca67fa3fbbc0784630f87a72e749d739601c4e9a77c205abbe1ae9",
-      "retrievedAt": "2026-12-15T13:23:15.225Z"
+      "retrievedAt": "2026-12-15T16:06:30.166Z"
+    },
+    {
+      "file": "open_openverse_module_01_sas_hotel_royal_bryggen_bergen_2660f399.jpg",
+      "slots": [
+        "module_01"
+      ],
+      "license": "PDM-1.0",
+      "title": "SAS Hotel Royal Bryggen, Bergen",
+      "sourceUrl": "https://europeanheritageawards-archive.eu/laureates-1978-2018/detail/sas-hotel-royal-bryggen-bergen",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "provider": "openverse",
+      "mimeType": "image/jpeg",
+      "bytes": 3879989,
+      "sha256": "2660f39976fe2258d943d4e22e2454aca3249938ed905d81f04725edc218b9d6",
+      "retrievedAt": "2026-12-15T16:06:40.235Z"
+    },
+    {
+      "file": "open_openverse_module_04_vagen_and_bergenhus_747b0ef6.jpg",
+      "slots": [
+        "module_04"
+      ],
+      "license": "CC-BY-2.0",
+      "title": "Vågen and Bergenhus",
+      "author": "Bernt Rostad",
+      "sourceUrl": "https://www.flickr.com/photos/67975030@N00/9717854856",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "provider": "openverse",
+      "mimeType": "image/jpeg",
+      "bytes": 115667,
+      "sha256": "747b0ef6415355cbb0c330d74409439566c1cc5da2be5a4949053dabe6962311",
+      "retrievedAt": "2026-12-15T16:07:26.682Z"
+    },
+    {
+      "file": "open_commons_module_06_bryggen_1_52606770243_aa4bd083.jpg",
+      "slots": [
+        "module_06"
+      ],
+      "license": "CC-BY-2.0",
+      "title": "Bryggen 1 (52606770243)",
+      "author": "Maarten Heerlien from Voorschoten, The Netherlands",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bryggen_1_(52606770243).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "provider": "commons",
+      "mimeType": "image/jpeg",
+      "bytes": 318355,
+      "sha256": "aa4bd083263e03d871b0c814ee1160e2a13dcd6e0cc52f5590b7015bde104174",
+      "retrievedAt": "2026-12-15T16:07:48.380Z"
     }
   ]
 }

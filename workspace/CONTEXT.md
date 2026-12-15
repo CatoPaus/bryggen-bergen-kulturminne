@@ -1,6 +1,6 @@
-# Layer 1: Workspace Route Context (`CONTEXT.md`) — Bryggen i Bergen (Kulturminne)
+# Layer 1: Workspace Route Context (`CONTEXT.md`) — Bryggen i Bergen
 
-This workspace executes a four-stage sequential **100% Pure Interpretable Context Methodology (ICM)** pipeline integrated with the **Open Knowledge Format (`OKF v0.3` — `SPEC.md`)** and **A2UI v1.0** to produce a Norwegian (**Bokmål**) grounded knowledge course and interactive Studio on **Bryggen i Bergen som kulturminne og verdensarvsted** (`workspace/bundle/`):
+This workspace executes a four-stage sequential **100% Pure Interpretable Context Methodology (ICM)** pipeline integrated with the **Open Knowledge Format (`OKF v0.3` — `SPEC.md`)** and **A2UI v1.0** for **Bryggen i Bergen — Kulturminne, Vern og Verdensarvforvaltning** (output in Norwegian Bokmål `nb-NO`), where each stage communicates strictly through explicit filesystem artifacts on disk and compounds domain knowledge in `workspace/bundle/`:
 
 1. **Stage 1 — Grounded Web Research & OKF v0.3 Concept Authoring (`stages/01_research`)**
    - **Model & Thinking**: `model: auto` (`minTier: standard` -> routed dynamically via `gemini-decision-1` between `gemini-4-neon` and `gemini-4-carbon`, `maxOutputTokens: 65536`) with Google Search grounding enabled via the Google AI Interactions API.

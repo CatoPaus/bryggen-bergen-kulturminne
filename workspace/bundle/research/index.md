@@ -1,3 +1,3 @@
 # Research Concept
 
-* [Bryggen i Bergen som kulturminne og verdensarvsted: vern, forvaltning, brannsikring og klimatilpasning](bryggen-i-bergen-som-kulturminne.md) - Kildebelagt kunnskapsgrunnlag om verdensarvstedet Bryggen i Bergen, inkludert kulturhistorisk og arkeologisk verdi, rettslig vern etter kulturminneloven, institusjonell forvaltning, brannsikring, grunnvannsbalanse, klimatilpasning og tradisjonshåndverk.
+* [Bryggen i Bergen: UNESCO verdensarv, kulturlag, lovvern, forvaltning, brannsikring og klimarisiko](bryggen-i-bergen-unesco-verdensarv-kulturlag.md) - Helhetlig kunnskapsgrunnlag om verdensarvstedet Bryggen i Bergen, med analyse av bygningshistorie, arkeologiske kulturlag, dobbelt fredningsregime etter kulturminneloven, flernivåforvaltning, brannsikring og klimatilpasning.

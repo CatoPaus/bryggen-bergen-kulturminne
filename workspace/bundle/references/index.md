@@ -1,4 +1,4 @@
 # Reference
 
-* [Lov om kulturminner [kulturminneloven]](kulturminneloven.md) - Konsolidert utdrag av sentrale paragrafer i kulturminneloven fra Lovdata åpne data (NLOD 2.0).
-* [Stiftelsen Bryggen, Stiftelsen Bryggens Museum og fysisk stedfesting (Bredsgården 6, Bergen)](stiftelsen-bryggen-enhet-og-sted.md) - Offisielle nøkkeldata fra Brønnøysundregistrene og Kartverket (adresse, matrikkel og LiDAR DTM/DOM-høydedata) for Bryggen i Bergen.
+* [Bryggen i Bergen — Forvaltningsenheter, matrikkel og terreng-/bygningshøyde](bryggen-entitet-og-sted.md) - Åpne registerdata fra Brønnøysundregistrene og Kartverket for Stiftelsen Bryggen, Stiftelsen Bryggens Museum og Bryggens matrikkel- og LiDAR-høydedata.
+* [Lov om kulturminner [kulturminneloven]](lovdata-kulturminneloven.md) - Konsolidert lovtekst for sentrale bestemmelser i kulturminneloven fra Lovdata Åpne Data (NLOD 2.0).
