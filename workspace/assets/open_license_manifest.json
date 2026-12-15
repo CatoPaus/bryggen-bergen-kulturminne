@@ -1,0 +1,40 @@
+{
+  "assets": [
+    {
+      "file": "open_commons_overview_bryggen_bergen_april_2011_01_e6ce80f1.jpg",
+      "slots": [
+        "module_02",
+        "module_04",
+        "module_05"
+      ],
+      "license": "CC-BY-4.0",
+      "title": "Bryggen-Bergen-April-2011 01",
+      "author": "Acediscovery",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bryggen-Bergen-April-2011_01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "provider": "commons",
+      "mimeType": "image/jpeg",
+      "bytes": 288701,
+      "sha256": "e6ce80f1e887a88d8e74b7c97ba606958e28634b4f2806f95224172a6fbedce3",
+      "retrievedAt": "2026-12-15T13:23:14.087Z"
+    },
+    {
+      "file": "open_commons_overview_2007_06_14_bryggen_bergen_cf569ec1.jpg",
+      "slots": [
+        "overview",
+        "module_01",
+        "module_03"
+      ],
+      "license": "CC-BY-2.0",
+      "title": "2007-06-14 Bryggen Bergen",
+      "author": "Guillaume Baviere from Helsingborg, Sweden",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007-06-14_Bryggen_Bergen.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "provider": "commons",
+      "mimeType": "image/jpeg",
+      "bytes": 262898,
+      "sha256": "cf569ec152ca67fa3fbbc0784630f87a72e749d739601c4e9a77c205abbe1ae9",
+      "retrievedAt": "2026-12-15T13:23:15.225Z"
+    }
+  ]
+}
