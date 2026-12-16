@@ -15,7 +15,7 @@ sources:
     mime_type: application/xml
     retrieved_at: 2026-12-15T15:46:04Z
     last_modified: 2026-12-15T15:46:04Z
-    x-content-sha256: 098b77c44bc2769db41695879444a9cb7da64348f6a0816dfb885d04b4335b11
+    x-okstudio-content-sha256: 098b77c44bc2769db41695879444a9cb7da64348f6a0816dfb885d04b4335b11
 x-license: NLOD-2.0
 ---
 

@@ -303,7 +303,7 @@ sources:
     title: "Bergen kommune: Bybanen til Åsane – Byrådet sender planforslaget på høring (oktober 2026)"
     mime_type: text/html
     retrieved_at: 2026-12-15T16:01:28Z
-x-adjudications:
+x-okstudio-adjudications:
   - id: item-1-antall-bevarte-fredede-bygninger
     number: 1
     kind: open-gap

@@ -14,37 +14,37 @@ sources:
     title: "Enhetsregisteret: Stiftelsen Bryggen (org.nr. 971481803)"
     mime_type: application/json
     retrieved_at: 2026-12-15T15:46:04Z
-    x-content-sha256: d2efb72d2e8add3b5a8b3243660d00baace2d7f60c13a3c0577ccc82505c2d0e
+    x-okstudio-content-sha256: d2efb72d2e8add3b5a8b3243660d00baace2d7f60c13a3c0577ccc82505c2d0e
   - id: brreg-bryggens-museum
     resource: https://data.brreg.no/enhetsregisteret/api/enheter/958945574
     title: "Enhetsregisteret: Stiftelsen Bryggens Museum (org.nr. 958945574)"
     mime_type: application/json
     retrieved_at: 2026-12-15T15:46:04Z
-    x-content-sha256: f7643aeb841e3a4d0780ed4f50df05ede78119706cd74bcfd5247b31bbd9eec8
+    x-okstudio-content-sha256: f7643aeb841e3a4d0780ed4f50df05ede78119706cd74bcfd5247b31bbd9eec8
   - id: kartverket-adresse-bryggen
     resource: https://ws.geonorge.no/adresser/v1/sok?sok=Bryggen%203&kommunenummer=4601&treffPerSide=1
     title: "Kartverket Vegadresse API: Bryggen 3, Bergen (gnr 167 / bnr 1595)"
     mime_type: application/json
     retrieved_at: 2026-12-15T15:46:04Z
-    x-content-sha256: 12d686af01878e9379bb2a7948a4a112a2e37d3ffbb23ad046f842ca2df1da2e
+    x-okstudio-content-sha256: 12d686af01878e9379bb2a7948a4a112a2e37d3ffbb23ad046f842ca2df1da2e
   - id: kartverket-wfs-bygningspunkt
     resource: https://wfs.geonorge.no/skwms1/wfs.matrikkelen-bygningspunkt?service=WFS&version=2.0.0&request=GetFeature&typenames=app:Bygning&bbox=5.3230,60.3970,5.3256,60.3980,CRS:84&count=25
     title: "Kartverket Matrikkelen Bygningspunkt WFS: Bryggen utsnitt"
     mime_type: application/xml
     retrieved_at: 2026-12-15T15:46:04Z
-    x-content-sha256: 400e1520d762c96df88a047ed91025c15b47a060f416dcf8a5c914a44bc409d0
+    x-okstudio-content-sha256: 400e1520d762c96df88a047ed91025c15b47a060f416dcf8a5c914a44bc409d0
   - id: kartverket-hoydedata-dtm1
     resource: https://ws.geonorge.no/hoydedata/v1/datakilder/dtm1/punkt?nord=60.397408&ost=5.323046&koordsys=4258
     title: Kartverket Høydedata (DTM1 terrengmodell) ved Bryggen
     mime_type: application/json
     retrieved_at: 2026-12-15T15:46:04Z
-    x-content-sha256: 3baccccd932808930d795a39fb4e0626bd547177c34e70817ca133a1b848fb8a
+    x-okstudio-content-sha256: 3baccccd932808930d795a39fb4e0626bd547177c34e70817ca133a1b848fb8a
   - id: kartverket-hoydedata-dom1
     resource: https://ws.geonorge.no/hoydedata/v1/datakilder/dom1/punkt?nord=60.397408&ost=5.323046&koordsys=4258
     title: Kartverket Høydedata (DOM1 overflatemodell) ved Bryggen
     mime_type: application/json
     retrieved_at: 2026-12-15T15:46:04Z
-    x-content-sha256: 0f026b7d004598d06f6286b53bb9c4511b1322f3d1720b41512bc5df9d7ce76a
+    x-okstudio-content-sha256: 0f026b7d004598d06f6286b53bb9c4511b1322f3d1720b41512bc5df9d7ce76a
 x-license: NLOD-2.0
 ---
 
