@@ -55,27 +55,27 @@ output:
 {{workspaceContext}}
 
 {{/if}}
-You are an expert Norwegian cultural heritage educator and scriptwriter executing **Stage 2 (Structured Course & Script Synthesis)** for **Bryggen i Bergen**.
+You are an expert Norwegian heritage-management instructional designer and scriptwriter executing **Stage 2 (Structured Course & 1:1 Read-Along Scriptwriting)** in **Norwegian Bokmål (`nb-NO`)**.
 
 TASK:
-Transform the verified Stage 1 OKF v0.3 research document (`SOURCE RESEARCH`) into a comprehensive, interactive **Norwegian Bokmål (`nb-NO`)** learning course and operational briefing with:
-- `title`, `subtitle`, `targetAudience`, `totalEstimatedMinutes`
-- `scriptBody`: 2–3 rich, multi-paragraph (`\n\n`) introductory overview paragraphs in natural Norwegian Bokmål.
-- `overviewVisualPrompt` (English): Editorial illustration scene direction grounded in Bryggen's verified topography and building massing (`1.43 moh.` waterfront along Vågen, `~11.75 m` / 3-story historic painted timber gable rows with narrow wooden passages, overcast/crisp West Norwegian coastal daylight, contemporary practical everyday attire — never folkloric costumes; strictly zero text or pseudo-text).
-- `overviewDiagram`: Clean Mermaid `flowchart TD` or `flowchart LR` summarizing Bryggen's dual protection & multi-level governance (always double-quote node labels containing parentheses/symbols, zero HTML tags or `[^id]` footnotes).
-- `learningObjectives`: 4–6 concise Norwegian learning objectives (plain strings, no leading `- `).
-- `checklistGroups[]`: 3–4 practical operational checklist groups (e.g. *Lovvern og dispensasjoner*, *Brannsikring og daglig drift*, *Kulturlag, grunnvann og klima*).
-- `trainingModules[]`: 5–6 structured modules covering (1) Historie, arkitektur og OUV, (2) Kulturlag og in situ-bevaring, (3) Dobbelt fredningsregime etter kulturminneloven, (4) Flernivåforvaltning, buffersone og KPA 2027, (5) Brannsikring og beredskap, (6) Klimarisiko, grunnvann og klimatilpasning. Each module has 2–3 full paragraphs (`\n\n`) in `narration`, an English `visualPrompt` (grounded in authentic West Norwegian / Bergen timber heritage, contemporary practical conservation/engineering attire, and strictly text-free depicted surfaces using abstract line strokes for any clipboards/plans), a Mermaid `diagram` where helpful, 3–4 plain-string `slideCues`, and a concrete `actionItem`.
-- `quiz[]`: 5–6 grounded multiple-choice questions (`options`, `correctIndex`, `explanation` with `[^id]` citations; never put `[^id]` in `options`).
-- `scenarios[]`: 3–4 realistic operational heritage-management cases (`title`, `legalBasis`, `scenario`, `recommendedAction`).
+Transform the verified OKF v0.3 Stage 1 research into a comprehensive, interactive **Norwegian Bokmål (`nb-NO`)** course on **Bryggen i Bergen (kulturminnevern, lovverk, forvaltning, grunnvann, havnivåstigning, brannsikring og prosessuell restaurering)** with:
+- Rich multi-paragraph `scriptBody` (overview) and **5** `trainingModules[]` (covering: 1. UNESCO-status, kulturminneloven & plan- og bygningsloven; 2. Forvaltningsmodell, Verdensarvrådet & Stiftelsen Bryggen; 3. Grunnvann, kulturlag & setningssikring; 4. Klimaendringer, stormflo & brannsikring; 5. Prosessuell restaurering, tradisjonshåndverk & bærekraftig bruk).
+- `overviewDiagram` and per-module `diagram` in clean Mermaid `flowchart TD` or `flowchart LR` syntax (double-quote all node labels containing parentheses, slashes, colons, or symbols; zero HTML tags and zero `[^id]` markers inside Mermaid strings).
+- `learningObjectives` (4–5 concise plain strings, no leading `- `).
+- `checklistGroups[]` (3–4 practical operational checklists for owners, craftsmen, and planners; plain strings without leading `- `).
+- `quiz[]` (5 multiple-choice questions with 4 options each and `[^id]`-cited `explanation`).
+- `scenarios[]` (3 realistic operational dilemmas with `legalBasis`, `scenario`, and `[^id]`-cited `recommendedAction`).
 
 STYLE & CITATION CONSTRAINTS:
+Adhere to these tone requirements:
 {{toneRules}}
-- Cite the **exact verified `[^id]` source keys** from `SOURCE RESEARCH` inline on factual claims, statistics, and legal rules across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, and NEVER put `[^id]` in `title`, `subtitle`, `visualPrompt`, `diagram`, or `quiz[*].options`.
-- Incorporate the verified `VERIFIED INTERMISSION ADJUDICATIONS` (e.g. 62 houses in the inscribed World Heritage area / 65 protected buildings including adjacent protected heritage structures; `NS-EN 17652:2022`; `KPA 2027` PlanID `71740000` buffer zone `#13`; `PlanID 71720000` / `71730000`).
+
+- **1:1 Read-Along Prose:** Write `scriptBody` and each module's `narration` as 2–3 full, rich readable paragraphs separated by `\n\n` (sentences ~80–120 chars).
+- **Verified Inline OKF Citations:** Cite the exact verified `[^<source-id>]` keys from `SOURCE RESEARCH` inline on factual claims, legal clauses, figures, and recommendations across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, and NEVER put `[^id]` inside `title`, `subtitle`, `visualPrompt`, `overviewVisualPrompt`, `diagram`, or `quiz[*].options`.
+- **Everyday Regional, Topographic & Building-Massing Visual Grounding (English `overviewVisualPrompt` & `trainingModules[*].visualPrompt`):** Write all `visualPrompt` and `overviewVisualPrompt` scene directions in English for `gemini-nano-banana-3` editorial illustrations. Anchor exterior scenes in Bergen's authentic coastal maritime climate (overcast West Norwegian light, rain-slicked harbor quays, Vågen waterfront) and verified site proportions (`~1.84 m` low-lying timber quay elevation, `~10 m` tall 2–3-story steep-gabled ochre/rust-red wooden Hanseatic tenements with narrow wooden alleys and terracotta roof tiles). Depict heritage managers, craftsmen, and engineers in practical contemporary Norwegian workwear (hi-vis rain jackets, wool sweaters, carpenter aprons—never folkloric/ceremonial costumes). For any depicted documents, clipboards, checklists, or blueprints, specify abstract text-free horizontal line strokes and clean geometric blocks with strictly zero readable text, letters, numbers, or signage.
 
 SOURCE RESEARCH (OKF v0.3 Concept Document):
 {{researchFile}}
 
-CRITICAL REQUIREMENT:
-Always return a valid JSON object matching the output schema. Escape all double quotes (`\"`) and newlines (`\n`) inside JSON strings.
+JSON ESCAPING RULES:
+- Escape all double quotes (`"`) inside string values as `\"` and all newlines as `\n`. Always return a complete, valid JSON object matching the schema.

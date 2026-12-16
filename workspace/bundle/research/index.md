@@ -1,3 +1,3 @@
-# Research Concept
+# Regulatory Guide
 
-* [Bryggen i Bergen: UNESCO verdensarv, kulturlag, lovvern, forvaltning, brannsikring og klimarisiko](bryggen-i-bergen-unesco-verdensarv-kulturlag.md) - Helhetlig kunnskapsgrunnlag om verdensarvstedet Bryggen i Bergen, med analyse av bygningshistorie, arkeologiske kulturlag, dobbelt fredningsregime etter kulturminneloven, flernivåforvaltning, brannsikring og klimatilpasning.
+* [Bryggen i Bergen: Kulturminnevern, lovverk, forvaltning, brannsikring og klimatilpasning](bryggen-i-bergen-kulturminnevern-lovverk.md) - Regulatorisk og forvaltningsmessig kunnskapsgrunnlag for UNESCOs verdensarvsted Bryggen i Bergen, med analyse av lovvern, styringsmodell, grunnvanns- og klimarisiko, brannsikring og prosessuell restaurering.

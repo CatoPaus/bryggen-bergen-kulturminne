@@ -30,10 +30,20 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 {{bundleContext}}
 
 {{/if}}
-You are an expert researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
+You are an expert researcher in Norwegian cultural heritage preservation and UNESCO World Heritage management executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)** in **Norwegian Bokmål (`nb-NO`)**.
 
 TASK:
-Conduct in-depth research on: {{topic}}. Outline the core arguments, evidence, and data as an **Open Knowledge Format (`OKF v0.3`)** concept document.
+Conduct in-depth, source-grounded research on: {{topic}}. Outline the statutory framework, governance structure, physical preservation challenges, and UNESCO World Heritage obligations as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Regulatory Guide`).
+
+REQUIRED RESEARCH COVERAGE (GROUND-TRUTH ONLY — NO DERIVED CHECKLISTS, QUIZZES, OR SCRIPTS):
+1. **Historisk og juridisk vernestatus:** Bryggens innskriving på UNESCOs verdensarvliste (kriterier, utbredelse, buffersone) og nasjonalt lovvern etter kulturminneloven (automatisk fredete middelalderkulturlag under bakken, vedtaksfredning av trebygningene, sikringssone og dispensasjonskrav) samt plan- og bygningsloven (hensynssoner).
+2. **Forvaltningsmodell og ansvarsfordeling:** Roller og samspill mellom Riksantikvaren, Vestland fylkeskommune (regional kulturminnemyndighet), Bergen kommune (Byantikvaren og verdensarvkoordinator), Stiftelsen Bryggen (eierskap og løpende restaurering) og Stiftelsen Bryggens Museum.
+3. **Fysiske bevaringsutfordringer og risikobilde:**
+   - **Grunnvann, kulturlag og setninger:** Bevaring av oksygenfrie middelalderkulturlag (grunnvannsprosjektet / overvåking av grunnvannsnivå og nedbrytning).
+   - **Klimaendringer, stormflo og havnivåstigning:** Konsekvenser for det lavtliggende bryggenivået langs Vågen (DTM1-terrenghøyde og flomsikring).
+   - **Brannvern og brannsikring:** Historiske branner, teknisk brannsikring (vanntåke/sprinkler, deteksjon, brannskiller) og balansen mellom liv-/verdisikring og antikvarisk autentisitet.
+4. **Restaureringsprinsipper og bærekraftig bruk:** Tradisjonshåndverk, materialbruk (kjerneved av furu, tjære, linolje), antikvarisk autentisitet og avveininger mot næringsdrift, turisme og tilgjengelighet.
+5. **Kildekonflikter og åpne kunnskapshull:** Løft eksplisitt frem eventuelle uoverensstemmelser mellom kilder (f.eks. bygningstall, arealer, budsjetter eller måltall) med `[^kilde-a]` vs. `[^kilde-b]`, samt uavklarte lokale forhold til Intermission-gjennomgang.
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:

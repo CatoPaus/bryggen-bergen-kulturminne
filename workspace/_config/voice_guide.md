@@ -1,5 +1,6 @@
-# Layer 3: Brand Voice & Pacing Guide (`voice_guide.md`) — Bryggen i Bergen
+# Layer 3: Brand Voice & Pacing Guide (`voice_guide.md`) — Bryggen i Bergen (`nb-NO`)
 
-- **Språk og tone:** Skriv naturlig, idiomatisk og autoritativt **norsk bokmål (`nb-NO`)** med varm, engasjerende og faglig trygg formidling rettet mot kulturminneforvaltere, gårdeiere, planleggere og samfunnsinteresserte.
-- **Klarhet og presisjon:** Forklar fagbegreper (*OUV*, *in situ-bevaring*, *prosessuell autentisitet*, *automatisk fredning* vs. *vedtaksfredning*) konkret med eksempler fra Bryggen i Bergen. Skill alltid tydelig mellom bindende lovkrav (kulturminneloven, plan- og bygningsloven) og rådgivende eller strategiske føringer (UNESCO-retningslinjer, forvaltningsplan).
-- **1:1 les-med-rytme:** Bruk aktivt språk, tydelige overganger og setninger på ca. 80–120 tegn (15–25 ord) som fungerer like godt for lesing på skjerm som for opplesing i lydstudio.
+- **Språk og tone:** Skriv i klart, engasjerende og faglig autoritativt **norsk bokmål (`nb-NO`)** tilpasset kulturminneforvaltere, saksbehandlere, håndverkere, gårdeiere og interesserte borgere.
+- **Presisjon og kildebevissthet:** Skill tydelig mellom rettslig bindende lovkrav (kulturminneloven, plan- og bygningsloven) og folkerettslige/rådgivende rammer (UNESCOs verdensarvkonvensjon, forvaltningsplanen). Presenter dokumenterte kildevariasjoner (f.eks. 62 vs. 65 bygninger) åpent og presist.
+- **Handlingsrettet struktur:** Gi konkrete, anvendelige råd, realistiske case-scenarioer og tydelige tiltakspunkter i hver modul.
+- **Lese- og lytterytme (1:1 read-along):** Bruk aktive setninger på ca. 80–120 tegn med naturlige overganger, slik at teksten fungerer like godt for lesing på skjerm som for opplesing i lydstudioet.
