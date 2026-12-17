@@ -1,8 +1,8 @@
 {
   "name": "bryggen-open-data-mcp",
-  "displayName": "Bryggen i Bergen Open Data MCP",
-  "description": "Zero-dependency Open Data sync and MCP server for Lovdata (Kulturminneloven), Brønnøysundregistrene (Stiftelsen Bryggen), and Kartverket (Adresse & Høydedata DTM/DOM) for Bryggen i Bergen.",
-  "author": "Cato-Paus-Skrede",
-  "homepage": "https://github.com/CatoPaus/open-knowledge-studio",
+  "displayName": "Bryggen Open Data MCP (Lovdata · Riksantikvaren · Brreg · Kartverket)",
+  "description": "Zero-dependency Norwegian open-data MCP plugin hydrating Kulturminneloven (Lovdata NLOD 2.0), Riksantikvaren OGC API (Askeladden), Brønnøysundregistrene (Stiftelsen Bryggen), and Kartverket Adresse/Matrikkel/Høydedata (DTM+DOM) into OKF v0.3 Reference documents.",
+  "author": "Open Knowledge Studio",
+  "homepage": "https://api.lovdata.no/",
   "repository": "https://github.com/CatoPaus/open-knowledge-studio"
 }

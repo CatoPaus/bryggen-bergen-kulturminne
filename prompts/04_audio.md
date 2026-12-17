@@ -4,10 +4,10 @@ languageCode: "nb-NO"
 dialogueMode: "semantic"
 primarySpeaker: "Veileder"
 primaryVoice: "Sulafat"
-primaryRole: "Warm pedagogical guide for historical context, practical stewardship explanation, and everyday takeaways."
-secondarySpeaker: "Fagspesialist"
+primaryRole: "Varm og tydelig norsk fagveileder for kontekst, historie, forklaringer og praktiske råd."
+secondarySpeaker: "Spesialist"
 secondaryVoice: "Charon"
-secondaryRole: "Calm, authoritative cultural-heritage legal and risk specialist who steps in specifically for binding statutory duties (kulturminneloven), fire/flood/groundwater hazards, and mandatory procedures."
+secondaryRole: "Rolig og autoritativ norsk kulturminne- og sikkerhetsspesialist for bindende lovkrav, brannvern og klimarisiko."
 audioMimeType: "audio/wav"
 sampleRate: 24000
 audioQa: true

@@ -1,4 +1,5 @@
 # Reference
 
-* [Lov om kulturminner [kulturminneloven]](kulturminneloven.md) - Sentrale bestemmelser i lov om kulturminner (kulturminneloven) fra Lovdata åpne data: formål, fredning av automatisk fredete kulturminner, vedtaksfredning av bygninger og kulturmiljøer, sikringssone og dispensasjon.
-* [Stiftelsen Bryggen og fysiske grunndata for Bryggen i Bergen](stiftelsen-bryggen-og-sted.md) - Offisielle registerdata fra Brønnøysundregistrene for Stiftelsen Bryggen samt adresse-, matrikkel- og høydedata (DTM/DOM) fra Kartverket for Bryggen i Bergen.
+* [Lov om kulturminner [kulturminneloven]](kulturminneloven.md) - Utdrag av sentrale paragrafer fra gjeldende lov om kulturminner (kulturminneloven), hentet direkte fra Lovdatas åpne NLOD 2.0-arkiv.
+* [Riksantikvaren Askeladden — Lokaliteter og enkeltminner ved Bryggen i Bergen](riksantikvaren-bryggen.md) - Offisielle kulturminneregistreringer (lokaliteter, enkeltminner, vernetype og lovhjemmel) for Bryggen i Bergen fra Riksantikvarens åpne OGC API - Features (Askeladden).
+* [Stiftelsen Bryggen, Bryggens Museum og fysiske stedsdata (Bredsgården 6, Bergen)](stiftelsen-bryggen-site.md) - Offisielle enhetsdata fra Brønnøysundregistrene samt adresse-, matrikkelbygnings- og LiDAR-høydedata (DTM og DOM) fra Kartverket for Bryggen i Bergen.

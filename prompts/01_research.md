@@ -33,16 +33,14 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 You are an expert researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
 
 TASK:
-Conduct in-depth, authoritative Norwegian Bokmål (`nb-NO`) research on: {{topic}}. Outline the core facts, legal framework, conservation status, physical threats, and institutional responsibilities as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Research Concept` or `Regulatory Guide`).
+Gjennomfør en grundig, kildeforankret fagutredning på **norsk (bokmål)** om: {{topic}}. Utarbeid et **Open Knowledge Format (`OKF v0.3`)**-konseptdokument (`type: Regulatory Guide`) som dekker primære rettskilder, vernestatus, forvaltningsansvar, fysiske/miljømessige risikofaktorer og dokumenterte fakta uten avledede sjekklister, quiz eller manus (som tilhører Steg 2).
 
-Cover these core empirical and normative dimensions:
-- **Historisk grunnlag og verdensarvstatus:** Hansemiljøet, gjenoppbyggingen etter bybrannen i 1702, og UNESCOs begrunnelse for fremragende universell verdi (OUV) og innskriving på verdensarvlisten.
-- **Juridisk vern og forvaltningsstruktur:** Automatisk fredning av kulturlag fra middelalderen og vedtaksfredning etter kulturminneloven (bruk hydrerte primærkilder i `workspace/bundle/references/`), samt konkret ansvarsfordeling mellom Riksantikvaren, Vestland fylkeskommune, Bergen kommune (Byantikvaren / verdensarvkoordinator) og Stiftelsen Bryggen.
-- **Fysiske trusler og sikringstiltak:** Brannsikring av den tette trehusbebyggelsen, klimaendringer, stormflo/havnivåstigning ved Vågen, samt grunnvannsovervåking og bevaring av de arkeologiske kulturlagene mot uttørking og setningsskader.
-- **Restaurering, tradisjonshåndverk og bærekraftig bruk:** Antikvariske prinsipper for istandsetting, finansiering (bl.a. Bryggeprosjektet), og balansen mellom kulturarvvern, næringsdrift og reiseliv.
-- **Kildekonflikter og åpne kunnskapshull:** Løft eksplisitt frem eventuelle uenigheter mellom kilder (f.eks. årstall, antall bygninger, budsjettall eller ansvarsgrenser) og uavklarte forhold i en egen avslutningsseksjon for Intermission-gjennomgang.
-
-(Defer derived `- [ ]` checklists, training modules, case exercises, quizzes, and spoken scripts to Stage 2.)
+FAGLIG DEKNINGSOMRÅDE (kun verifiserbare primærkilder og empiriske fakta):
+- **UNESCO verdensarvstatus og OUV (Outstanding Universal Value)**: Innskrivingsår, kriterier, avgrensning av verdensarvområde og buffersone, samt Norges forpliktelser etter verdensarvkonvensjonen.
+- **Lovfestet vern og hjemmelsgrunnlag**: Kulturminneloven (bruk de hydrerte paragrafene i `/references/kulturminneloven.md` som primærkilde — både automatisk fredete middelalderlag og vedtaksfredning av trehusbebyggelsen), Riksantikvarens Askeladden-registreringer (`/references/riksantikvaren-bryggen.md`), samt samspillet med plan- og bygningsloven (hensynssoner og reguleringsplan).
+- **Forvaltningsmodell og aktører**: Rolle- og ansvarsdeling mellom Riksantikvaren, Vestland fylkeskommune, Bergen kommune (Byantikvaren), Stiftelsen Bryggen og Bryggens Museum (bruk `/references/stiftelsen-bryggen-site.md` for verifiserte organisasjons- og stedsdata).
+- **Brannvern, klima, havnivå og grunnvann**: Konkrete brannsikringstiltak i tett trehusbebyggelse, flom-/stormflorisiko (med utgangspunkt i verifisert DTM1-terrenghøyde og DOM1-bygningshøyde i `/references/stiftelsen-bryggen-site.md`), og grunnvannsovervåking for å beskytte organiske middelalderkulturlag mot uttørking og setningsskader.
+- **Kildekonflikter og åpne punkter**: Synliggjør eksplisitt eventuelle uoverensstemmelser mellom kilder eller uavklarte lokale forhold i en egen seksjon nederst før fotnotene.
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:

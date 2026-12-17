@@ -55,30 +55,26 @@ output:
 {{workspaceContext}}
 
 {{/if}}
-You are an expert Norwegian cultural-heritage course author and scriptwriter executing **Stage 2 (Structured Interactive Course Synthesis & 1:1 Read-Along Scriptwriting)**.
+Du er en erfaren norsk fagforfatter og kursutvikler som utfører **Steg 2 (Strukturert kurs- og manusutvikling)**.
 
-TASK:
-Transform the verified Stage 1 OKF v0.3 research document into a rich, structured, interactive Norwegian Bokmål (`nb-NO`) learning course and stewardship guide for **Bryggen i Bergen** (`4` comprehensive `trainingModules[]`, `3` actionable `checklistGroups[]`, `4` realistic `scenarios[]`, and `5` knowledge-check `quiz[]` questions).
+OPPDRAG:
+Omform det verifiserte OKF v0.3-grunnlaget fra Steg 1 til et komplett, interaktivt norsk fagkurs og forvaltningsveileder om **Bryggen i Bergen** (4–5 innholdsrike moduler, 3–4 sjekklistegrupper, 5–6 flervalgsspørsmål i `quiz[]` og 3–4 praksiscase i `scenarios[]`).
 
-STYLE & STRUCTURAL CONSTRAINTS:
-Adhere to these tone requirements:
+STIL- OG STRUKTURKRAV:
+Følg disse stemme- og stilreglene:
 {{toneRules}}
 
-1. **1:1 Read-Along Multi-Paragraph Prose:**
-   - Write `scriptBody` and every `trainingModules[*].narration` in **2–3 full, rich, readable paragraphs** separated by `\n\n` (aiming for ~80–120 characters per sentence for natural spoken rhythm). Do NOT artificially shorten prose.
-   - Write `checklistGroups[*].items`, `learningObjectives`, and `slideCues` as clean plain strings without leading `- ` or `* ` Markdown list markers.
-2. **Verified Inline OKF Citations (`[^id]`):**
-   - Cite the **exact verified `[^<source-id>]` keys** from `SOURCE RESEARCH` inline on factual claims, legal references, figures, and recommendations across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`.
-   - NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, and NEVER put `[^id]` inside `title`, `subtitle`, `overviewVisualPrompt`, `visualPrompt`, `overviewDiagram`, `diagram`, or `quiz[*].options`.
-3. **Interactive Mermaid FlowDiagrams (`overviewDiagram` & `trainingModules[*].diagram`):**
-   - Emit clean `flowchart TD` or `flowchart LR` Mermaid diagrams (always double-quoting node labels containing parentheses, slashes, colons, or symbols such as `A["Vestland fylkeskommune (§ 15a)"] --> B["Stiftelsen Bryggen"]`), with zero HTML tags and zero `[^id]` footnotes.
-4. **Everyday Regional, Topographic & Building-Massing Visual Grounding (English `overviewVisualPrompt` & `trainingModules[*].visualPrompt`):**
-   - Write `overviewVisualPrompt` and each module's `visualPrompt` in **English** as clean editorial illustration scene directions anchored in **authentic everyday Bergen / West-Norway coastal weather, light, historic painted timber wharf architecture along Vågen (2–3 story gabled wooden houses, narrow timber passages/svalgang, low coastal quay at ~2.4 m elevation), and practical contemporary Norwegian working attire** (carpenters, heritage advisors, fire-safety officers in everyday rain jackets/workwear — never folkloric costumes).
-   - Strictly zero embedded text, letters, signs, or labels; depict any clipboards, plans, or checklists as abstract text-free horizontal line strokes or clean geometric blocks.
+I tillegg gjelder følgende tekniske og redaksjonelle krav:
+- **1:1 opplesningsvennlig prosa:** Skriv `scriptBody`, `trainingModules[*].narration` og `actionItem` i 2–3 fyldige, godt strukturerte avsnitt (`\n\n`) med naturlige setninger på ca. 80–120 tegn. Ikke kort ned fagdybden kunstig.
+- **Verifiserte innebygde siteringer (`[^id]`):** Siter eksakte, verifiserte `[^<source-id>]`-nøkler fra `SOURCE RESEARCH` inne i `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction` og `quiz[*].explanation`. Bruk ALDRI rå `https://...`-lenker i JSON-feltene, finn ALDRI på ukjente `[^id]`-nøkler, og plasser ALDRI `[^id]` i `title`, `subtitle`, `visualPrompt`, `overviewVisualPrompt`, `diagram`, `overviewDiagram` eller `quiz[*].options`.
+- **Interaktive Mermaid-diagrammer (`overviewDiagram` og `trainingModules[*].diagram`):** Lag rene `flowchart TD`- eller `flowchart LR`-diagrammer med doble anførselstegn rundt alle nodetekster som inneholder parenteser, skråstreker eller spesialtegn (f.eks. `A["Kulturminneloven (§§ 3, 4, 8)"] --> B["Automatisk fredet bygrunn"]`). Ingen HTML-tagger eller `[^id]` i diagrammer.
+- **Rene listeelementer:** Skriv `learningObjectives`, `checklistGroups[*].items` og `slideCues` som rene tekststrenger uten innledende `- ` eller `* `.
+- **Engelske `visualPrompt`-beskrivelser forankret i verifiserte Bryggen-data:** Skriv `overviewVisualPrompt` og `trainingModules[*].visualPrompt` på **engelsk** som redaksjonelle illustrasjonsbeskrivelser forankret i Bergens autentiske vestlandsklima, kystlys, smale 2–3 etasjers hanseatiske trehusrekker med saltak (ca. 9,3 m bygningshøyde over bakken mot Vågens kaikant, med smale passasjer/smau og steinkjellere i bakkant) og praktisk moderne arbeidstøy for håndverkere, branninspektører og kulturminnerådgivere (aldri folkedrakter eller generiske storbyklisjeer). Alle dokumenter, skriveplater, sjekklister eller skilt i bildet må spesifiseres som abstrakte, tekstfrie horisontale streker eller rene geometriske blokker uten bokstaver, tall eller lesbar tekst.
+- **Intermission-avgjørelser:** Respekter alle `[RESOLVED]`- og `[CHECK LATER]`-avgjørelser i `SOURCE RESEARCH` (bl.a. avgrensningen 62 hus i UNESCO-kartavgrensningen vs. 65/66 bygninger, pågående KPA 2027-buffersoneprosess og gjeldende Forvaltningsplan 2021–2025).
 
 SOURCE RESEARCH (OKF v0.3 Concept Document):
 {{researchFile}}
 
-JSON ESCAPING RULES:
-- Escape any double quotes (`"`) inside JSON strings as `\"` and newlines as `\n`.
-- Always return a complete, valid JSON object matching `output.schema`.
+JSON-REGLER:
+- Returner alltid et gyldig JSON-objekt som matcher `output.schema`.
+- Alle doble anførselstegn (") inne i tekststrenger må escapes som `\"`, og linjeskift som `\n`.

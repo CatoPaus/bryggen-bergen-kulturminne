@@ -7,5 +7,5 @@ license: Apache-2.0
 
 # Subdirectories
 
-* [references](references/index.md) - 2 concept(s) including Lov om kulturminner [kulturminneloven], Stiftelsen Bryggen og fysiske grunndata for Bryggen i Bergen
-* [research](research/index.md) - Kunnskapsgrunnlag om Bryggen i Bergen som UNESCO-verdensarvsted og fredet kulturminne, inkludert juridisk vern, forvaltningsstruktur, brann- og klimasikring, antikvarisk istandsetting samt identifiserte kildeavvik og kunnskapshull.
+* [references](references/index.md) - 3 concept(s) including Lov om kulturminner [kulturminneloven], Riksantikvaren Askeladden — Lokaliteter og enkeltminner ved Bryggen i Bergen, Stiftelsen Bryggen, Bryggens Museum og fysiske stedsdata (Bredsgården 6, Bergen)
+* [research](research/index.md) - Kildeforankret fag- og regelverksutredning om UNESCO-verdensarvstedet Bryggen i Bergen, med vekt på lovfestet vern etter kulturminneloven og plan- og bygningsloven, flernivåforvaltning, brannsikring av tett trehusbebyggelse samt hydrologisk og klimamessig sikring.
