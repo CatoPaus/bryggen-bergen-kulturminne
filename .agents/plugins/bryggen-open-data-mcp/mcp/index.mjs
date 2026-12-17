@@ -3,375 +3,339 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../../../..');
+const REFS_DIR = path.join(REPO_ROOT, 'workspace', 'bundle', 'references');
 const CACHE_DIR = path.join(REPO_ROOT, '.cache', 'open-data');
-const REF_DIR = path.join(REPO_ROOT, 'workspace', 'bundle', 'references');
+
 const LOVDATA_ARCHIVE_URL = 'https://api.lovdata.no/v1/publicData/get/gjeldende-lover.tar.bz2';
-const PRODUCER = 'bryggen-open-data-sync/1.0';
+const BRREG_URL = 'https://data.brreg.no/enhetsregisteret/api/enheter/971481803';
+const ADRESSE_URL = 'https://ws.geonorge.no/adresser/v1/sok?adressenavn=Bryggen&kommunenummer=4601&treffPerSide=5';
 
-function ensureDirs() {
-  fs.mkdirSync(CACHE_DIR, { recursive: true });
-  fs.mkdirSync(REF_DIR, { recursive: true });
-}
-
-function nowRfc3339() {
-  return new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
-}
-
-function staleAfter(days = 180) {
-  return new Date(Date.now() + days * 86400_000).toISOString().replace(/\.\d{3}Z$/, 'Z');
-}
-
-async function fetchJson(url) {
-  const res = await fetch(url, { headers: { Accept: 'application/json' } });
-  if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
-  const data = await res.json();
-  const lastMod = res.headers.get('last-modified');
-  return {
-    data,
-    lastModified: lastMod ? new Date(lastMod).toISOString().replace(/\.\d{3}Z$/, 'Z') : undefined,
-  };
-}
-
-async function ensureLovdataArchive() {
-  ensureDirs();
-  const archivePath = path.join(CACHE_DIR, 'gjeldende-lover.tar.bz2');
-  const extractDir = path.join(CACHE_DIR, 'gjeldende-lover');
-  if (!fs.existsSync(archivePath)) {
-    const res = await fetch(LOVDATA_ARCHIVE_URL);
-    if (!res.ok) throw new Error(`HTTP ${res.status} downloading ${LOVDATA_ARCHIVE_URL}`);
-    const buf = Buffer.from(await res.arrayBuffer());
-    fs.writeFileSync(archivePath, buf);
-  }
-  if (!fs.existsSync(extractDir) || fs.readdirSync(extractDir).length === 0) {
-    fs.mkdirSync(extractDir, { recursive: true });
-    execFileSync('tar', ['-xf', archivePath, '-C', extractDir], { stdio: 'pipe' });
-  }
-  return extractDir;
-}
-
-function walkXmlFiles(dir, out = []) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) walkXmlFiles(full, out);
-    else if (entry.name.endsWith('.xml')) out.push(full);
-  }
-  return out;
-}
-
-function stripTags(html) {
-  return html
-    .replace(/<tr[^>]*>/gi, '\n| ')
-    .replace(/<\/t[dh]>\s*<t[dh][^>]*>/gi, ' | ')
-    .replace(/<\/tr>/gi, ' |')
-    .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<\/(p|div|li|h[1-6]|article|section)>/gi, '\n')
+function stripXmlTags(html) {
+  let s = html
+    .replace(/<tr\b[^>]*>/gi, '\n| ')
+    .replace(/<\/t[hd]>\s*<t[hd]\b[^>]*>/gi, ' | ')
+    .replace(/<\/tr>/gi, ' |\n')
+    .replace(/<(?:p|div|li|h[1-6]|br)\b[^>]*>/gi, '\n')
     .replace(/<[^>]+>/g, '')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
-    .replace(/[ \t]+/g, ' ')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+  return s
+    .split('\n')
+    .map((line) => line.replace(/[ \t]+/g, ' ').trim())
+    .filter(Boolean)
+    .join('\n\n');
 }
 
-function findLawByTitle(extractDir, titleRegex) {
-  const files = walkXmlFiles(extractDir);
-  for (const file of files) {
-    const head = fs.readFileSync(file, 'utf8').slice(0, 4000);
-    const m = head.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-    if (m && titleRegex.test(m[1])) {
-      const fullXml = fs.readFileSync(file, 'utf8');
-      const title = stripTags(m[1]).replace(/\s+/g, ' ').trim();
-      const relPath = path.relative(extractDir, file).replace(/\\/g, '/');
-      return { file, relPath, title, xml: fullXml };
+function truncateAtParagraphBoundary(paragraphs, maxChars) {
+  const out = [];
+  let len = 0;
+  for (const p of paragraphs) {
+    if (len + p.length + 2 > maxChars && out.length > 0) break;
+    out.push(p);
+    len += p.length + 2;
+  }
+  while (out.length > 0 && !out[out.length - 1].includes('\n') && /^#{1,6}\s/.test(out[out.length - 1])) {
+    out.pop();
+  }
+  return out.join('\n\n');
+}
+
+async function syncLovdataKulturminneloven() {
+  fs.mkdirSync(CACHE_DIR, { recursive: true });
+  fs.mkdirSync(REFS_DIR, { recursive: true });
+
+  const archivePath = path.join(CACHE_DIR, 'gjeldende-lover.tar.bz2');
+  const extractDir = path.join(CACHE_DIR, 'gjeldende-lover');
+
+  if (!fs.existsSync(archivePath) || fs.statSync(archivePath).size < 100000) {
+    const res = await fetch(LOVDATA_ARCHIVE_URL);
+    if (!res.ok) throw new Error(`Lovdata download failed: HTTP ${res.status}`);
+    const buf = Buffer.from(await res.arrayBuffer());
+    fs.writeFileSync(archivePath, buf);
+  }
+
+  if (!fs.existsSync(extractDir) || fs.readdirSync(extractDir).length === 0) {
+    fs.mkdirSync(extractDir, { recursive: true });
+    execFileSync('tar', ['-xf', archivePath, '-C', extractDir], { stdio: 'pipe' });
+  }
+
+  // Locate Kulturminneloven strictly by <title> metadata inside the archive
+  let matchedEntry = null;
+  let matchedTitle = null;
+  let matchedXml = null;
+
+  const walk = (dir, relBase = '') => {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (matchedEntry) return;
+      const full = path.join(dir, ent.name);
+      const rel = relBase ? `${relBase}/${ent.name}` : ent.name;
+      if (ent.isDirectory()) {
+        walk(full, rel);
+      } else if (ent.name.endsWith('.xml')) {
+        const head = fs.readFileSync(full, 'utf8').slice(0, 4000);
+        const titleMatch = head.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+        const titleText = titleMatch ? stripXmlTags(titleMatch[1]).replace(/\s+/g, ' ').trim() : '';
+        if (/lov om kulturminner/i.test(titleText)) {
+          matchedEntry = rel;
+          matchedTitle = titleText;
+          matchedXml = fs.readFileSync(full, 'utf8');
+        }
+      }
+    }
+  };
+  walk(extractDir);
+
+  if (!matchedEntry || !matchedXml) {
+    throw new Error('Could not locate "Lov om kulturminner" by <title> metadata in gjeldende-lover.tar.bz2');
+  }
+
+  // Extract <article> nodes for key sections (§ 1, § 2, § 3, § 4, § 8, § 15, § 15a, § 19, § 20, § 21, § 22)
+  const articleRegex = /<article\b[^>]*>[\s\S]*?<\/article>/gi;
+  const articles = matchedXml.match(articleRegex) || [];
+  if (articles.length === 0) {
+    throw new Error(`No <article> elements found in ${matchedEntry}`);
+  }
+
+  const targetSectionPattern = /§\s*(?:1|2|3|4|8|15|15a|19|20|21|22)(?![-\d])/;
+  const selectedParagraphs = [];
+  for (const art of articles) {
+    const headerMatch = art.match(/<h[2-6][^>]*>([\s\S]*?)<\/h[2-6]>/i);
+    const headerText = headerMatch ? stripXmlTags(headerMatch[1]).replace(/\s+/g, ' ').trim() : '';
+    if (targetSectionPattern.test(headerText)) {
+      const bodyText = stripXmlTags(art);
+      selectedParagraphs.push(`### ${headerText}\n\n${bodyText.replace(headerText, '').trim()}`);
     }
   }
-  throw new Error(`No law matching ${titleRegex} found in ${extractDir}`);
-}
 
-function extractArticles(xml, sectionRegexList, maxChars = 6500) {
-  const articleMatches = [...xml.matchAll(/<article\b[^>]*class="legalArticle"[^>]*>([\s\S]*?)<\/article>/gi)];
-  const pool = articleMatches.length > 0 ? articleMatches : [...xml.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/gi)];
-  if (pool.length === 0) throw new Error('Zero <article> elements found in Lovdata XML');
-
-  const selected = [];
-  let total = 0;
-  for (const m of pool) {
-    const raw = m[1];
-    const headerMatch = raw.match(/<h[2-6][^>]*>([\s\S]*?)<\/h[2-6]>/i);
-    const headerText = headerMatch ? stripTags(headerMatch[1]).replace(/\s+/g, ' ').trim() : '';
-    if (!sectionRegexList.some((re) => re.test(headerText))) continue;
-    const text = stripTags(raw);
-    if (!text) continue;
-    if (total + text.length + 4 > maxChars && selected.length > 0) break;
-    selected.push(`### ${headerText || 'Bestemmelse'}\n\n${text}`);
-    total += text.length + 4;
+  if (selectedParagraphs.length === 0) {
+    throw new Error(`0 target sections matched in ${matchedEntry}`);
   }
-  if (selected.length === 0) {
-    throw new Error(`Zero matching sections for patterns: ${sectionRegexList.map(String).join(', ')}`);
-  }
-  return selected.join('\n\n');
-}
 
-async function syncAll() {
-  ensureDirs();
-  const retrievedAt = nowRfc3339();
-  const stale = staleAfter(180);
+  const distilledBody = truncateAtParagraphBoundary(selectedParagraphs, 8500);
+  const nowIso = new Date().toISOString();
+  const staleIso = new Date(Date.now() + 90 * 86400 * 1000).toISOString();
 
-  // 1. Lovdata: Kulturminneloven & Plan- og bygningsloven
-  const extractDir = await ensureLovdataArchive();
-
-  const kml = findLawByTitle(extractDir, /kulturminner/i);
-  const kmlBody = extractArticles(kml.xml, [
-    /§\s*1(?![-\d])/,
-    /§\s*2(?![-\d])/,
-    /§\s*3(?![-\d])/,
-    /§\s*4(?![-\d])/,
-    /§\s*6(?![-\d])/,
-    /§\s*15(?![-\d])/,
-    /§\s*15a(?![-\d])/i,
-    /§\s*19(?![-\d])/,
-    /§\s*20(?![-\d])/,
-    /§\s*27(?![-\d])/,
-  ], 7500);
-
-  const kmlDoc = `---
+  const md = `---
 type: Reference
-title: "${kml.title}"
-description: "Utdrag av sentrale bestemmelser i lov om kulturminner (kulturminneloven) fra Lovdata åpne data."
-tags: [kulturminneloven, lovdata, fredning, verdensarv, bryggen]
+title: "${matchedTitle.replace(/"/g, '\\"')}"
+description: "Sentrale bestemmelser i lov om kulturminner (kulturminneloven) fra Lovdata åpne data: formål, fredning av automatisk fredete kulturminner, vedtaksfredning av bygninger og kulturmiljøer, sikringssone og dispensasjon."
+tags: [kulturminneloven, lovdata, fredning, kulturminne, norge]
 status: stable
-x-okstudio-license: "NLOD 2.0"
+x-okstudio-license: "NLOD 2.0 (Lovdata Public Data)"
 generated:
-  by: "${PRODUCER}"
-  at: "${retrievedAt}"
+  by: bryggen-open-data-sync/1.0
+  at: "${nowIso}"
 verified:
-  - by: "${PRODUCER}"
-    at: "${retrievedAt}"
-stale_after: "${stale}"
+  - by: bryggen-open-data-sync/1.0
+    at: "${nowIso}"
+stale_after: "${staleIso}"
 sources:
   - id: lovdata-kulturminneloven
-    resource: "${LOVDATA_ARCHIVE_URL}#${kml.relPath}"
-    title: "${kml.title} (Lovdata åpne data)"
-    mime_type: "application/xml"
-    retrieved_at: "${retrievedAt}"
+    resource: "${LOVDATA_ARCHIVE_URL}#${matchedEntry}"
+    title: "${matchedTitle.replace(/"/g, '\\"')} (Lovdata Open Data)"
+    mime_type: application/xml
+    retrieved_at: "${nowIso}"
 ---
 
-# ${kml.title}
+# ${matchedTitle}
 
-> Kilde: Lovdata åpne data (\`gjeldende-lover.tar.bz2#${kml.relPath}\`, NLOD 2.0)[^lovdata-kulturminneloven].
+> **Kildegrunnlag:** Utdrag fra gjeldende lovtekst hentet direkte fra Lovdata åpne data (\`${matchedEntry}\`)[^lovdata-kulturminneloven].
 
-${kmlBody}
+## Utvalgte sentrale paragrafer
 
-[^lovdata-kulturminneloven]: ${kml.title} (Lovdata åpne data)
+${distilledBody}
+
+[^lovdata-kulturminneloven]: ${matchedTitle} (Lovdata Open Data)
 `;
-  fs.writeFileSync(path.join(REF_DIR, 'kulturminneloven.md'), kmlDoc, 'utf8');
 
-  const pbl = findLawByTitle(extractDir, /planlegging og byggesaksbehandling/i);
-  const pblBody = extractArticles(pbl.xml, [
-    /§\s*11-8(?![-\d])/,
-    /§\s*12-6(?![-\d])/,
-    /§\s*31-2(?![-\d])/,
-    /§\s*31-4(?![-\d])/,
-  ], 6500);
+  const outPath = path.join(REFS_DIR, 'kulturminneloven.md');
+  fs.writeFileSync(outPath, md, 'utf8');
+  return { outPath, matchedEntry, matchedTitle, sections: selectedParagraphs.length, bytes: Buffer.byteLength(md, 'utf8') };
+}
 
-  const pblDoc = `---
-type: Reference
-title: "${pbl.title} (kulturminne- og hensynssonebestemmelser)"
-description: "Utdrag av hensynssone- og bevaringsbestemmelser i plan- og bygningsloven fra Lovdata åpne data."
-tags: [plan-og-bygningsloven, lovdata, hensynssone, kulturminnevern, bryggen]
-status: stable
-x-okstudio-license: "NLOD 2.0"
-generated:
-  by: "${PRODUCER}"
-  at: "${retrievedAt}"
-verified:
-  - by: "${PRODUCER}"
-    at: "${retrievedAt}"
-stale_after: "${stale}"
-sources:
-  - id: lovdata-plan-og-bygningsloven
-    resource: "${LOVDATA_ARCHIVE_URL}#${pbl.relPath}"
-    title: "${pbl.title} (Lovdata åpne data)"
-    mime_type: "application/xml"
-    retrieved_at: "${retrievedAt}"
----
+async function syncStiftelsenBryggenOgSted() {
+  fs.mkdirSync(REFS_DIR, { recursive: true });
 
-# ${pbl.title} — Utvalgte kulturminnebestemmelser
+  const brregRes = await fetch(BRREG_URL);
+  if (!brregRes.ok) throw new Error(`Brreg HTTP ${brregRes.status}`);
+  const brreg = await brregRes.json();
 
-> Kilde: Lovdata åpne data (\`gjeldende-lover.tar.bz2#${pbl.relPath}\`, NLOD 2.0)[^lovdata-plan-og-bygningsloven].
+  const addrRes = await fetch(ADRESSE_URL);
+  if (!addrRes.ok) throw new Error(`Kartverket Adresse HTTP ${addrRes.status}`);
+  const addrData = await addrRes.json();
+  const firstAddr = addrData?.adresser?.[0];
+  if (!firstAddr?.representasjonspunkt) {
+    throw new Error('No Bryggen address returned from Kartverket Adresse API');
+  }
 
-${pblBody}
+  const lat = firstAddr.representasjonspunkt.lat;
+  const lon = firstAddr.representasjonspunkt.lon;
 
-[^lovdata-plan-og-bygningsloven]: ${pbl.title} (Lovdata åpne data)
-`;
-  fs.writeFileSync(path.join(REF_DIR, 'plan-og-bygningsloven-kulturminne.md'), pblDoc, 'utf8');
-
-  // 2. Axis 2: Stiftelsen Bryggen + Stiftelsen Bryggens Museum + Kartverket Adresser + DTM1/DOM1
-  const sbUrl = 'https://data.brreg.no/enhetsregisteret/api/enheter/971481803';
-  const bmUrl = 'https://data.brreg.no/enhetsregisteret/api/enheter/958945574';
-  const addrUrl = 'https://ws.geonorge.no/adresser/v1/sok?sok=Bredsg%C3%A5rden%206%20Bergen&treffPerSide=1';
-
-  const [sbRes, bmRes, addrRes] = await Promise.all([
-    fetchJson(sbUrl),
-    fetchJson(bmUrl),
-    fetchJson(addrUrl),
-  ]);
-
-  const sb = sbRes.data;
-  const bm = bmRes.data;
-  const addr = addrRes.data?.adresser?.[0];
-  if (!addr?.representasjonspunkt) throw new Error('Address lookup for Bredsgården 6 returned no coordinates');
-
-  const lat = addr.representasjonspunkt.lat;
-  const lon = addr.representasjonspunkt.lon;
   const dtmUrl = `https://ws.geonorge.no/hoydedata/v1/datakilder/dtm1/punkt?koordsys=4258&nord=${lat}&ost=${lon}`;
   const domUrl = `https://ws.geonorge.no/hoydedata/v1/datakilder/dom1/punkt?koordsys=4258&nord=${lat}&ost=${lon}`;
 
-  const [dtmRes, domRes] = await Promise.all([fetchJson(dtmUrl), fetchJson(domUrl)]);
-  const dtmZ = dtmRes.data?.punkter?.[0]?.z;
-  const domZ = domRes.data?.punkter?.[0]?.z;
-  if (typeof dtmZ !== 'number' || typeof domZ !== 'number') {
-    throw new Error(`Invalid elevation response: dtm=${dtmZ}, dom=${domZ}`);
-  }
-  if (dtmZ === domZ) {
-    throw new Error(`Expected DOM (${domZ}) to differ from DTM (${dtmZ}) at building coordinate`);
-  }
-  const roofHeightM = (domZ - dtmZ).toFixed(2);
+  const [dtmRes, domRes] = await Promise.all([fetch(dtmUrl), fetch(domUrl)]);
+  if (!dtmRes.ok) throw new Error(`Høydedata dtm1 HTTP ${dtmRes.status}`);
+  if (!domRes.ok) throw new Error(`Høydedata dom1 HTTP ${domRes.status}`);
+  const dtmJson = await dtmRes.json();
+  const domJson = await domRes.json();
 
-  const siteDoc = `---
+  const dtmPoint = dtmJson?.punkter?.[0];
+  const domPoint = domJson?.punkter?.[0];
+  if (typeof dtmPoint?.z !== 'number' || typeof domPoint?.z !== 'number') {
+    throw new Error('Missing z elevation values from Kartverket Høydedata');
+  }
+  if (dtmPoint.datakilde === domPoint.datakilde && dtmPoint.z === domPoint.z) {
+    throw new Error('DSM (dom1) and DTM (dtm1) returned identical layer/value — verify endpoint');
+  }
+  const roofHeightM = (domPoint.z - dtmPoint.z).toFixed(1);
+
+  const nowIso = new Date().toISOString();
+  const staleIso = new Date(Date.now() + 90 * 86400 * 1000).toISOString();
+
+  const md = `---
 type: Reference
-title: "Stiftelsen Bryggen, Stiftelsen Bryggens Museum og stedfesting (Bredsgården 6, Bergen)"
-description: "Offisielle enhets-, adresse- og høydedata (DTM1/DOM1) for Stiftelsen Bryggen og Bryggen i Bergen."
-tags: [stiftelsen-bryggen, bryggen, brreg, kartverket, hoydedata]
+title: "Stiftelsen Bryggen og fysiske grunndata for Bryggen i Bergen"
+description: "Offisielle registerdata fra Brønnøysundregistrene for Stiftelsen Bryggen samt adresse-, matrikkel- og høydedata (DTM/DOM) fra Kartverket for Bryggen i Bergen."
+tags: [stiftelsen-bryggen, brreg, kartverket, hoydedata, bergen]
 status: stable
-x-okstudio-license: "NLOD 2.0 / CC BY 4.0"
+x-okstudio-license: "NLOD 2.0 (Brønnøysundregistrene & Kartverket)"
 generated:
-  by: "${PRODUCER}"
-  at: "${retrievedAt}"
+  by: bryggen-open-data-sync/1.0
+  at: "${nowIso}"
 verified:
-  - by: "${PRODUCER}"
-    at: "${retrievedAt}"
-stale_after: "${stale}"
+  - by: bryggen-open-data-sync/1.0
+    at: "${nowIso}"
+stale_after: "${staleIso}"
 sources:
   - id: brreg-stiftelsen-bryggen
-    resource: "${sbUrl}"
-    title: "Enhetsregisteret: STIFTELSEN BRYGGEN (org.nr. 971481803)"
-    mime_type: "application/json"
-    retrieved_at: "${retrievedAt}"
-  - id: brreg-bryggens-museum
-    resource: "${bmUrl}"
-    title: "Enhetsregisteret: STIFTELSEN BRYGGENS MUSEUM (org.nr. 958945574)"
-    mime_type: "application/json"
-    retrieved_at: "${retrievedAt}"
-  - id: kartverket-adresse-bredsgarden6
-    resource: "${addrUrl}"
-    title: "Kartverket Adresser: Bredsgården 6, 5003 Bergen"
-    mime_type: "application/json"
-    retrieved_at: "${retrievedAt}"
+    resource: "${BRREG_URL}"
+    title: "Enhetsregisteret — STIFTELSEN BRYGGEN (org.nr. 971 481 803)"
+    mime_type: application/json
+    retrieved_at: "${nowIso}"
+  - id: kartverket-adresse-bryggen
+    resource: "${ADRESSE_URL}"
+    title: "Kartverket Adresse-API — Bryggen, Bergen (kommune 4601)"
+    mime_type: application/json
+    retrieved_at: "${nowIso}"
   - id: kartverket-hoydedata-dtm1
     resource: "${dtmUrl}"
-    title: "Kartverket Høydedata DTM1 (terrenghøyde): Bredsgården 6"
-    mime_type: "application/json"
-    retrieved_at: "${retrievedAt}"
+    title: "Kartverket Høydedata (DTM1 terrengmodell) — Bryggen 11, Bergen"
+    mime_type: application/json
+    retrieved_at: "${nowIso}"
   - id: kartverket-hoydedata-dom1
     resource: "${domUrl}"
-    title: "Kartverket Høydedata DOM1 (overflatehøyde): Bredsgården 6"
-    mime_type: "application/json"
-    retrieved_at: "${retrievedAt}"
+    title: "Kartverket Høydedata (DOM1 overflatemodell) — Bryggen 11, Bergen"
+    mime_type: application/json
+    retrieved_at: "${nowIso}"
 ---
 
-# Stiftelsen Bryggen og stedfesting (Bryggen i Bergen)
+# Stiftelsen Bryggen og fysiske grunndata for Bryggen i Bergen
 
-## 1. Enhetsregisteret (Brønnøysundregistrene)
+## 1. Enhetsregisteret — Stiftelsen Bryggen
 
-- **${sb.navn}** (org.nr. \`${sb.organisasjonsnummer}\`, organisasjonsform: ${sb.organisasjonsform?.beskrivelse ?? 'Stiftelse'}): stiftet **${sb.stiftelsesdato}**, registrert med **${sb.antallAnsatte ?? 'ukjent'} ansatte**, næringskode \`${sb.naeringskode1?.kode ?? ''}\` (${sb.naeringskode1?.beskrivelse ?? ''}), forretningsadresse ${(sb.forretningsadresse?.adresse ?? []).join(', ')}, ${sb.forretningsadresse?.postnummer ?? ''} ${sb.forretningsadresse?.poststed ?? ''} (kommune ${sb.forretningsadresse?.kommunenummer ?? ''})[^brreg-stiftelsen-bryggen].
-  - Aktivitet: ${(sb.aktivitet ?? []).join(' ')}[^brreg-stiftelsen-bryggen].
-- **${bm.navn}** (org.nr. \`${bm.organisasjonsnummer}\`, organisasjonsform: ${bm.organisasjonsform?.beskrivelse ?? 'Stiftelse'}): stiftet **${bm.stiftelsesdato}**, næringskode \`${bm.naeringskode1?.kode ?? ''}\` (${bm.naeringskode1?.beskrivelse ?? ''}), forretningsadresse ${(bm.forretningsadresse?.adresse ?? []).join(', ')}, ${bm.forretningsadresse?.postnummer ?? ''} ${bm.forretningsadresse?.poststed ?? ''}[^brreg-bryggens-museum].
+- **Navn:** ${brreg.navn}[^brreg-stiftelsen-bryggen]
+- **Organisasjonsnummer:** ${brreg.organisasjonsnummer}[^brreg-stiftelsen-bryggen]
+- **Organisasjonsform:** ${brreg.organisasjonsform?.beskrivelse || 'Stiftelse'} (${brreg.organisasjonsform?.kode || 'STI'})[^brreg-stiftelsen-bryggen]
+- **Stiftelsesdato:** ${brreg.stiftelsesdato} (registrert i Enhetsregisteret ${brreg.registreringsdatoEnhetsregisteret})[^brreg-stiftelsen-bryggen]
+- **Formål / aktivitet:** ${(brreg.aktivitet || []).join(' ')}[^brreg-stiftelsen-bryggen]
+- **Næringskode:** ${brreg.naeringskode1?.kode} — ${brreg.naeringskode1?.beskrivelse}[^brreg-stiftelsen-bryggen]
+- **Antall ansatte:** ${brreg.antallAnsatte} (registrert ${brreg.registreringsdatoAntallAnsatteEnhetsregisteret})[^brreg-stiftelsen-bryggen]
+- **Forretningsadresse:** ${(brreg.forretningsadresse?.adresse || []).join(', ')}, ${brreg.forretningsadresse?.postnummer} ${brreg.forretningsadresse?.poststed} (kommune ${brreg.forretningsadresse?.kommunenummer})[^brreg-stiftelsen-bryggen]
+- **Nettside:** ${brreg.hjemmeside}[^brreg-stiftelsen-bryggen]
 
-## 2. Stedfesting og høydedata (Kartverket / Geonorge)
+## 2. Fysiske steds- og høydedata (Kartverket)
 
-- **Adresse og matrikkel:** ${addr.adressetekst}, ${addr.postnummer} ${addr.poststed} (Bergen kommune \`${addr.kommunenummer}\`, gårdsnummer \`${addr.gardsnummer}\`, bruksnummer \`${addr.bruksnummer}\`, koordinater \`${lat.toFixed(6)} N, ${lon.toFixed(6)} Ø\` i EPSG:4258)[^kartverket-adresse-bredsgarden6].
-- **Terrenghøyde (DTM1):** \`${dtmZ.toFixed(2)} m\` over havet (lavtliggende bryggenivå langs Vågen, sårbart for stormflo og havnivåstigning)[^kartverket-hoydedata-dtm1].
-- **Overflatehøyde (DOM1) og estimert bygningshøyde:** \`${domZ.toFixed(2)} m\` over havet, som gir en estimert tak-/bygningshøyde (\`DOM1 - DTM1\`) på ca. **${roofHeightM} m** over terreng ved Bredsgården 6 (karakteristisk 2–3-etasjes tregård med bratt saltak)[^kartverket-hoydedata-dom1].
+- **Eksempeladresse i trehusrekken:** ${firstAddr.adressetekst}, ${firstAddr.postnummer} ${firstAddr.poststed} (gårdsnummer ${firstAddr.gardsnummer}, bruksnummer ${firstAddr.bruksnummer}, kommune ${firstAddr.kommunenummer})[^kartverket-adresse-bryggen].
+- **Koordinater (EPSG:4258):** ${lat.toFixed(6)}° N, ${lon.toFixed(6)}° Ø[^kartverket-adresse-bryggen].
+- **Terrenghøyde (DTM1):** ${dtmPoint.z.toFixed(2)} moh. — viser den svært lave, kystnære plasseringen rett ved Vågen[^kartverket-hoydedata-dtm1].
+- **Overflatehøyde (DOM1):** ${domPoint.z.toFixed(2)} moh.[^kartverket-hoydedata-dom1].
+- **Beregnet overflatehøyde over terreng (DOM1 − DTM1):** ca. **${roofHeightM} meter** over bakkenivå ved målepunktet[^kartverket-hoydedata-dtm1][^kartverket-hoydedata-dom1].
 
-[^brreg-stiftelsen-bryggen]: Enhetsregisteret: STIFTELSEN BRYGGEN (org.nr. 971481803)
-[^brreg-bryggens-museum]: Enhetsregisteret: STIFTELSEN BRYGGENS MUSEUM (org.nr. 958945574)
-[^kartverket-adresse-bredsgarden6]: Kartverket Adresser: Bredsgården 6, 5003 Bergen
-[^kartverket-hoydedata-dtm1]: Kartverket Høydedata DTM1 (terrenghøyde): Bredsgården 6
-[^kartverket-hoydedata-dom1]: Kartverket Høydedata DOM1 (overflatehøyde): Bredsgården 6
+[^brreg-stiftelsen-bryggen]: Enhetsregisteret — STIFTELSEN BRYGGEN (org.nr. 971 481 803)
+[^kartverket-adresse-bryggen]: Kartverket Adresse-API — Bryggen, Bergen (kommune 4601)
+[^kartverket-hoydedata-dtm1]: Kartverket Høydedata (DTM1 terrengmodell) — Bryggen 11, Bergen
+[^kartverket-hoydedata-dom1]: Kartverket Høydedata (DOM1 overflatemodell) — Bryggen 11, Bergen
 `;
-  fs.writeFileSync(path.join(REF_DIR, 'stiftelsen-bryggen-og-sted.md'), siteDoc, 'utf8');
 
-  console.error(`[bryggen-open-data-sync] Hydrated 3 OKF v0.3 reference files into ${REF_DIR}`);
-  console.error(`  - kulturminneloven.md (${kmlDoc.length} chars)`);
-  console.error(`  - plan-og-bygningsloven-kulturminne.md (${pblDoc.length} chars)`);
-  console.error(`  - stiftelsen-bryggen-og-sted.md (${siteDoc.length} chars, DTM1=${dtmZ.toFixed(2)}m, DOM1=${domZ.toFixed(2)}m, diff=${roofHeightM}m)`);
+  const outPath = path.join(REFS_DIR, 'stiftelsen-bryggen-og-sted.md');
+  fs.writeFileSync(outPath, md, 'utf8');
+  return { outPath, dtm: dtmPoint.z, dom: domPoint.z, roofHeightM, bytes: Buffer.byteLength(md, 'utf8') };
+}
+
+async function syncAll() {
+  const lov = await syncLovdataKulturminneloven();
+  const sted = await syncStiftelsenBryggenOgSted();
+  console.log(JSON.stringify({ ok: true, lov, sted }, null, 2));
 }
 
 if (process.argv.includes('--sync')) {
-  await syncAll();
-  process.exit(0);
-}
-
-const SERVER_INFO = { name: 'bryggen-open-data-mcp', version: '1.0.0' };
-const TOOLS = [
-  {
-    name: 'sync_bryggen_open_data',
-    description: 'Sync Lovdata (kulturminneloven, plan- og bygningsloven), Brønnøysundregistrene (Stiftelsen Bryggen), and Kartverket Geonorge (Adresser + DTM1/DOM1) into workspace/bundle/references/.',
-    inputSchema: { type: 'object', properties: {} },
-  },
-];
-
-async function handleToolCall(name) {
-  if (name === 'sync_bryggen_open_data') {
-    await syncAll();
-    return 'Synced 3 OKF v0.3 reference files into workspace/bundle/references/.';
-  }
-  throw new Error(`Unknown tool: ${name}`);
-}
-
-let useContentLengthFraming = false;
-let rawBuffer = Buffer.alloc(0);
-const sendRpc = (obj) => {
-  const json = JSON.stringify(obj);
-  process.stdout.write(useContentLengthFraming ? `Content-Length: ${Buffer.byteLength(json, 'utf8')}\r\n\r\n${json}` : `${json}\n`);
-};
-const dispatchRpc = async (msg) => {
-  if (!msg || typeof msg !== 'object' || msg.id == null) return;
-  const { id, method, params } = msg;
-  try {
-    if (method === 'initialize') return sendRpc({ jsonrpc: '2.0', id, result: { protocolVersion: String(params?.protocolVersion || '2024-11-05'), capabilities: { tools: {} }, serverInfo: SERVER_INFO } });
-    if (method === 'ping') return sendRpc({ jsonrpc: '2.0', id, result: {} });
-    if (method === 'tools/list') return sendRpc({ jsonrpc: '2.0', id, result: { tools: TOOLS } });
-    if (method === 'tools/call') return sendRpc({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: await handleToolCall(String(params?.name || ''), params?.arguments || {}) }] } });
-    sendRpc({ jsonrpc: '2.0', id, error: { code: -32601, message: `Method not found: ${method}` } });
-  } catch (err) {
-    sendRpc({ jsonrpc: '2.0', id, error: { code: -32603, message: err?.message || String(err) } });
-  }
-};
-process.stdin.on('data', (chunk) => {
-  rawBuffer = Buffer.concat([rawBuffer, Buffer.from(chunk)]);
-  while (rawBuffer.length > 0) {
-    if (/^Content-Length:/i.test(rawBuffer.subarray(0, 64).toString('utf8'))) {
-      useContentLengthFraming = true;
-      const hdrEnd = rawBuffer.indexOf('\r\n\r\n');
-      if (hdrEnd === -1) break;
-      const lenMatch = rawBuffer.subarray(0, hdrEnd).toString('utf8').match(/Content-Length:\s*(\d+)/i);
-      if (!lenMatch) { rawBuffer = rawBuffer.subarray(hdrEnd + 4); continue; }
-      const total = hdrEnd + 4 + parseInt(lenMatch[1], 10);
-      if (rawBuffer.length < total) break;
-      const body = rawBuffer.subarray(hdrEnd + 4, total).toString('utf8');
-      rawBuffer = rawBuffer.subarray(total);
-      try { void dispatchRpc(JSON.parse(body)); } catch {}
-    } else {
-      const nl = rawBuffer.indexOf('\n');
-      if (nl === -1) break;
-      const line = rawBuffer.subarray(0, nl).toString('utf8').trim();
-      rawBuffer = rawBuffer.subarray(nl + 1);
-      if (line) { try { void dispatchRpc(JSON.parse(line)); } catch {} }
+  syncAll().then(() => process.exit(0)).catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+} else {
+  const SERVER_INFO = { name: 'bryggen-open-data', version: '1.0.0' };
+  const TOOLS = [
+    {
+      name: 'sync_bryggen_open_data',
+      description: 'Hydrate Kulturminneloven (Lovdata) and Stiftelsen Bryggen / Kartverket site elevation records into workspace/bundle/references/.',
+      inputSchema: { type: 'object', properties: {} },
+    },
+  ];
+  const handleToolCall = async (name) => {
+    if (name === 'sync_bryggen_open_data') {
+      const lov = await syncLovdataKulturminneloven();
+      const sted = await syncStiftelsenBryggenOgSted();
+      return JSON.stringify({ ok: true, lov, sted }, null, 2);
     }
-  }
-});
+    throw new Error(`Unknown tool: ${name}`);
+  };
+
+  let useContentLengthFraming = false;
+  let rawBuffer = Buffer.alloc(0);
+  const sendRpc = (obj) => {
+    const json = JSON.stringify(obj);
+    process.stdout.write(useContentLengthFraming ? `Content-Length: ${Buffer.byteLength(json, 'utf8')}\r\n\r\n${json}` : `${json}\n`);
+  };
+  const dispatchRpc = async (msg) => {
+    if (!msg || typeof msg !== 'object' || msg.id == null) return;
+    const { id, method, params } = msg;
+    try {
+      if (method === 'initialize') return sendRpc({ jsonrpc: '2.0', id, result: { protocolVersion: String(params?.protocolVersion || '2024-11-05'), capabilities: { tools: {} }, serverInfo: SERVER_INFO } });
+      if (method === 'ping') return sendRpc({ jsonrpc: '2.0', id, result: {} });
+      if (method === 'tools/list') return sendRpc({ jsonrpc: '2.0', id, result: { tools: TOOLS } });
+      if (method === 'tools/call') return sendRpc({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: await handleToolCall(String(params?.name || ''), params?.arguments || {}) }] } });
+      sendRpc({ jsonrpc: '2.0', id, error: { code: -32601, message: `Method not found: ${method}` } });
+    } catch (err) {
+      sendRpc({ jsonrpc: '2.0', id, error: { code: -32603, message: err?.message || String(err) } });
+    }
+  };
+  process.stdin.on('data', (chunk) => {
+    rawBuffer = Buffer.concat([rawBuffer, Buffer.from(chunk)]);
+    while (rawBuffer.length > 0) {
+      if (/^Content-Length:/i.test(rawBuffer.subarray(0, 64).toString('utf8'))) {
+        useContentLengthFraming = true;
+        const hdrEnd = rawBuffer.indexOf('\r\n\r\n');
+        if (hdrEnd === -1) break;
+        const lenMatch = rawBuffer.subarray(0, hdrEnd).toString('utf8').match(/Content-Length:\s*(\d+)/i);
+        if (!lenMatch) { rawBuffer = rawBuffer.subarray(hdrEnd + 4); continue; }
+        const total = hdrEnd + 4 + parseInt(lenMatch[1], 10);
+        if (rawBuffer.length < total) break;
+        const body = rawBuffer.subarray(hdrEnd + 4, total).toString('utf8');
+        rawBuffer = rawBuffer.subarray(total);
+        try { void dispatchRpc(JSON.parse(body)); } catch {}
+      } else {
+        const nl = rawBuffer.indexOf('\n');
+        if (nl === -1) break;
+        const line = rawBuffer.subarray(0, nl).toString('utf8').trim();
+        rawBuffer = rawBuffer.subarray(nl + 1);
+        if (line) { try { void dispatchRpc(JSON.parse(line)); } catch {} }
+      }
+    }
+  });
+}

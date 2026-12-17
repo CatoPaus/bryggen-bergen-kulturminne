@@ -1,26 +1,56 @@
 {
   "assets": [
     {
-      "file": "open_openverse_overview_bergen_waterfront1_941332cc.jpg",
+      "file": "open_commons_overview_bryggen_bergen_april_2011_01_e6ce80f1.jpg",
       "slots": [
         "overview"
       ],
-      "license": "CC0-1.0",
-      "title": "bergen waterfront1",
-      "author": "randolph63",
-      "sourceUrl": "https://www.flickr.com/photos/188499130@N03/49939067422",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "provider": "openverse",
+      "license": "CC-BY-4.0",
+      "title": "Bryggen-Bergen-April-2011 01",
+      "author": "Acediscovery",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bryggen-Bergen-April-2011_01.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "provider": "commons",
       "mimeType": "image/jpeg",
-      "bytes": 251134,
-      "sha256": "941332cc8d6a64d33911941198e57ca2322e8dd906660072cc5e6840105ad7a6",
-      "retrievedAt": "2026-12-16T09:57:41.695Z"
+      "bytes": 288701,
+      "sha256": "e6ce80f1e887a88d8e74b7c97ba606958e28634b4f2806f95224172a6fbedce3",
+      "retrievedAt": "2026-12-17T07:09:01.441Z"
     },
     {
-      "file": "open_commons_module_01_2007_06_14_bryggen_bergen_cf569ec1.jpg",
+      "file": "open_commons_module_01_bryggen_1_52606770243_aa4bd083.jpg",
       "slots": [
-        "module_01",
-        "module_03",
+        "module_01"
+      ],
+      "license": "CC-BY-2.0",
+      "title": "Bryggen 1 (52606770243)",
+      "author": "Maarten Heerlien from Voorschoten, The Netherlands",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bryggen_1_(52606770243).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "provider": "commons",
+      "mimeType": "image/jpeg",
+      "bytes": 318355,
+      "sha256": "aa4bd083263e03d871b0c814ee1160e2a13dcd6e0cc52f5590b7015bde104174",
+      "retrievedAt": "2026-12-17T07:09:06.625Z"
+    },
+    {
+      "file": "open_commons_module_03_gezicht_op_bryggen_in_bergen_noorwegen_rp_f_a9c51ecb.jpg",
+      "slots": [
+        "module_03"
+      ],
+      "license": "CC0-1.0",
+      "title": "Gezicht op Bryggen in Bergen, Noorwegen, RP-F-F12473",
+      "author": "Rijksmuseum",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gezicht_op_Bryggen_in_Bergen,_Noorwegen,_RP-F-F12473.jpg",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "provider": "commons",
+      "mimeType": "image/jpeg",
+      "bytes": 190456,
+      "sha256": "a9c51ecb86951c1526e6299ab7f709fc5133b48a7f9b7b6240353e3372a95934",
+      "retrievedAt": "2026-12-17T07:09:09.228Z"
+    },
+    {
+      "file": "open_commons_module_04_2007_06_14_bryggen_bergen_cf569ec1.jpg",
+      "slots": [
         "module_04"
       ],
       "license": "CC-BY-2.0",
@@ -32,39 +62,7 @@
       "mimeType": "image/jpeg",
       "bytes": 262898,
       "sha256": "cf569ec152ca67fa3fbbc0784630f87a72e749d739601c4e9a77c205abbe1ae9",
-      "retrievedAt": "2026-12-16T09:57:45.768Z"
-    },
-    {
-      "file": "open_commons_module_02_bryggen_old_quarter_in_bergen_1_36089335700_cefc270b.jpg",
-      "slots": [
-        "module_02"
-      ],
-      "license": "CC-BY-2.0",
-      "title": "Bryggen, old quarter in Bergen (1) (36089335700)",
-      "author": "Richard Mortel from Riyadh, Saudi Arabia",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bryggen,_old_quarter_in_Bergen_(1)_(36089335700).jpg",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "provider": "commons",
-      "mimeType": "image/jpeg",
-      "bytes": 348972,
-      "sha256": "cefc270b58f124864f51b6958c2c4a67cc9518545892714e7cf84dcbb4954af3",
-      "retrievedAt": "2026-12-16T09:57:48.454Z"
-    },
-    {
-      "file": "open_commons_module_05_2010_08_06_bergen_bryggen_kontore_der_hanse_4ad2facb.jpg",
-      "slots": [
-        "module_05"
-      ],
-      "license": "CC-BY-3.0",
-      "title": "2010-08-06 - Bergen - Bryggen - Kontore der Hanse-Kaufleute - panoramio",
-      "author": "giggel",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010-08-06_-_Bergen_-_Bryggen_-_Kontore_der_Hanse-Kaufleute_-_panoramio.jpg",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "provider": "commons",
-      "mimeType": "image/jpeg",
-      "bytes": 361157,
-      "sha256": "4ad2facbd9db4abeb3171cd827ffcfed3bfd76947cd4757860542dc211aca5e5",
-      "retrievedAt": "2026-12-16T09:58:23.881Z"
+      "retrievedAt": "2026-12-17T07:09:10.929Z"
     }
   ]
 }

@@ -2,26 +2,26 @@
   "version": 1,
   "voices": [
     {
-      "fingerprint": "a77763335e207231",
-      "voiceId": "voice_aimbxz0x1jtn",
+      "fingerprint": "f19b3b04700a0bdf",
+      "voiceId": "voice_up2alkto17ng",
       "baseVoice": "Charon",
       "languageCode": "nb-NO",
       "model": "gemini-3.8-flash-tts",
-      "voiceDesignPrompt": "En rolig, autoritativ og velartikulert mannlig fagspesialist i 40-årene med en stødig barytonstemme som snakker norsk bokmål med standard østnorsk kringkastingsuttale og skarp, ordrett artikulasjon uten nøling.",
+      "voiceDesignPrompt": "En rolig, autoritativ og artikulert mannlig fagspesialist i 40-årene med en stødig, varm barytonstemme som snakker norsk bokmål med standard østnorsk kringkastingsuttale og skarp, ordrett artikulasjon uten nøling.",
       "displayName": "Charon (nb-NO Studio Lock)",
-      "createdAt": "2026-12-16T10:01:08.935Z",
-      "expireTime": "2027-12-16T10:00:59.939105110Z"
+      "createdAt": "2026-12-17T07:11:53.713Z",
+      "expireTime": "2027-12-17T07:11:47.764101746Z"
     },
     {
-      "fingerprint": "5c72c9cc4584e893",
-      "voiceId": "voice_1npcgu4l7ia4",
+      "fingerprint": "9559e6a4491cbe4c",
+      "voiceId": "voice_mrfgw0gs32dx",
       "baseVoice": "Sulafat",
       "languageCode": "nb-NO",
       "model": "gemini-3.8-flash-tts",
-      "voiceDesignPrompt": "En varm, tydelig og betryggende kvinnelig studioformidler i 30-årene som snakker norsk bokmål med standard østnorsk kringkastingsuttale og skarp, ordrett artikulasjon i et rolig og naturlig tempo uten nøling.",
+      "voiceDesignPrompt": "En varm, tydelig og betryggende kvinnelig studioformidler i 30-årene som snakker norsk bokmål med standard østnorsk kringkastingsuttale og skarp, ordrett artikulasjon i et jevnt, naturlig tempo uten nøling.",
       "displayName": "Sulafat (nb-NO Studio Lock)",
-      "createdAt": "2026-12-16T10:00:12.463Z",
-      "expireTime": "2027-12-16T10:00:04.113526405Z"
+      "createdAt": "2026-12-17T07:11:32.309Z",
+      "expireTime": "2027-12-17T07:11:26.770229555Z"
     }
   ]
 }

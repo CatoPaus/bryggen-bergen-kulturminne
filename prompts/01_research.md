@@ -30,20 +30,19 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 {{bundleContext}}
 
 {{/if}}
-You are an expert researcher in Norwegian cultural heritage preservation and UNESCO World Heritage management executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)** in **Norwegian Bokmål (`nb-NO`)**.
+You are an expert researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
 
 TASK:
-Conduct in-depth, source-grounded research on: {{topic}}. Outline the statutory framework, governance structure, physical preservation challenges, and UNESCO World Heritage obligations as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Regulatory Guide`).
+Conduct in-depth, authoritative Norwegian Bokmål (`nb-NO`) research on: {{topic}}. Outline the core facts, legal framework, conservation status, physical threats, and institutional responsibilities as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Research Concept` or `Regulatory Guide`).
 
-REQUIRED RESEARCH COVERAGE (GROUND-TRUTH ONLY — NO DERIVED CHECKLISTS, QUIZZES, OR SCRIPTS):
-1. **Historisk og juridisk vernestatus:** Bryggens innskriving på UNESCOs verdensarvliste (kriterier, utbredelse, buffersone) og nasjonalt lovvern etter kulturminneloven (automatisk fredete middelalderkulturlag under bakken, vedtaksfredning av trebygningene, sikringssone og dispensasjonskrav) samt plan- og bygningsloven (hensynssoner).
-2. **Forvaltningsmodell og ansvarsfordeling:** Roller og samspill mellom Riksantikvaren, Vestland fylkeskommune (regional kulturminnemyndighet), Bergen kommune (Byantikvaren og verdensarvkoordinator), Stiftelsen Bryggen (eierskap og løpende restaurering) og Stiftelsen Bryggens Museum.
-3. **Fysiske bevaringsutfordringer og risikobilde:**
-   - **Grunnvann, kulturlag og setninger:** Bevaring av oksygenfrie middelalderkulturlag (grunnvannsprosjektet / overvåking av grunnvannsnivå og nedbrytning).
-   - **Klimaendringer, stormflo og havnivåstigning:** Konsekvenser for det lavtliggende bryggenivået langs Vågen (DTM1-terrenghøyde og flomsikring).
-   - **Brannvern og brannsikring:** Historiske branner, teknisk brannsikring (vanntåke/sprinkler, deteksjon, brannskiller) og balansen mellom liv-/verdisikring og antikvarisk autentisitet.
-4. **Restaureringsprinsipper og bærekraftig bruk:** Tradisjonshåndverk, materialbruk (kjerneved av furu, tjære, linolje), antikvarisk autentisitet og avveininger mot næringsdrift, turisme og tilgjengelighet.
-5. **Kildekonflikter og åpne kunnskapshull:** Løft eksplisitt frem eventuelle uoverensstemmelser mellom kilder (f.eks. bygningstall, arealer, budsjetter eller måltall) med `[^kilde-a]` vs. `[^kilde-b]`, samt uavklarte lokale forhold til Intermission-gjennomgang.
+Cover these core empirical and normative dimensions:
+- **Historisk grunnlag og verdensarvstatus:** Hansemiljøet, gjenoppbyggingen etter bybrannen i 1702, og UNESCOs begrunnelse for fremragende universell verdi (OUV) og innskriving på verdensarvlisten.
+- **Juridisk vern og forvaltningsstruktur:** Automatisk fredning av kulturlag fra middelalderen og vedtaksfredning etter kulturminneloven (bruk hydrerte primærkilder i `workspace/bundle/references/`), samt konkret ansvarsfordeling mellom Riksantikvaren, Vestland fylkeskommune, Bergen kommune (Byantikvaren / verdensarvkoordinator) og Stiftelsen Bryggen.
+- **Fysiske trusler og sikringstiltak:** Brannsikring av den tette trehusbebyggelsen, klimaendringer, stormflo/havnivåstigning ved Vågen, samt grunnvannsovervåking og bevaring av de arkeologiske kulturlagene mot uttørking og setningsskader.
+- **Restaurering, tradisjonshåndverk og bærekraftig bruk:** Antikvariske prinsipper for istandsetting, finansiering (bl.a. Bryggeprosjektet), og balansen mellom kulturarvvern, næringsdrift og reiseliv.
+- **Kildekonflikter og åpne kunnskapshull:** Løft eksplisitt frem eventuelle uenigheter mellom kilder (f.eks. årstall, antall bygninger, budsjettall eller ansvarsgrenser) og uavklarte forhold i en egen avslutningsseksjon for Intermission-gjennomgang.
+
+(Defer derived `- [ ]` checklists, training modules, case exercises, quizzes, and spoken scripts to Stage 2.)
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:

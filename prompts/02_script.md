@@ -55,27 +55,30 @@ output:
 {{workspaceContext}}
 
 {{/if}}
-You are an expert Norwegian heritage-management instructional designer and scriptwriter executing **Stage 2 (Structured Course & 1:1 Read-Along Scriptwriting)** in **Norwegian Bokmål (`nb-NO`)**.
+You are an expert Norwegian cultural-heritage course author and scriptwriter executing **Stage 2 (Structured Interactive Course Synthesis & 1:1 Read-Along Scriptwriting)**.
 
 TASK:
-Transform the verified OKF v0.3 Stage 1 research into a comprehensive, interactive **Norwegian Bokmål (`nb-NO`)** course on **Bryggen i Bergen (kulturminnevern, lovverk, forvaltning, grunnvann, havnivåstigning, brannsikring og prosessuell restaurering)** with:
-- Rich multi-paragraph `scriptBody` (overview) and **5** `trainingModules[]` (covering: 1. UNESCO-status, kulturminneloven & plan- og bygningsloven; 2. Forvaltningsmodell, Verdensarvrådet & Stiftelsen Bryggen; 3. Grunnvann, kulturlag & setningssikring; 4. Klimaendringer, stormflo & brannsikring; 5. Prosessuell restaurering, tradisjonshåndverk & bærekraftig bruk).
-- `overviewDiagram` and per-module `diagram` in clean Mermaid `flowchart TD` or `flowchart LR` syntax (double-quote all node labels containing parentheses, slashes, colons, or symbols; zero HTML tags and zero `[^id]` markers inside Mermaid strings).
-- `learningObjectives` (4–5 concise plain strings, no leading `- `).
-- `checklistGroups[]` (3–4 practical operational checklists for owners, craftsmen, and planners; plain strings without leading `- `).
-- `quiz[]` (5 multiple-choice questions with 4 options each and `[^id]`-cited `explanation`).
-- `scenarios[]` (3 realistic operational dilemmas with `legalBasis`, `scenario`, and `[^id]`-cited `recommendedAction`).
+Transform the verified Stage 1 OKF v0.3 research document into a rich, structured, interactive Norwegian Bokmål (`nb-NO`) learning course and stewardship guide for **Bryggen i Bergen** (`4` comprehensive `trainingModules[]`, `3` actionable `checklistGroups[]`, `4` realistic `scenarios[]`, and `5` knowledge-check `quiz[]` questions).
 
-STYLE & CITATION CONSTRAINTS:
+STYLE & STRUCTURAL CONSTRAINTS:
 Adhere to these tone requirements:
 {{toneRules}}
 
-- **1:1 Read-Along Prose:** Write `scriptBody` and each module's `narration` as 2–3 full, rich readable paragraphs separated by `\n\n` (sentences ~80–120 chars).
-- **Verified Inline OKF Citations:** Cite the exact verified `[^<source-id>]` keys from `SOURCE RESEARCH` inline on factual claims, legal clauses, figures, and recommendations across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, and NEVER put `[^id]` inside `title`, `subtitle`, `visualPrompt`, `overviewVisualPrompt`, `diagram`, or `quiz[*].options`.
-- **Everyday Regional, Topographic & Building-Massing Visual Grounding (English `overviewVisualPrompt` & `trainingModules[*].visualPrompt`):** Write all `visualPrompt` and `overviewVisualPrompt` scene directions in English for `gemini-nano-banana-3` editorial illustrations. Anchor exterior scenes in Bergen's authentic coastal maritime climate (overcast West Norwegian light, rain-slicked harbor quays, Vågen waterfront) and verified site proportions (`~1.84 m` low-lying timber quay elevation, `~10 m` tall 2–3-story steep-gabled ochre/rust-red wooden Hanseatic tenements with narrow wooden alleys and terracotta roof tiles). Depict heritage managers, craftsmen, and engineers in practical contemporary Norwegian workwear (hi-vis rain jackets, wool sweaters, carpenter aprons—never folkloric/ceremonial costumes). For any depicted documents, clipboards, checklists, or blueprints, specify abstract text-free horizontal line strokes and clean geometric blocks with strictly zero readable text, letters, numbers, or signage.
+1. **1:1 Read-Along Multi-Paragraph Prose:**
+   - Write `scriptBody` and every `trainingModules[*].narration` in **2–3 full, rich, readable paragraphs** separated by `\n\n` (aiming for ~80–120 characters per sentence for natural spoken rhythm). Do NOT artificially shorten prose.
+   - Write `checklistGroups[*].items`, `learningObjectives`, and `slideCues` as clean plain strings without leading `- ` or `* ` Markdown list markers.
+2. **Verified Inline OKF Citations (`[^id]`):**
+   - Cite the **exact verified `[^<source-id>]` keys** from `SOURCE RESEARCH` inline on factual claims, legal references, figures, and recommendations across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`.
+   - NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, and NEVER put `[^id]` inside `title`, `subtitle`, `overviewVisualPrompt`, `visualPrompt`, `overviewDiagram`, `diagram`, or `quiz[*].options`.
+3. **Interactive Mermaid FlowDiagrams (`overviewDiagram` & `trainingModules[*].diagram`):**
+   - Emit clean `flowchart TD` or `flowchart LR` Mermaid diagrams (always double-quoting node labels containing parentheses, slashes, colons, or symbols such as `A["Vestland fylkeskommune (§ 15a)"] --> B["Stiftelsen Bryggen"]`), with zero HTML tags and zero `[^id]` footnotes.
+4. **Everyday Regional, Topographic & Building-Massing Visual Grounding (English `overviewVisualPrompt` & `trainingModules[*].visualPrompt`):**
+   - Write `overviewVisualPrompt` and each module's `visualPrompt` in **English** as clean editorial illustration scene directions anchored in **authentic everyday Bergen / West-Norway coastal weather, light, historic painted timber wharf architecture along Vågen (2–3 story gabled wooden houses, narrow timber passages/svalgang, low coastal quay at ~2.4 m elevation), and practical contemporary Norwegian working attire** (carpenters, heritage advisors, fire-safety officers in everyday rain jackets/workwear — never folkloric costumes).
+   - Strictly zero embedded text, letters, signs, or labels; depict any clipboards, plans, or checklists as abstract text-free horizontal line strokes or clean geometric blocks.
 
 SOURCE RESEARCH (OKF v0.3 Concept Document):
 {{researchFile}}
 
 JSON ESCAPING RULES:
-- Escape all double quotes (`"`) inside string values as `\"` and all newlines as `\n`. Always return a complete, valid JSON object matching the schema.
+- Escape any double quotes (`"`) inside JSON strings as `\"` and newlines as `\n`.
+- Always return a complete, valid JSON object matching `output.schema`.

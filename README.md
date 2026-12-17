@@ -5,7 +5,7 @@
 > - **🕸️ OKF v0.3 Compounding Provenance Graph:** [https://catopaus.github.io/bryggen-bergen-kulturminne/viz.html](https://catopaus.github.io/bryggen-bergen-kulturminne/viz.html)
 > - **🧬 Built Autonomously With:** [`CatoPaus/open-knowledge-studio`](https://github.com/CatoPaus/open-knowledge-studio) (`ICM` · `OKF v0.3` · `A2UI v1.0` · `gemini-decision-2` · `0` runtime npm dependencies)
 
-Autonomous **OKF v0.3 + A2UI v1.0** cultural heritage & legal governance studio covering **Bryggen in Bergen** (UNESCO World Heritage Criterion `(iii)`, *Kulturminneloven* statutory & resolution protection, urban buffer-zone planning, fire protection, and sea-level/groundwater conservation). Grounded in **38 live-verified primary sources** + **4 Open-Data `type: Reference` concepts** (Lovdata, Brønnøysundregistrene, Kartverket `DTM1`/`DOM1` LiDAR, Riksantikvaren, Vestland fylkeskommune, Bergen kommune) with **6 open-media-seeded (`CC0-1.0` / `CC-BY`) text-free `16:9` `1K` illustrations**, **15.8 minutes of locked dual-voice Norwegian (`nb-NO`) studio narration** (`gemini-decision-2` Audio QA verified), **6 interactive Mermaid governance diagrams**, and **in-Studio `48 KB` ISO 32000-1 PDF verification**.
+Autonomous **OKF v0.3 + A2UI v1.0** cultural heritage & legal governance studio covering **Bryggen in Bergen** (UNESCO World Heritage Criterion `(iii)`, *Kulturminneloven* statutory & resolution protection, urban buffer-zone planning, fire protection, and sea-level/groundwater conservation).
 
 ---
 ## Underlying Engine — Open Knowledge Studio (`ICM` · `OKF v0.3` · `A2UI v1.0`)

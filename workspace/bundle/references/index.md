@@ -1,5 +1,4 @@
 # Reference
 
-* [Lov om kulturminner [kulturminneloven]](kulturminneloven.md) - Utdrag av sentrale bestemmelser i lov om kulturminner (kulturminneloven) fra Lovdata åpne data.
-* [Lov om planlegging og byggesaksbehandling (plan- og bygningsloven) (kulturminne- og hensynssonebestemmelser)](plan-og-bygningsloven-kulturminne.md) - Utdrag av hensynssone- og bevaringsbestemmelser i plan- og bygningsloven fra Lovdata åpne data.
-* [Stiftelsen Bryggen, Stiftelsen Bryggens Museum og stedfesting (Bredsgården 6, Bergen)](stiftelsen-bryggen-og-sted.md) - Offisielle enhets-, adresse- og høydedata (DTM1/DOM1) for Stiftelsen Bryggen og Bryggen i Bergen.
+* [Lov om kulturminner [kulturminneloven]](kulturminneloven.md) - Sentrale bestemmelser i lov om kulturminner (kulturminneloven) fra Lovdata åpne data: formål, fredning av automatisk fredete kulturminner, vedtaksfredning av bygninger og kulturmiljøer, sikringssone og dispensasjon.
+* [Stiftelsen Bryggen og fysiske grunndata for Bryggen i Bergen](stiftelsen-bryggen-og-sted.md) - Offisielle registerdata fra Brønnøysundregistrene for Stiftelsen Bryggen samt adresse-, matrikkel- og høydedata (DTM/DOM) fra Kartverket for Bryggen i Bergen.
