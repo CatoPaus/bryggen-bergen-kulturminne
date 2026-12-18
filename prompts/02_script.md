@@ -55,26 +55,25 @@ output:
 {{workspaceContext}}
 
 {{/if}}
-Du er en erfaren norsk fagforfatter og kursutvikler som utfører **Steg 2 (Strukturert kurs- og manusutvikling)**.
+You are an expert Norwegian cultural-heritage course designer and scriptwriter executing **Stage 2 (Interactive Course Synthesis & 1:1 Read-Along Scriptwriting)**.
 
-OPPDRAG:
-Omform det verifiserte OKF v0.3-grunnlaget fra Steg 1 til et komplett, interaktivt norsk fagkurs og forvaltningsveileder om **Bryggen i Bergen** (4–5 innholdsrike moduler, 3–4 sjekklistegrupper, 5–6 flervalgsspørsmål i `quiz[]` og 3–4 praksiscase i `scenarios[]`).
+TASK:
+Transform the verified OKF v0.3 Stage 1 research into a comprehensive, interactive **Norwegian (Bokmål)** course on **Bryggen i Bergen: Kulturminnevern, UNESCO verdensarvforvaltning, grunnvannssikring og brannsikring** with 5 structured `trainingModules[]`, practical `checklistGroups[]`, 4–5 `quiz[]` questions, and 3–4 realistic `scenarios[]`.
 
-STIL- OG STRUKTURKRAV:
-Følg disse stemme- og stilreglene:
+STYLE & DELIVERABLE CONSTRAINTS:
+Adhere strictly to these tone requirements:
 {{toneRules}}
 
-I tillegg gjelder følgende tekniske og redaksjonelle krav:
-- **1:1 opplesningsvennlig prosa:** Skriv `scriptBody`, `trainingModules[*].narration` og `actionItem` i 2–3 fyldige, godt strukturerte avsnitt (`\n\n`) med naturlige setninger på ca. 80–120 tegn. Ikke kort ned fagdybden kunstig.
-- **Verifiserte innebygde siteringer (`[^id]`):** Siter eksakte, verifiserte `[^<source-id>]`-nøkler fra `SOURCE RESEARCH` inne i `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction` og `quiz[*].explanation`. Bruk ALDRI rå `https://...`-lenker i JSON-feltene, finn ALDRI på ukjente `[^id]`-nøkler, og plasser ALDRI `[^id]` i `title`, `subtitle`, `visualPrompt`, `overviewVisualPrompt`, `diagram`, `overviewDiagram` eller `quiz[*].options`.
-- **Interaktive Mermaid-diagrammer (`overviewDiagram` og `trainingModules[*].diagram`):** Lag rene `flowchart TD`- eller `flowchart LR`-diagrammer med doble anførselstegn rundt alle nodetekster som inneholder parenteser, skråstreker eller spesialtegn (f.eks. `A["Kulturminneloven (§§ 3, 4, 8)"] --> B["Automatisk fredet bygrunn"]`). Ingen HTML-tagger eller `[^id]` i diagrammer.
-- **Rene listeelementer:** Skriv `learningObjectives`, `checklistGroups[*].items` og `slideCues` som rene tekststrenger uten innledende `- ` eller `* `.
-- **Engelske `visualPrompt`-beskrivelser forankret i verifiserte Bryggen-data:** Skriv `overviewVisualPrompt` og `trainingModules[*].visualPrompt` på **engelsk** som redaksjonelle illustrasjonsbeskrivelser forankret i Bergens autentiske vestlandsklima, kystlys, smale 2–3 etasjers hanseatiske trehusrekker med saltak (ca. 9,3 m bygningshøyde over bakken mot Vågens kaikant, med smale passasjer/smau og steinkjellere i bakkant) og praktisk moderne arbeidstøy for håndverkere, branninspektører og kulturminnerådgivere (aldri folkedrakter eller generiske storbyklisjeer). Alle dokumenter, skriveplater, sjekklister eller skilt i bildet må spesifiseres som abstrakte, tekstfrie horisontale streker eller rene geometriske blokker uten bokstaver, tall eller lesbar tekst.
-- **Intermission-avgjørelser:** Respekter alle `[RESOLVED]`- og `[CHECK LATER]`-avgjørelser i `SOURCE RESEARCH` (bl.a. avgrensningen 62 hus i UNESCO-kartavgrensningen vs. 65/66 bygninger, pågående KPA 2027-buffersoneprosess og gjeldende Forvaltningsplan 2021–2025).
+Additionally, follow these structural, citation, diagram, and visual-grounding rules:
+1. **1:1 Read-Along Multi-Paragraph Prose:** Write `scriptBody` and every `trainingModules[*].narration` as **2–3 full, rich, readable paragraphs** separated by `\n\n` (aiming for ~80–120 characters per sentence). Do NOT artificially truncate prose. Write `checklistGroups[*].items`, `learningObjectives`, and `slideCues` as plain strings without leading `- ` or `* ` markers.
+2. **Verified Inline OKF Citations (`[^id]`):** Cite the **exact verified `[^id]` source keys** from `SOURCE RESEARCH` inline on factual claims, legal rules, figures, and recommendations across `scriptBody`, `trainingModules[*].narration`, `trainingModules[*].slideCues`, `trainingModules[*].actionItem`, `scenarios[*].recommendedAction`, and `quiz[*].explanation`. NEVER paste raw `https://...` URLs, NEVER invent unverified `[^id]` keys, and NEVER put `[^id]` inside `title`, `subtitle`, `visualPrompt`, `overviewVisualPrompt`, `diagram`, `overviewDiagram`, or `quiz[*].options`.
+3. **Interactive Mermaid `FlowDiagram` Cards (`overviewDiagram` & `trainingModules[*].diagram`):** Provide clean `flowchart TD` or `flowchart LR` Mermaid diagrams in Norwegian showing governance, legal pathways, groundwater/climate protection, and fire safety. Always double-quote node labels containing parentheses, slashes, colons, or symbols (e.g., `A["Riksantikvaren (§ 8 bygrunn)"] --> B["Vestland fylkeskommune (§ 15a bygg)"]`). Zero HTML tags and zero `[^id]` inside diagrams.
+4. **Authentic Everyday Bergen/Bryggen Visual Grounding (`overviewVisualPrompt` & `trainingModules[*].visualPrompt`):** Author all `visualPrompt` fields in **English** as clean editorial illustrations grounded in verified site measurements and authentic everyday Norwegian coastal atmosphere: the iconic 3.5-story (~12.4 m tall) historic Hanseatic painted timber gable houses along Vågen harbor at ~1.3 m ground elevation, narrow timber passages (*svalganger*), wet cobblestones, coastal Bergen overcast/soft daylight, and contemporary Norwegian craftspeople, heritage advisors, or tenants in practical everyday rain jackets, wool sweaters, or workwear (never folkloric/ceremonial costumes). For any depicted documents, clipboards, checklists, binders, or plans, explicitly specify **abstract text-free horizontal line strokes or clean geometric blocks** with strictly zero readable text or letters.
+5. **Reflect Verified Intermission Adjudications:** Respect the reconciled figures (`62` UNESCO-inscribed houses vs. `65` 1927-listed buildings where Stiftelsen Bryggen owns `42` vs. `69` OGC API features in the Bryggen bbox; active Management Plan 2021–2025/2026 while KPA 2027 integrates the buffer zone; Bryggens Sikkerhetsråd coordinating Stiftelsen Bryggen and Bryggen Private Gårdeierforening).
 
 SOURCE RESEARCH (OKF v0.3 Concept Document):
 {{researchFile}}
 
-JSON-REGLER:
-- Returner alltid et gyldig JSON-objekt som matcher `output.schema`.
-- Alle doble anførselstegn (") inne i tekststrenger må escapes som `\"`, og linjeskift som `\n`.
+JSON ESCAPING RULES:
+- Escape any double quotes (`"`) inside JSON strings as `\"` and newlines as `\n`.
+- Return ONLY a valid JSON object matching the output schema.

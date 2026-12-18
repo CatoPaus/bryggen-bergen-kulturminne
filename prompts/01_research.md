@@ -30,17 +30,18 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 {{bundleContext}}
 
 {{/if}}
-You are an expert researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
+You are an expert Norwegian cultural heritage and UNESCO World Heritage researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
 
 TASK:
-Gjennomfør en grundig, kildeforankret fagutredning på **norsk (bokmål)** om: {{topic}}. Utarbeid et **Open Knowledge Format (`OKF v0.3`)**-konseptdokument (`type: Regulatory Guide`) som dekker primære rettskilder, vernestatus, forvaltningsansvar, fysiske/miljømessige risikofaktorer og dokumenterte fakta uten avledede sjekklister, quiz eller manus (som tilhører Steg 2).
+Conduct in-depth, authoritative research in **Norwegian (Bokmål)** on: {{topic}}. Synthesize the legal framework, UNESCO World Heritage obligations, institutional governance, archaeological and groundwater conservation, fire protection, and maintenance/dispensation rules as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Regulatory Guide`).
 
-FAGLIG DEKNINGSOMRÅDE (kun verifiserbare primærkilder og empiriske fakta):
-- **UNESCO verdensarvstatus og OUV (Outstanding Universal Value)**: Innskrivingsår, kriterier, avgrensning av verdensarvområde og buffersone, samt Norges forpliktelser etter verdensarvkonvensjonen.
-- **Lovfestet vern og hjemmelsgrunnlag**: Kulturminneloven (bruk de hydrerte paragrafene i `/references/kulturminneloven.md` som primærkilde — både automatisk fredete middelalderlag og vedtaksfredning av trehusbebyggelsen), Riksantikvarens Askeladden-registreringer (`/references/riksantikvaren-bryggen.md`), samt samspillet med plan- og bygningsloven (hensynssoner og reguleringsplan).
-- **Forvaltningsmodell og aktører**: Rolle- og ansvarsdeling mellom Riksantikvaren, Vestland fylkeskommune, Bergen kommune (Byantikvaren), Stiftelsen Bryggen og Bryggens Museum (bruk `/references/stiftelsen-bryggen-site.md` for verifiserte organisasjons- og stedsdata).
-- **Brannvern, klima, havnivå og grunnvann**: Konkrete brannsikringstiltak i tett trehusbebyggelse, flom-/stormflorisiko (med utgangspunkt i verifisert DTM1-terrenghøyde og DOM1-bygningshøyde i `/references/stiftelsen-bryggen-site.md`), og grunnvannsovervåking for å beskytte organiske middelalderkulturlag mot uttørking og setningsskader.
-- **Kildekonflikter og åpne punkter**: Synliggjør eksplisitt eventuelle uoverensstemmelser mellom kilder eller uavklarte lokale forhold i en egen seksjon nederst før fotnotene.
+RESEARCH SCOPE (GROUND-TRUTH FACTS ONLY — NO CHECKLISTS, QUIZZES OR SCRIPTS):
+1. **UNESCO verdensarvstatus og fremragende universell verdi (OUV):** Innskrivingsår, kriterier, buffer-/sikringssone og nasjonale forpliktelser under UNESCOs verdensarvkonvensjon.
+2. **Rettslig vern etter kulturminneloven:** Automatisk fredning av middelalderske kulturlag (før 1537), vedtaksfredning av trehusbebyggelsen (bl.a. 1927-fredningen), dispensasjonsregler, vedlikeholdsplikt og reaksjoner ved brudd (bruk primærkildene i `workspace/bundle/references/` direkte).
+3. **Forvaltningsansvar og nøkkelaktører:** Rollefordelingen mellom Riksantikvaren, Vestland fylkeskommune, Bergen kommune (Byantikvaren), Stiftelsen Bryggen, Bryggens Museum og private gårdeiere/leietakere.
+4. **Fysisk bevaring, arkeologi, grunnvann og klimatilpasning:** Kulturlagene under Bryggen, setningsskader, grunnvannsovervåking/infiltrasjon, havnivåstigning og flomsikring (inkludert verifiserte terreng- og bygningshøyder fra Kartverket/Riksantikvaren).
+5. **Brannsikring og historiske branner:** Historiske bybranner (1702, 1955), brannsmittefare i tett trehusbebyggelse, tekniske og organisatoriske brannsikringstiltak, og krav til drift/utleie.
+6. **Kildekonflikter og åpne punkter:** Løft tydelig fram eventuelle tall-, ansvars- eller tolkningsavvik mellom kilder (`[^a]` vs `[^b]`) samt lokale forhold som må bekreftes ved Intermission.
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:
