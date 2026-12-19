@@ -1,8 +1,8 @@
-# Bryggen i Bergen: Kulturminnevern, UNESCO verdensarvforvaltning, grunnvannssikring og brannsikring — Portable OKF v0.3 + ICM Routing Map (`CONTEXT.md`)
+# Bryggen i Bergen: Rettslig vern, verdensarvforvaltning, brannsikring, grunnvann og restaurering — Portable OKF v0.3 + ICM Routing Map (`CONTEXT.md`)
 
-> Helhetlig faglig og rettslig oversikt over verdensarvforvaltningen, fredningsregimet etter kulturminneloven, ansvarsdelingen, grunnvanns- og klimatilpasningstiltakene samt brannsikringen ved Bryggen i Bergen.
+> Autoritativ fag- og forvaltningsveileder om rettsvern etter kulturminneloven, UNESCOs verdensarvstatus, brannsikring, overvåking av middelalderske kulturlag og prosessuell restaurering på Bryggen i Bergen.
 
-Portable, vendor-neutral **Open Knowledge Format (`OKF v0.3`, `okf_version: "0.3"`)** bundle (4 concepts: 1 `human-reviewed`, 3 `machine-confirmed`, 64 cited source entry/entries · License: `Apache-2.0`). Consumable by **any** AI agent, LLM, IDE, or RAG pipeline (Gemini, Claude, ChatGPT, Grok, Cursor, local Gemma/Llama, or deterministic code) with **zero runtime dependencies**.
+Portable, vendor-neutral **Open Knowledge Format (`OKF v0.3`, `okf_version: "0.3"`)** bundle (3 concepts: 1 `human-reviewed`, 2 `machine-confirmed`, 53 cited source entry/entries · License: `Apache-2.0`). Consumable by **any** AI agent, LLM, IDE, or RAG pipeline (Gemini, Claude, ChatGPT, Grok, Cursor, local Gemma/Llama, or deterministic code) with **zero runtime dependencies**.
 
 ---
 
@@ -19,10 +19,9 @@ Portable, vendor-neutral **Open Knowledge Format (`OKF v0.3`, `okf_version: "0.3
 
 | Concept | Type | Status | Trust Tier | Freshness | Sources |
 | :--- | :--- | :--- | :--- | :--- | ---: |
-| [Lov om kulturminner [kulturminneloven]](references/lovdata-kulturminneloven.md) | `Reference` | `stable` | `machine-confirmed` (`bryggen-open-data-sync/1.0`) | fresh (until `2027-03-18T06:44:55Z`) | 1 |
-| [Riksantikvaren OGC API – Freda bygninger og brannsmitteområder ved Bryggen i Bergen](references/riksantikvaren-bryggen-freda-bygninger.md) | `Reference` | `stable` | `machine-confirmed` (`bryggen-open-data-sync/1.0`) | fresh (until `2027-02-16T06:44:55Z`) | 2 |
-| [Stiftelsen Bryggen, Bryggens Museum og stedfesting/høydedata for Bryggen i Bergen](references/stiftelsen-bryggen-og-sted.md) | `Reference` | `stable` | `machine-confirmed` (`bryggen-open-data-sync/1.0`) | fresh (until `2027-02-16T06:44:56Z`) | 5 |
-| [Bryggen i Bergen: Kulturminnevern, UNESCO verdensarvforvaltning, grunnvannssikring og brannsikring](research/bryggen-i-bergen-kulturminnevern-unesco.md) | `Regulatory Guide` | `stable` | `human-reviewed` (`human:Cato-Paus-Skrede`) | fresh (until `2027-01-17T06:55:53Z`) | 56 |
+| [Lov om kulturminner [kulturminneloven]](references/kulturminneloven.md) | `Reference` | `stable` | `machine-confirmed` (`bryggen-open-data-sync/1.0`) | fresh (until `2027-06-17T12:50:58Z`) | 1 |
+| [Stiftelsen Bryggen — Enhetsregisteret og stedsdata (Bredsgården, Bergen)](references/stiftelsen-bryggen-site.md) | `Reference` | `stable` | `machine-confirmed` (`bryggen-open-data-sync/1.0`) | fresh (until `2027-03-19T12:50:59Z`) | 4 |
+| [Bryggen i Bergen: Rettslig vern, verdensarvforvaltning, brannsikring, grunnvann og restaurering](research/bryggen-i-bergen-rettslig-vern.md) | `Regulatory Guide` | `stable` | `human-reviewed` (`human:Cato-Paus-Skrede`) | fresh (until `2027-01-18T12:59:17Z`) | 48 |
 
 ---
 

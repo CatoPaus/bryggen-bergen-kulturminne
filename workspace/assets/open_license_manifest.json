@@ -1,25 +1,9 @@
 {
   "assets": [
     {
-      "file": "open_openverse_overview_bryggen_b1d24045.jpg",
+      "file": "open_commons_overview_2007_06_14_bryggen_bergen_cf569ec1.jpg",
       "slots": [
         "overview"
-      ],
-      "license": "CC-BY-2.0",
-      "title": "Bryggen",
-      "author": "Miguel Virkkunen Carvalho",
-      "sourceUrl": "https://www.flickr.com/photos/46076152@N05/5391567848",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-      "provider": "openverse",
-      "mimeType": "image/jpeg",
-      "bytes": 314335,
-      "sha256": "b1d240459a7087a8aaa6a2cd3fea2c67097cc09a269637bca69581f3b2eea8e4",
-      "retrievedAt": "2026-12-18T07:02:02.554Z"
-    },
-    {
-      "file": "open_commons_module_01_2007_06_14_bryggen_bergen_cf569ec1.jpg",
-      "slots": [
-        "module_01"
       ],
       "license": "CC-BY-2.0",
       "title": "2007-06-14 Bryggen Bergen",
@@ -30,23 +14,71 @@
       "mimeType": "image/jpeg",
       "bytes": 262898,
       "sha256": "cf569ec152ca67fa3fbbc0784630f87a72e749d739601c4e9a77c205abbe1ae9",
-      "retrievedAt": "2026-12-18T07:02:05.431Z"
+      "retrievedAt": "2026-12-19T13:08:13.178Z"
     },
     {
-      "file": "open_openverse_module_04_2011_07_13_c653fe1a.jpg",
+      "file": "open_openverse_module_01_arent_meyer_s_cellar_10fcfb68.jpg",
+      "slots": [
+        "module_01"
+      ],
+      "license": "CC-BY-2.0",
+      "title": "Arent Meyer’s Cellar",
+      "author": "Reading Tom",
+      "sourceUrl": "https://www.flickr.com/photos/16801915@N06/32565479867",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "provider": "openverse",
+      "mimeType": "image/jpeg",
+      "bytes": 278318,
+      "sha256": "10fcfb68c46a00da4e999c58dce2f5ba275a1a2cc19c3237681ce4f5711f83ba",
+      "retrievedAt": "2026-12-19T13:08:16.238Z"
+    },
+    {
+      "file": "open_commons_module_02_2010_08_06_bergen_bryggen_kontore_der_hanse_4ad2facb.jpg",
+      "slots": [
+        "module_02"
+      ],
+      "license": "CC-BY-3.0",
+      "title": "2010-08-06 - Bergen - Bryggen - Kontore der Hanse-Kaufleute - panoramio",
+      "author": "giggel",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010-08-06_-_Bergen_-_Bryggen_-_Kontore_der_Hanse-Kaufleute_-_panoramio.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "provider": "commons",
+      "mimeType": "image/jpeg",
+      "bytes": 361157,
+      "sha256": "4ad2facbd9db4abeb3171cd827ffcfed3bfd76947cd4757860542dc211aca5e5",
+      "retrievedAt": "2026-12-19T13:08:21.006Z"
+    },
+    {
+      "file": "open_commons_module_03_bryggen_old_quarter_in_bergen_1_36089335700_cefc270b.jpg",
+      "slots": [
+        "module_03"
+      ],
+      "license": "CC-BY-2.0",
+      "title": "Bryggen, old quarter in Bergen (1) (36089335700)",
+      "author": "Richard Mortel from Riyadh, Saudi Arabia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bryggen,_old_quarter_in_Bergen_(1)_(36089335700).jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "provider": "commons",
+      "mimeType": "image/jpeg",
+      "bytes": 348972,
+      "sha256": "cefc270b58f124864f51b6958c2c4a67cc9518545892714e7cf84dcbb4954af3",
+      "retrievedAt": "2026-12-19T13:08:24.910Z"
+    },
+    {
+      "file": "open_openverse_module_04_bryggen_bergen_0a8525b0.jpg",
       "slots": [
         "module_04"
       ],
       "license": "CC-BY-2.0",
-      "title": "2011-07-13",
-      "author": "Giåm",
-      "sourceUrl": "https://www.flickr.com/photos/84554176@N00/6100597087",
+      "title": "bryggen, bergen",
+      "author": "Aliento Más Allá",
+      "sourceUrl": "https://www.flickr.com/photos/94364505@N00/380288320",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
       "provider": "openverse",
       "mimeType": "image/jpeg",
-      "bytes": 382371,
-      "sha256": "c653fe1a0e8f955c5a46d76e0c9d0da854d94d59d78dc901709bf20f8fc97fb0",
-      "retrievedAt": "2026-12-18T07:02:08.442Z"
+      "bytes": 132887,
+      "sha256": "0a8525b00ea8c20ec89866968c1a430f1ec0be86c7ad41874bc061ddf35c6634",
+      "retrievedAt": "2026-12-19T13:08:42.016Z"
     },
     {
       "file": "open_commons_module_05_bryggen_1_52606770243_aa4bd083.jpg",
@@ -62,7 +94,7 @@
       "mimeType": "image/jpeg",
       "bytes": 318355,
       "sha256": "aa4bd083263e03d871b0c814ee1160e2a13dcd6e0cc52f5590b7015bde104174",
-      "retrievedAt": "2026-12-18T07:02:13.208Z"
+      "retrievedAt": "2026-12-19T13:08:46.144Z"
     }
   ]
 }

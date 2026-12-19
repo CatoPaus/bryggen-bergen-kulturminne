@@ -1,3 +1,3 @@
 # Regulatory Guide
 
-* [Bryggen i Bergen: Kulturminnevern, UNESCO verdensarvforvaltning, grunnvannssikring og brannsikring](bryggen-i-bergen-kulturminnevern-unesco.md) - Helhetlig faglig og rettslig oversikt over verdensarvforvaltningen, fredningsregimet etter kulturminneloven, ansvarsdelingen, grunnvanns- og klimatilpasningstiltakene samt brannsikringen ved Bryggen i Bergen.
+* [Bryggen i Bergen: Rettslig vern, verdensarvforvaltning, brannsikring, grunnvann og restaurering](bryggen-i-bergen-rettslig-vern.md) - Autoritativ fag- og forvaltningsveileder om rettsvern etter kulturminneloven, UNESCOs verdensarvstatus, brannsikring, overvåking av middelalderske kulturlag og prosessuell restaurering på Bryggen i Bergen.

@@ -7,5 +7,5 @@ license: Apache-2.0
 
 # Subdirectories
 
-* [references](references/index.md) - 3 concept(s) including Lov om kulturminner [kulturminneloven], Riksantikvaren OGC API – Freda bygninger og brannsmitteområder ved Bryggen i Bergen, Stiftelsen Bryggen, Bryggens Museum og stedfesting/høydedata for Bryggen i Bergen
-* [research](research/index.md) - Helhetlig faglig og rettslig oversikt over verdensarvforvaltningen, fredningsregimet etter kulturminneloven, ansvarsdelingen, grunnvanns- og klimatilpasningstiltakene samt brannsikringen ved Bryggen i Bergen.
+* [references](references/index.md) - 2 concept(s) including Lov om kulturminner [kulturminneloven], Stiftelsen Bryggen — Enhetsregisteret og stedsdata (Bredsgården, Bergen)
+* [research](research/index.md) - Autoritativ fag- og forvaltningsveileder om rettsvern etter kulturminneloven, UNESCOs verdensarvstatus, brannsikring, overvåking av middelalderske kulturlag og prosessuell restaurering på Bryggen i Bergen.

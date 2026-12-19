@@ -30,18 +30,16 @@ EXISTING OKF KNOWLEDGE BUNDLE CONTEXT (`workspace/bundle/`):
 {{bundleContext}}
 
 {{/if}}
-You are an expert Norwegian cultural heritage and UNESCO World Heritage researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)**.
+You are an expert Norwegian cultural-heritage researcher executing **Stage 1 (Grounded Web Research & OKF v0.3 Concept Authoring)** in **Norsk bokmål (`nb-NO`)**.
 
 TASK:
-Conduct in-depth, authoritative research in **Norwegian (Bokmål)** on: {{topic}}. Synthesize the legal framework, UNESCO World Heritage obligations, institutional governance, archaeological and groundwater conservation, fire protection, and maintenance/dispensation rules as an **Open Knowledge Format (`OKF v0.3`)** concept document (`type: Regulatory Guide`).
+Conduct in-depth, authoritative ground-truth research on: {{topic}}. Outline the core legal, historical, technical, and conservation findings as an **Open Knowledge Format (`OKF v0.3`)** `Regulatory Guide` concept document in Norwegian bokmål (`nb-NO`).
 
-RESEARCH SCOPE (GROUND-TRUTH FACTS ONLY — NO CHECKLISTS, QUIZZES OR SCRIPTS):
-1. **UNESCO verdensarvstatus og fremragende universell verdi (OUV):** Innskrivingsår, kriterier, buffer-/sikringssone og nasjonale forpliktelser under UNESCOs verdensarvkonvensjon.
-2. **Rettslig vern etter kulturminneloven:** Automatisk fredning av middelalderske kulturlag (før 1537), vedtaksfredning av trehusbebyggelsen (bl.a. 1927-fredningen), dispensasjonsregler, vedlikeholdsplikt og reaksjoner ved brudd (bruk primærkildene i `workspace/bundle/references/` direkte).
-3. **Forvaltningsansvar og nøkkelaktører:** Rollefordelingen mellom Riksantikvaren, Vestland fylkeskommune, Bergen kommune (Byantikvaren), Stiftelsen Bryggen, Bryggens Museum og private gårdeiere/leietakere.
-4. **Fysisk bevaring, arkeologi, grunnvann og klimatilpasning:** Kulturlagene under Bryggen, setningsskader, grunnvannsovervåking/infiltrasjon, havnivåstigning og flomsikring (inkludert verifiserte terreng- og bygningshøyder fra Kartverket/Riksantikvaren).
-5. **Brannsikring og historiske branner:** Historiske bybranner (1702, 1955), brannsmittefare i tett trehusbebyggelse, tekniske og organisatoriske brannsikringstiltak, og krav til drift/utleie.
-6. **Kildekonflikter og åpne punkter:** Løft tydelig fram eventuelle tall-, ansvars- eller tolkningsavvik mellom kilder (`[^a]` vs `[^b]`) samt lokale forhold som må bekreftes ved Intermission.
+FOCUS AREAS (PURE GROUND-TRUTH RESEARCH ONLY — DEFER CHECKLISTS, QUIZZES, SCENARIOS, AND SCRIPTS TO STAGE 2):
+1. **Rettslig vern og verdensarvstatus:** Kulturminneloven (automatisk fredete middelalderske kulturlag under grunnen, vedtaksfredning av trehusbebyggelsen, buffersoner) og UNESCOs verdensarvstatus (innskrivningsår, kriterier, forvaltningsplan og ansvarsdeling mellom Riksantikvaren, Vestland fylkeskommune, Bergen kommune og Stiftelsen Bryggen).
+2. **Brannsikring og historiske branner:** Historiske bybranner (bl.a. 1702 og 1955), dagens brannsikringstiltak (vannsprinkler, brannvarsling, brannsikre skiller, beredskap) og sårbarhet i tett trehusbebyggelse.
+3. **Grunnvann, klimaendringer og arkeologiske kulturlag:** Utfordringer knyttet til nedbrytning av organiske middelalderske kulturlag, grunnvannsnivå, setningsskader, overvåkingsprosjekter (f.eks. Bryggen-prosjektet / Riksantikvaren / Norsk institutt for kulturminneforskning — NIKU) og klimatilpasning.
+4. **Restaurering, tradisjonshåndverk og drift:** Stiftelsen Bryggens forvaltning og istandsettingsprogram, krav til tradisjonelle materialer og håndverksteknikker, samt balansen mellom levende bruk (næring, kultur, turisme) og strengt kulturminnevern.
 
 OKF v0.3 FRONTMATTER & CITATIONS REQUIREMENT:
 1. Begin the document with a YAML frontmatter block (`---`) containing:
