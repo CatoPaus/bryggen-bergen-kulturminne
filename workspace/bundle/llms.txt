@@ -1,0 +1,23 @@
+# Bryggen i Bergen: Kulturminnevern, UNESCO verdensarvforvaltning, grunnvannssikring og brannsikring
+
+> Helhetlig faglig og rettslig oversikt over verdensarvforvaltningen, fredningsregimet etter kulturminneloven, ansvarsdelingen, grunnvanns- og klimatilpasningstiltakene samt brannsikringen ved Bryggen i Bergen. (Open Knowledge Format OKF v0.3 — 4 concepts, 1 human-reviewed, 3 machine-confirmed).
+
+This portable OKF v0.3 knowledge bundle consists of plain UTF-8 Markdown files with YAML 1.2 frontmatter recording primary-source URIs (`sources[]`), timestamps (`generated.at`, `verified[].at`, `retrieved_at`, `last_modified`, `stale_after`), current-only `trust_tier` status, and inline `[^id]` citations.
+
+## Verified Knowledge Concepts
+
+- [Bryggen i Bergen: Kulturminnevern, UNESCO verdensarvforvaltning, grunnvannssikring og brannsikring](research/bryggen-i-bergen-kulturminnevern-unesco.md): [Regulatory Guide · human-reviewed · 56 sources] Helhetlig faglig og rettslig oversikt over verdensarvforvaltningen, fredningsregimet etter kulturminneloven, ansvarsdelingen, grunnvanns- og klimatilpasningstiltakene samt brannsikringen ved Bryggen i Bergen.
+
+## Primary Open-Data & Grounded References
+
+- [Lov om kulturminner [kulturminneloven]](references/lovdata-kulturminneloven.md): [Reference · machine-confirmed · 1 source] Utdrag av sentrale bestemmelser i kulturminneloven (formål, automatisk fredning, vedtaksfredning, kulturmiljøer, sikringssone, dispensasjon, vedlikehold og straff) hentet fra Lovdata Åpne Data.
+- [Riksantikvaren OGC API – Freda bygninger og brannsmitteområder ved Bryggen i Bergen](references/riksantikvaren-bryggen-freda-bygninger.md): [Reference · machine-confirmed · 2 sources] Strukturerte kulturminnedata fra Riksantikvarens åpne OGC API – Features for freda bygninger og brannsmitteområder innenfor Bryggen-området i Bergen.
+- [Stiftelsen Bryggen, Bryggens Museum og stedfesting/høydedata for Bryggen i Bergen](references/stiftelsen-bryggen-og-sted.md): [Reference · machine-confirmed · 5 sources] Offisielle enhetsdata fra Brønnøysundregistrene for Stiftelsen Bryggen og Stiftelsen Bryggens Museum, samt adresse- og LiDAR-høydedata (DTM/DOM) fra Kartverket for Bryggen i Bergen.
+
+## Optional
+
+- [Bundle Directory Index](index.md): Official OKF v0.3 progressive-disclosure root index (`okf_version: "0.3"`).
+- [Agent Context & Consumer Rules](CONTEXT.md): ICM progressive-disclosure routing table and OKF v0.3 trust/freshness rules.
+- [Directory Update Log](log.md): Chronological OKF v0.3 bundle audit history.
+- [Interactive A2UI v1.0 Studio](a2ui.html): Self-contained offline multimodal knowledge studio.
+- [OKF Knowledge Graph](viz.html): Self-contained offline Cytoscape.js provenance graph.
