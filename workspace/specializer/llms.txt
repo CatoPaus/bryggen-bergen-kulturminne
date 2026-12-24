@@ -1,0 +1,16 @@
+# OKS x Model Specializer 2.0 — bryggen-gemma4-e4b-lora
+
+> Vendor-neutral consume-time specialization bundle (PROMOTED). Pathway: sft on google/gemma-4-e4b-it. Holdout macro_f1: M_base=0.182857 -> M_opt=1 (effectiveDelta=+0.817143, baselineRetained=false, okfDriftClean=true).
+
+## Core Consume-Time Artifacts
+- [specialized_model_card.md](./specialized_model_card.md): OKF v0.3 provenance-locked model & prompt specification with SHA-256 split hashes and regulatory drift locks.
+- [a2ui.html](./a2ui.html): Offline zero-CDN A2UI v1.0 interactive specialization scorecard & Optimized <-> Baseline holdout diff inspector.
+- [a2ui_surface.json](./a2ui_surface.json): Canonical A2UI v1.0 surface envelope (`application/a2ui+json`).
+- [meta.json](./meta.json): Stage completion ledger, OKF concept locks, and token/Colab CU cost telemetry.
+
+## Stage Receipts
+- [stages/01_eda/output/eda_receipt.json](./stages/01_eda/output/eda_receipt.json): Two-phase sandboxed EDA, skew, group leakage & 2-tier PII profile.
+- [stages/04_split/output/split_manifest.json](./stages/04_split/output/split_manifest.json): Seeded group-disjoint / stratified partition hashes and host PII verification.
+- [stages/05_eval_setup/output/eval_setup_receipt.json](./stages/05_eval_setup/output/eval_setup_receipt.json): Defensive UNPARSEABLE-sentinel metric lock.
+- [stages/07_optimize/output/opt_artifact.json](./stages/07_optimize/output/opt_artifact.json): Winning APO prompt / Colab LoRA-GRPO bundle / classical ML artifact receipt.
+- [stages/08_final_eval/output/final_verdict.json](./stages/08_final_eval/output/final_verdict.json): Paired 2,000-draw bootstrap holdout verdict and Baseline Retention lock.

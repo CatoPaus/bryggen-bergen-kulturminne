@@ -1,0 +1,7 @@
+# Reference
+
+* [Lov om kulturminner [kulturminneloven]](kulturminneloven.md) - Sentrale bestemmelser i lov om kulturminner fra Lovdatas åpne datasett (NLOD 2.0) om automatisk fredete kulturminner, sikringssone, vedtaksfredning, dispensasjon, vedlikehold, brannskade og straff.
+* [Lov om planlegging og byggesaksbehandling (plan- og bygningsloven)](plan-og-bygningsloven-vern.md) - Utvalgte bestemmelser i plan- og bygningsloven fra Lovdatas åpne datasett (NLOD 2.0) om hensynssoner for kulturmiljø, reguleringsbestemmelser, dispensasjon, søknadsplikt og tiltak på eksisterende byggverk.
+* [NGU GRANADA — Grunnvanns- og sonderboringer i løsmassene ved Bryggen i Bergen](ngu-granada-bryggen-grunnvann.md) - Offisielle borehulls- og hydrogeologiske referansedata fra Norges geologiske undersøkelse (NGU GRANADA OGC API) for grunnvannsovervåking og løsmasseboringer ved Bryggen og Bergen sentrum.
+* [Riksantikvaren og Geonorge WFS — Fredete bygninger og kulturminnelokaliteter ved Bryggen i Bergen](riksantikvaren-bryggen-fredning.md) - Offisielle forvaltningsdata fra Riksantikvarens Askeladden via Geonorge WFS for vedtaksfredete bygninger og registrerte kulturminnelokaliteter innenfor Bryggen-området i Bergen.
+* [Stiftelsen Bryggen — Enhetsregisteret, matrikkelbygninger og LiDAR høydedata (DTM1/DOM1)](stiftelsen-bryggen-matrikkel-lidar.md) - Offisielle enhets- og underenhetsdata fra Brønnøysundregistrene samt matrikkel-, bygningspunkt- og luftbårne LiDAR terreng-/overflatehøyder (DTM1 og DOM1) fra Kartverket Geonorge for Stiftelsen Bryggen og Bredsgården.

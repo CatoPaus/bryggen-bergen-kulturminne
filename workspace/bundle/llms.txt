@@ -1,0 +1,25 @@
+# Bryggen i Bergen: Rettslig vern, UNESCO-verdensarvforvaltning, urban hydrogeologi, helhetlig brannsikring og prosessuell restaurering
+
+> Kildeforankret retts- og fagutredning om samspillet mellom kulturminneloven, plan- og bygningsloven, UNESCO-forvaltning, anaerob kulturlagsbevaring, brannsikring og tradisjonshåndverk på Bryggen i Bergen. (Open Knowledge Format OKF v0.3 — 6 concepts, 1 human-reviewed, 5 machine-confirmed).
+
+This portable OKF v0.3 knowledge bundle consists of plain UTF-8 Markdown files with YAML 1.2 frontmatter recording primary-source URIs (`sources[]`), timestamps (`generated.at`, `verified[].at`, `retrieved_at`, `last_modified`, `stale_after`), current-only `trust_tier` status, and inline `[^id]` citations.
+
+## Verified Knowledge Concepts
+
+- [Bryggen i Bergen: Rettslig vern, UNESCO-verdensarvforvaltning, urban hydrogeologi, helhetlig brannsikring og prosessuell restaurering](research/bryggen-i-bergen-rettslig-vern-unesco.md): [Regulatory Guide · human-reviewed · 47 sources] Kildeforankret retts- og fagutredning om samspillet mellom kulturminneloven, plan- og bygningsloven, UNESCO-forvaltning, anaerob kulturlagsbevaring, brannsikring og tradisjonshåndverk på Bryggen i Bergen.
+
+## Primary Open-Data & Grounded References
+
+- [Lov om kulturminner [kulturminneloven]](references/kulturminneloven.md): [Reference · machine-confirmed · 1 source] Sentrale bestemmelser i lov om kulturminner fra Lovdatas åpne datasett (NLOD 2.0) om automatisk fredete kulturminner, sikringssone, vedtaksfredning, dispensasjon, vedlikehold, brannskade og straff.
+- [NGU GRANADA — Grunnvanns- og sonderboringer i løsmassene ved Bryggen i Bergen](references/ngu-granada-bryggen-grunnvann.md): [Reference · machine-confirmed · 3 sources] Offisielle borehulls- og hydrogeologiske referansedata fra Norges geologiske undersøkelse (NGU GRANADA OGC API) for grunnvannsovervåking og løsmasseboringer ved Bryggen og Bergen sentrum.
+- [Lov om planlegging og byggesaksbehandling (plan- og bygningsloven)](references/plan-og-bygningsloven-vern.md): [Reference · machine-confirmed · 1 source] Utvalgte bestemmelser i plan- og bygningsloven fra Lovdatas åpne datasett (NLOD 2.0) om hensynssoner for kulturmiljø, reguleringsbestemmelser, dispensasjon, søknadsplikt og tiltak på eksisterende byggverk.
+- [Riksantikvaren og Geonorge WFS — Fredete bygninger og kulturminnelokaliteter ved Bryggen i Bergen](references/riksantikvaren-bryggen-fredning.md): [Reference · machine-confirmed · 2 sources] Offisielle forvaltningsdata fra Riksantikvarens Askeladden via Geonorge WFS for vedtaksfredete bygninger og registrerte kulturminnelokaliteter innenfor Bryggen-området i Bergen.
+- [Stiftelsen Bryggen — Enhetsregisteret, matrikkelbygninger og LiDAR høydedata (DTM1/DOM1)](references/stiftelsen-bryggen-matrikkel-lidar.md): [Reference · machine-confirmed · 8 sources] Offisielle enhets- og underenhetsdata fra Brønnøysundregistrene samt matrikkel-, bygningspunkt- og luftbårne LiDAR terreng-/overflatehøyder (DTM1 og DOM1) fra Kartverket Geonorge for Stiftelsen Bryggen og Bredsgården.
+
+## Optional
+
+- [Bundle Directory Index](index.md): Official OKF v0.3 progressive-disclosure root index (`okf_version: "0.3"`).
+- [Agent Context & Consumer Rules](CONTEXT.md): ICM progressive-disclosure routing table and OKF v0.3 trust/freshness rules.
+- [Directory Update Log](log.md): Chronological OKF v0.3 bundle audit history.
+- [Interactive A2UI v1.0 Studio](a2ui.html): Self-contained offline multimodal knowledge studio.
+- [OKF Knowledge Graph](viz.html): Self-contained offline Cytoscape.js provenance graph.
